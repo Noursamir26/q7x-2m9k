@@ -5865,19 +5865,28 @@ async function openEditEmpSheet(emp) {
 
 
 /* ---------- v0.57: التقفيل اليومي = دفتر الحساب (مستقل عن أي مبيعات أو أرصدة تانية) ----------
-   الرصيد الحالي = رصيد أول المدة + مجموع الإضافات − مجموع المصاريف. */
+   الرصيد الحالي = رصيد أول المدة + مجموع الإضافات − مجموع المصاريف.
+   v0.61: الشفت بالاسم + وقت الإقفال + مبلغ الإقفال (closing_cash)، وصيغة ٢٤ ساعة من غير ص/م. */
 const clMoney = (n) => money2(num(n) === null ? 0 : num(n));
-/* اسم الشفت من ساعة الفتح: ٦ص–٢م صباحي · ٢م–١٠م مسائي · ١٠م–٦ص ليلي */
-const ARD = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-const arN = (v) => String(v).replace(/[0-9]/g, d => ARD[+d]);
-const clTime = (iso) => { if (!iso) return ''; const d = new Date(iso); let h = d.getHours(); const m = d.getMinutes(); const ap = h < 12 ? 'ص' : 'م'; h = h % 12; if (!h) h = 12; return arN(h) + ':' + arN(String(m).padStart(2, '0')) + ' ' + ap; };
-const clDay = (iso) => { const d = new Date(iso); return arN(d.getDate()) + '/' + arN(d.getMonth() + 1); };
-/* الشفتات الحقيقية بتفتح حوالي ٥ الصبح، فالصباحي من ٤ص لـ٢م · المسائي ٢م–١٠م · الليلي ١٠م–٤ص */
+const clPad = (v) => String(v).padStart(2, '0');
+/* ٢٤ ساعة بأرقام لاتينية — مفيش ص/م عشان مفيش حاجة تتقلب في العربي */
+const clTime = (iso) => { if (!iso) return ''; const d = new Date(iso); return clPad(d.getHours()) + ':' + clPad(d.getMinutes()); };
+const clDay = (iso) => { if (!iso) return ''; const d = new Date(iso); return clPad(d.getDate()) + '/' + clPad(d.getMonth() + 1); };
+/* اسم الشفت من ساعة الفتح: 4–13 صباحي · 14–21 مسائي · 22–3 ليلي */
 const clKind = (iso) => { const h = new Date(iso).getHours(); return (h >= 4 && h < 14) ? 'صباحي' : (h >= 14 && h < 22) ? 'مسائي' : 'ليلي'; };
-const clShiftName = (sh) => !sh ? 'من غير شفت' : ('شفت ' + clKind(sh.opened_at) + ' · ' + clDay(sh.opened_at) + ' · ' + clTime(sh.opened_at) + ' → ' + (sh.closed_at ? clTime(sh.closed_at) : 'لسه مفتوح'));
+const clShiftName = (sh) => !sh ? 'من غير شفت' : ('شفت ' + clKind(sh.opened_at) + ' · ' + clDay(sh.opened_at));
+const clShiftFull = (sh) => !sh ? 'من غير شفت' : (clShiftName(sh) + ' · من ' + clTime(sh.opened_at) + ' إلى ' + (sh.closed_at ? clTime(sh.closed_at) : 'لسه مفتوح'));
+const clShiftAmt = (sh) => (sh && sh.closing_cash !== null && sh.closing_cash !== undefined) ? clMoney(sh.closing_cash) : '—';
+/* الشفتات التالفة من فارما فلاي (أقل من ساعة أو أطول من يوم) مش بتظهر */
+const clGoodShifts = (list) => (list || []).filter(s => {
+  if (!s || !s.opened_at || !s.closed_at) return false;
+  const h = (new Date(s.closed_at) - new Date(s.opened_at)) / 36e5;
+  return h >= 1 && h <= 24;
+});
 /* أي طلب شبكة بيتقفل بسقف زمني — عشان الشاشة متعلّقش لو السيرفر ما ردّش */
 const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => { setTimeout(() => { const e = new Error('timeout'); e.code = 'timeout'; rej(e); }, ms); })]);
 const clErrMsg = (e) => (e && e.code === 'timeout') ? 'السيرفر اتأخر في الرد — جرّب تاني' : srvMsg(e);
+
 async function closingScreen() {
   const cached = S.cache.cash;
   root().innerHTML = `<div class="sc">${shd('التقفيل اليومي', 'دفتر الحساب')}<div class="loading">بيحمّل…</div></div>${nav(4)}`;
@@ -5920,8 +5929,10 @@ async function closingScreen() {
   const list = entries.length ? card(`<div class="lbl2">الحركات · ${fmt(entries.length)}</div><div class="rows">` + entries.slice().reverse().map(e => {
     const isExp = e.kind === 'expense';
     const sh = shifts.filter(s => String(s.id) === String(e.shift_id))[0] || null;
+    const emp = e.employee_id ? ((d.employees || []).filter(x => String(x.id) === String(e.employee_id))[0] || null) : null;
+    const rowTitle = e.employee_id ? ('سلفة · ' + ((emp && emp.name) || 'موظف')) : e.name;
     return `<div class="row"${canW ? ` data-cash-edit="${esc(e.id)}"` : ''} style="${canW ? 'cursor:pointer' : ''}"><div class="ic" style="background:${isExp ? '#FDECEC' : '#E7F0EB'};color:${isExp ? '#8B2B2B' : '#0F6B4F'};font-size:17px;font-weight:800;line-height:1">${isExp ? '−' : '+'}</div>
-      <div class="rt"><b>${esc(e.name)}</b><span>${esc(clShiftName(sh))}${e.note ? ' · ' + esc(e.note) : ''}</span></div>
+      <div class="rt"><b>${esc(rowTitle)}</b><span>${esc(sh ? clShiftName(sh) : 'من غير شفت')}${e.note ? ' · ' + esc(e.note) : ''}</span></div>
       <div class="rv val" style="color:${isExp ? '#8B2B2B' : '#0F6B4F'}">${isExp ? '−' : '+'}${clMoney(e.amount)}</div></div>`;
   }).join('') + `</div>`) : card(`<div class="lbl2">الحركات</div><div class="note2">مفيش حركات لسه — ابدأ بـ«إضافة» أو «مصاريف».</div>`);
   const chain = groups.length ? card(`<div class="lbl2">تقفيل على تقفيل</div><div class="rows">` + groups.slice().reverse().map(g => `<div class="row"><div class="ic" style="background:#E7F0EB;color:#0F3D33;font-size:15px;font-weight:800;line-height:1">ح</div>
@@ -5944,23 +5955,31 @@ async function closingScreen() {
       S.cache.cash = null; toast('اتحفظ · رأس المال ' + clMoney(v)); go('closing');
     } catch (e) { capGo.classList.remove('busy'); capGo.textContent = 'حفظ'; toast(clErrMsg(e)); }
   };
-  document.querySelectorAll('[data-cash-add]').forEach(el => { el.onclick = () => cashEntrySheet(el.getAttribute('data-cash-add'), shifts, null); });
+  document.querySelectorAll('[data-cash-add]').forEach(el => { el.onclick = () => cashEntrySheet(el.getAttribute('data-cash-add'), shifts, null, d.employees || []); });
   document.querySelectorAll('[data-cash-edit]').forEach(el => {
-    el.onclick = () => { const e = entries.filter(x => String(x.id) === el.getAttribute('data-cash-edit'))[0]; if (e) cashEntrySheet(e.kind, shifts, e); };
+    el.onclick = () => { const e = entries.filter(x => String(x.id) === el.getAttribute('data-cash-edit'))[0]; if (e) cashEntrySheet(e.kind, shifts, e, d.employees || []); };
   });
 }
-function cashEntrySheet(kind, shifts, entry) {
+
+/* شاشة الحركة: مسار (أ) اختار شفت → المبلغ بيتعبى من مبلغ الإقفال والاسم اختياري
+   مسار (ب) «من غير شفت» → اسم ومبلغ من مزاجه، الاتنين إلزاميين */
+function cashEntrySheet(kind, shifts, entry, emps) {
   if (document.getElementById('ceWrap')) return;
   let k = entry ? entry.kind : (kind === 'addition' ? 'addition' : 'expense');
-  const closedShifts = (shifts || []).filter(s => s && s.closed_at).slice(0, 40);
-  const openShifts = (shifts || []).filter(s => s && !s.closed_at);
-  const defShift = entry ? (entry.shift_id || '') : ((closedShifts[0] && closedShifts[0].id) || '');
-  const shiftById = (id) => (shifts || []).filter(s => String(s.id) === String(id))[0] || null;
-  const defShiftLabel = defShift ? ('بتضيف على: ' + clShiftName(shiftById(defShift))) : 'من غير شفت';
+  const EMP = emps || [];
+  let empId = entry && entry.employee_id ? String(entry.employee_id) : '';
+  const empById = (id) => EMP.filter(x => String(x.id) === String(id))[0] || null;
+  const all = shifts || [];
+  const good = clGoodShifts(all);
+  const byId = (id) => all.filter(s => String(s.id) === String(id))[0] || null;
+  const autoAmt = (id) => { const s = byId(id); return (s && s.closing_cash !== null && s.closing_cash !== undefined) ? String(num(s.closing_cash)) : ''; };
+  let shiftId = entry ? (entry.shift_id ? String(entry.shift_id) : '') : ((good[0] && good[0].id) || '');
+  let touched = !!entry;
   const w = document.createElement('div');
   w.id = 'ceWrap';
   const draw = () => {
     const isExp = k === 'expense';
+    const amtVal = entry ? String(num(entry.amount) || '') : (shiftId ? autoAmt(shiftId) : '');
     w.innerHTML = `<div class="scrim" data-ce-x="1"></div>
       <div class="sheet" style="max-height:92vh;overflow-y:auto">
         <div class="grab"></div>
@@ -5969,42 +5988,89 @@ function cashEntrySheet(kind, shifts, entry) {
           <div class="chip${isExp ? ' on' : ''}" style="justify-content:center" data-ce-kind="expense">مصاريف</div>
           <div class="chip${!isExp ? ' on' : ''}" style="justify-content:center" data-ce-kind="addition">إضافة</div>
         </div>
-        <div class="fld" style="margin-top:12px"><span>الاسم</span><input id="ceName" type="text" maxlength="60" value="${entry ? esc(entry.name || '') : ''}" placeholder="${isExp ? 'مثال: كهربا' : 'مثال: كاش من البيت'}"></div>
-        <div class="fld" style="margin-top:10px"><span>المبلغ</span><input id="ceAmt" type="number" inputmode="decimal" dir="ltr" min="0" step="0.01" style="text-align:left" value="${entry ? esc(String(entry.amount)) : ''}" placeholder="0"></div>
-        <div class="lbl2" style="margin-top:12px">الشفت (من الشفتات المقفولة)</div>
-        <div id="ceShiftPicked" style="margin-top:2px;background:#E7F0EB;border-radius:12px;padding:9px 11px;font-size:11px;font-weight:800;color:#0F3D33">${esc(defShiftLabel || 'من غير شفت')}</div>
-        <div id="ceShiftList" style="max-height:216px;overflow-y:auto;display:grid;grid-template-columns:1fr;gap:6px;margin-top:7px;-webkit-overflow-scrolling:touch">
-          <div class="chip${!defShift ? ' on' : ''}" style="justify-content:center" data-ce-shift="">من غير شفت</div>
-          ${closedShifts.map(s => `<div class="chip${defShift && String(defShift) === String(s.id) ? ' on' : ''}" style="justify-content:center;font-size:10px" data-ce-shift="${esc(s.id)}">${esc(clShiftName(s))}</div>`).join('')}
-          ${openShifts.map(s => `<div class="chip" style="justify-content:center;font-size:10px;opacity:.5" data-ce-open="1">${esc(clShiftName(s))} · مفتوح — مش متاح</div>`).join('')}
+        ${isExp ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px">
+          <div class="chip${!empId ? ' on' : ''}" style="justify-content:center;font-size:10.5px" data-ce-adv="0">مصروف عادي</div>
+          <div class="chip${empId ? ' on' : ''}" style="justify-content:center;font-size:10.5px" data-ce-adv="1">سلفة موظف</div>
+        </div>` : ''}
+        ${isExp && empId ? `<div id="ceEmpBox" style="margin-top:10px">
+          <div class="lbl2">الموظف (من البصمة)</div>
+          <div style="max-height:158px;overflow-y:auto;display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px;-webkit-overflow-scrolling:touch">
+            ${EMP.map(x => `<div class="chip${String(empId) === String(x.id) ? ' on' : ''}" style="justify-content:space-between;font-size:10.5px;padding:0 12px" data-ce-emp="${esc(x.id)}"><span>${esc(x.name || 'موظف')}</span><b style="font-size:10px;opacity:.75">كود ${esc(x.code || '—')}</b></div>`).join('')}
+          </div>
+        </div>` : ''}
+        <div class="lbl2" style="margin-top:14px">الشفت</div>
+        <div id="ceShiftPicked" style="margin-top:2px;background:#E7F0EB;border-radius:12px;padding:9px 11px;font-size:11px;font-weight:800;color:#0F3D33">${esc(shiftId ? clShiftFull(byId(shiftId)) : 'من غير شفت — اكتب الاسم والمبلغ')}</div>
+        <div id="ceShiftList" style="max-height:214px;overflow-y:auto;display:grid;grid-template-columns:1fr;gap:6px;margin-top:7px;-webkit-overflow-scrolling:touch">
+          <div class="chip${!shiftId ? ' on' : ''}" style="justify-content:center" data-ce-shift="">من غير شفت</div>
+          ${good.map(s => `<div class="chip${shiftId && String(shiftId) === String(s.id) ? ' on' : ''}" style="justify-content:space-between;font-size:10px;padding:0 12px" data-ce-shift="${esc(s.id)}"><span>${esc(clShiftName(s))} · اتقفل ${esc(clTime(s.closed_at))}</span><b style="font-size:10.5px">${esc(clShiftAmt(s))}</b></div>`).join('')}
         </div>
-        <div class="note2" style="margin-top:7px">الشفتات دي هي المقفولة فعلًا من فارما فلاي. الشفت المفتوح حاليًا بيظهر هنا بعد ما يتقفل.</div>
+        <div class="note2" style="margin-top:7px">المبلغ اللي جنب الشفت هو اللي الشفت اتقفل بيه في فارما فلاي. الشفت المفتوح والشفتات التالفة مش بتظهر.</div>
+        <div class="fld" style="margin-top:12px"><span>الاسم</span><input id="ceName" type="text" maxlength="60" value="${entry ? esc(entry.name || '') : ''}" placeholder="${empId ? 'اختياري — هيتسجل سلفة · ' + esc((empById(empId) || {}).name || 'موظف') : (shiftId ? 'اختياري — هيتسجل باسم الشفت' : 'مثال: توريد')}"></div>
+        <div class="fld" style="margin-top:10px"><span>المبلغ</span><input id="ceAmt" type="number" inputmode="decimal" dir="ltr" min="0" step="0.01" style="text-align:left" value="${esc(amtVal)}" placeholder="0"></div>
         <div class="fld" style="margin-top:12px"><span>ملاحظة (اختياري)</span><input id="ceNote" type="text" maxlength="80" value="${entry && entry.note ? esc(entry.note) : ''}"></div>
         <div class="terr" id="ceErr"></div>
+        <div class="note2" id="ceHint" style="margin-bottom:6px"></div>
         <div class="okbtn" id="ceGo">${checkI}${entry ? 'حفظ التعديل' : 'تسجيل الحركة'}</div>
         ${entry ? `<div class="btn danger" id="ceDel" style="margin-top:8px">مسح الحركة</div>` : ''}
         <div class="btn cream" data-ce-x="1">إلغاء</div>
       </div>`;
     document.querySelectorAll('[data-ce-x]').forEach(el => { el.onclick = () => w.remove(); });
-    document.querySelectorAll('[data-ce-kind]').forEach(el => { el.onclick = () => { const nm = (document.getElementById('ceName') || {}).value || ''; const am = (document.getElementById('ceAmt') || {}).value || ''; k = el.getAttribute('data-ce-kind'); draw(); const n2 = document.getElementById('ceName'), a2 = document.getElementById('ceAmt'); if (n2) n2.value = nm; if (a2) a2.value = am; }; });
-    let shiftId = defShift ? String(defShift) : '';
-    document.querySelectorAll('[data-ce-shift]').forEach(el => { el.onclick = () => { document.querySelectorAll('[data-ce-shift]').forEach(o => o.classList.remove('on')); el.classList.add('on'); shiftId = el.getAttribute('data-ce-shift') || ''; const pv = document.getElementById('ceShiftPicked'); if (pv) pv.textContent = shiftId ? ('بتضيف على: ' + clShiftName(shiftById(shiftId))) : 'من غير شفت'; }; });
-    document.querySelectorAll('[data-ce-open]').forEach(el => { el.onclick = () => sheetErr('ceErr', 'الشفت ده لسه مفتوح — اقفله الأول من فارما فلاي وبعدين سجّل عليه'); });
-    const go = document.getElementById('ceGo');
-    go.onclick = async () => {
+    document.querySelectorAll('[data-ce-kind]').forEach(el => { el.onclick = () => { const nm = (document.getElementById('ceName') || {}).value || ''; const am = (document.getElementById('ceAmt') || {}).value || ''; k = el.getAttribute('data-ce-kind'); draw(); const n2 = document.getElementById('ceName'), a2 = document.getElementById('ceAmt'); if (n2) n2.value = nm; if (a2) a2.value = am; sync(); }; });
+    document.querySelectorAll('[data-ce-adv]').forEach(el => { el.onclick = () => {
+      const nm = (document.getElementById('ceName') || {}).value || ''; const am = (document.getElementById('ceAmt') || {}).value || '';
+      empId = el.getAttribute('data-ce-adv') === '1' ? (EMP[0] ? String(EMP[0].id) : 'emp') : '';
+      draw(); const n2 = document.getElementById('ceName'), a2 = document.getElementById('ceAmt');
+      if (n2) n2.value = nm; if (a2) a2.value = am; sync();
+    }; });
+    document.querySelectorAll('[data-ce-emp]').forEach(el => { el.onclick = () => {
+      document.querySelectorAll('[data-ce-emp]').forEach(o => o.classList.remove('on')); el.classList.add('on');
+      empId = el.getAttribute('data-ce-emp');
+      const nm2 = document.getElementById('ceName');
+      if (nm2) nm2.placeholder = 'اختياري — هيتسجل سلفة · ' + ((empById(empId) || {}).name || 'موظف');
+      sync();
+    }; });
+    document.querySelectorAll('[data-ce-shift]').forEach(el => { el.onclick = () => {
+      document.querySelectorAll('[data-ce-shift]').forEach(o => o.classList.remove('on')); el.classList.add('on');
+      shiftId = el.getAttribute('data-ce-shift') || '';
+      const amt = document.getElementById('ceAmt');
+      if (amt) { amt.value = shiftId ? autoAmt(shiftId) : ''; }   /* «من غير شفت» بيمسح المبلغ اللي اتعبى لوحده */
+      touched = false;
+      const pv = document.getElementById('ceShiftPicked');
+      if (pv) pv.textContent = shiftId ? clShiftFull(byId(shiftId)) : 'من غير شفت — اكتب الاسم والمبلغ';
+      const nm = document.getElementById('ceName');
+      if (nm) nm.placeholder = shiftId ? 'اختياري — هيتسجل باسم الشفت' : 'مثال: توريد';
+      sync();
+    }; });
+    const btnGo = document.getElementById('ceGo');
+    btnGo.onclick = async () => {
       sheetErr('ceErr', '');
       const nm = String((document.getElementById('ceName') || {}).value || '').trim();
       const amt = num((document.getElementById('ceAmt') || {}).value);
       const note = String((document.getElementById('ceNote') || {}).value || '').trim();
-      if (!nm) return sheetErr('ceErr', 'اكتب اسم الحركة');
+      if (k === 'expense' && empId && !empById(empId)) return sheetErr('ceErr', 'اختار الموظف اللي السلفة له');
+      if (!shiftId && !nm && !empId) return sheetErr('ceErr', 'اكتب اسم الحركة — أو اختار شفت');
       if (amt === null || amt <= 0) return sheetErr('ceErr', 'اكتب مبلغ أكبر من صفر');
-      go.classList.add('busy'); go.textContent = 'بيحفظ…';
+      btnGo.classList.add('busy'); btnGo.textContent = 'بيحفظ…';
       try {
-        const r = await withTimeout(rpcJ('rpc_cash_entry_save', { p_id: entry ? entry.id : null, p_branch_id: CFG.branch, p_kind: k, p_name: nm, p_amount: amt, p_shift_id: shiftId || null, p_note: note || null }), 25000);
+        const r = await withTimeout(rpcJ('rpc_cash_entry_save', { p_id: entry ? entry.id : null, p_branch_id: CFG.branch, p_kind: k, p_name: nm, p_amount: amt, p_shift_id: shiftId || null, p_note: note || null, p_employee_id: (k === 'expense' && empId) ? empId : null }), 25000);
         if (r && r.error) throw new Error(r.error === 'shift_not_closed' ? 'الشفت ده مش مقفول — اختار شفت مقفول' : r.error);
         w.remove(); S.cache.cash = null; toast(entry ? 'اتعدّلت' : 'اتسجلت'); go('closing');
-      } catch (e) { go.classList.remove('busy'); go.innerHTML = checkI + (entry ? 'حفظ التعديل' : 'تسجيل الحركة'); sheetErr('ceErr', clErrMsg(e)); }
+      } catch (e) { btnGo.classList.remove('busy'); btnGo.innerHTML = checkI + (entry ? 'حفظ التعديل' : 'تسجيل الحركة'); sheetErr('ceErr', clErrMsg(e)); }
     };
+    const sync = () => {
+      const nm = String((document.getElementById('ceName') || {}).value || '').trim();
+      const amt = num((document.getElementById('ceAmt') || {}).value);
+      const okName = shiftId || empId ? true : !!nm;
+      const okAmt = amt !== null && amt > 0;
+      const ok = okName && okAmt;
+      const g = document.getElementById('ceGo'), h = document.getElementById('ceHint');
+      if (g) { g.style.opacity = ok ? '1' : '.45'; g.style.pointerEvents = ok ? 'auto' : 'none'; }
+      if (h) h.textContent = ok ? '' : (!okName ? 'اكتب الاسم أو اختار شفت أو موظف عشان تقدر تسجل' : 'اكتب المبلغ عشان تقدر تسجل');
+    };
+    const nmEl = document.getElementById('ceName'), amEl = document.getElementById('ceAmt');
+    if (nmEl) nmEl.oninput = sync;
+    if (amEl) amEl.oninput = () => { touched = true; sync(); };
+    sync();
     const del = document.getElementById('ceDel');
     if (del) del.onclick = () => { confirmAsk('مسح الحركة', 'هتتشال من الدفتر خالص.', 'امسح', true, async () => { try { await withTimeout(rpcJ('rpc_cash_entry_delete', { p_id: entry.id }), 20000); w.remove(); S.cache.cash = null; toast('اتمسحت'); go('closing'); } catch (e) { sheetErr('ceErr', clErrMsg(e)); } }); };
   };
