@@ -1996,7 +1996,8 @@ function mtShortagePoll(btn) {
     let n = 1;
     try { n = (await many('v_mt_outbox_open', { limit: 1000, select: '*' }) || []).length; } catch (e) { n = 1; }
     if (!n) { btn.textContent = 'اتضاف للنواقص'; btn.style.opacity = '.75'; return; }
-    if (tries >= 8) { btn.textContent = 'أضف'; btn.style.opacity = ''; sheetErr('mtShErr', 'التعديل لسه في الطابور — راجع تاب النواقص قبل ما تعتمد عليه'); return; }
+    /* v0.65: الشيت بياخد الطلب في ~٨٥ ثانية (مقاس من mt_outbox)، فالانتظار بقى أطول والرسالة أوضح */
+    if (tries >= 20) { btn.textContent = 'اتسجل في الطابور'; btn.style.opacity = '.75'; sheetErr('mtShErr', 'اتسجل في الطابور — الشيت بياخده خلال دقيقتين. تقدر تقفل الشاشة، مش محتاج تستنى.'); return; }
     setTimeout(tick, 8000);
   };
   setTimeout(tick, 5000);
@@ -2023,6 +2024,8 @@ function mtPlanSheet(plan, pat) {
     <div class="btn cream" id="mtPick" style="margin-top:9px">تسجيل استلام</div>
     <div class="btn cream" id="mtShort" style="margin-top:9px">أضف للنواقص</div>` : '';
   const delBtn = can ? `<div class="btn danger" id="mtDel" style="margin-top:9px">مسح الصنف</div>` : '';
+  /* v0.66: إضافة صنف جديد لنفس العميل من جوه شاشته */
+  const addMoreBtn = can ? `<div class="btn cream" id="mtAddMore" style="margin-top:9px">${sv('plus')}صنف جديد لنفس العميل</div>` : '';
   const close = mtSheetWrap('mtWrap', cur.item || '—', nm + ' · ' + mtPhone(ph), `
     <div style="margin-top:12px">${stats([['الباقي', cur.rem !== null ? fmt(cur.rem) : '—', 'علبة'], ['آخر استلام', cur.qty !== null ? fmt(cur.qty) : '—', ''], ['التجديد', left === null ? '—' : (left <= 0 ? 'متأخر' : fmt(left)), left !== null && left > 0 ? 'يوم' : '']])}</div>
     <div class="lbl2" style="margin-top:14px">تعديل الصنف</div>
@@ -2048,8 +2051,11 @@ function mtPlanSheet(plan, pat) {
       <div class="terr" id="mtShErr"></div>
       <div class="okbtn" id="mtShGo">${checkI}أضف</div>
     </div>
+    ${addMoreBtn}
     ${delBtn}
     <div class="btn cream" data-mtx="1">إلغاء</div>`);
+  const addMore = document.getElementById('mtAddMore');
+  if (addMore) addMore.onclick = () => { close(); mtAddPlanSheet([{ phone: ph, name: nm }]); };
   const fv = (id) => String((document.getElementById(id) || {}).value || '').trim();
   const read = () => {
     const item = fv('mtpItem'), type = fv('mtpType'), times = mtTimes(fv('mtpTimes'));
@@ -2107,8 +2113,12 @@ function mtPlanSheet(plan, pat) {
       if (q === null || q <= 0) return sheetErr('mtShErr', 'اكتب كمية أكبر من صفر');
       shGo.classList.add('busy'); shGo.textContent = 'بيتحفظ…';
       try {
-        await mtSend('addShortage', { item: fv('mtpItem') || cur.item, qty: q, phone: ph, name: (pat && pat.name) || plan.name || '', notes: notes });
-        shGo.classList.remove('busy'); shGo.textContent = 'بيتحفظ'; shGo.style.opacity = '.75';
+        const shNm = (pat && pat.name) || plan.name || '';
+        /* v0.65: الملاحظات بتتعبى لوحدها — «علاج شهري · اسم العميل» + اللي يكتبه المستخدم */
+        const autoNote = 'علاج شهري · ' + shNm + (notes ? ' · ' + notes : '');
+        await mtSend('addShortage', { item: fv('mtpItem') || cur.item, qty: q, phone: ph, name: shNm, notes: autoNote });
+        shGo.classList.remove('busy'); shGo.textContent = 'اتسجل — بيتحفظ في الشيت'; shGo.style.opacity = '.75';
+        sheetErr('mtShErr', 'اتسجل في الطابور. الشيت بياخده خلال دقيقة ونص تقريبًا — تقدر تقفل الشاشة.');
         mtShortagePoll(shGo);
       } catch (e) {
         shGo.classList.remove('busy'); shGo.textContent = 'أضف'; shGo.style.opacity = '';
