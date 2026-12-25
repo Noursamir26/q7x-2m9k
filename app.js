@@ -1246,9 +1246,10 @@ async function todayScreen() {
 /* عدد النواقص بيتحسب في الخلفية لأن عدّ الـview بطيء */
 async function shortStats() {
   if (S.cache.shortN && Date.now() - S.cache.shortN.at < 300000) return S.cache.shortN;
-  const rs = await itemRows('v_item_shortages', Object.assign({ limit: 1000, select: 'item_code,suggested_order' }, B()));
-  const need = rs.filter(x => Number(x.suggested_order) > 0).length;
-  const out = { at: Date.now(), zero: rs.length, need: need };
+  /* v0.69: نفس مصدر تبويب النواقص */
+  const r = await rpcJ('rpc_shortage', { p_branch_id: CFG.branch, p_filter: 'moved' });
+  const items = (r && r.items) || [];
+  const out = { at: Date.now(), zero: items.filter(x => (num(x.stock) || 0) <= 0).length, need: num(r && r.count) || 0 };
   S.cache.shortN = out;
   return out;
 }
@@ -1446,14 +1447,17 @@ async function shortagesScreen() {
   } catch (e) { err = (e && e.code === 'timeout') ? 'السيرفر اتأخر في الرد — جرّب تاني' : (e.message || 'تعذر تحميل النواقص'); }
   const cost = rows.reduce((a, x) => a + ((num(x.suggested_order) || 0) * (num(x.last_price) || 0)), 0);
   const sup = rows[0] && rows[0].supplier_name;
+  /* v0.69: نفس مصدر الليستة (rpc_shortage) — مفيش رقمين بيتناقضوا */
+  const needN = meta ? (num(meta.count) || 0) : rows.length;
+  const zeroN = rows.filter(x => (num(x.stock_qty) || 0) <= 0).length;
   root().innerHTML = `<div class="sc">${shd('النواقص', 'أصناف محتاجة طلب', total === null ? '' : fmt(total) + ' صنف معروض')}
     ${err ? `<div class="err">${esc(err)}</div>` : ''}
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px"><div class="chip on" style="justify-content:center;padding:0 4px;font-size:10px">المقترحات</div><div class="chip" data-shgo="sheetch" style="justify-content:center;padding:0 4px;font-size:10px">نواقص الأكسل</div><div class="chip" data-shgo="shcart" style="justify-content:center;padding:0 4px;font-size:10px">السلة</div><div class="chip" data-shgo="shorders" style="justify-content:center;padding:0 4px;font-size:10px">الطلبات</div></div>
-    ${card(`<div class="money"><div><i>محتاجة طلب فعلاً</i><b id="shNeed">…</b></div><div style="text-align:left"><i>رصيدها صفر</i><b id="shZero">…</b></div></div>`)}
+    ${card(`<div class="money"><div><i>محتاجة طلب فعلاً</i><b id="shNeed">${fmt(needN)}</b></div><div style="text-align:left"><i>رصيدها صفر</i><b id="shZero">${fmt(zeroN)}</b></div></div>`)}
     ${rows.length ? card(`<div class="rows">` + rows.map(x => row('warn', '#F6EFD9', cleanName(x.name_ar) || ('كود ' + (x.item_code || '—')), [x.stock_qty !== null ? 'رصيد ' + qty(x.stock_qty) : '', x.avg_daily_qty !== null ? 'متوسط ' + qty(x.avg_daily_qty) : '', x.category || ''].filter(Boolean).join(' · '), `<div style="display:flex;align-items:center;gap:7px;justify-content:flex-end"><div style="text-align:center"><span style="display:block;font-size:8.5px;font-weight:700;color:#9AA8A1;line-height:1.2">مقترح</span><span class="val" style="font-size:12px;font-weight:800">${x.suggested_order !== null ? fmt(x.suggested_order) : '—'}</span></div><div data-shadd="${esc(String(x.item_code || ''))}" data-nm="${esc(cleanName(x.name_ar) || '')}" data-q="${esc(String(num(x.suggested_order) || 1))}" style="width:30px;height:30px;border-radius:10px;background:#1E5E4A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;line-height:1;cursor:pointer">+</div></div>`)).join('') + `</div>`) : card(`<div class="lbl2">مفيش نواقص مسجّلة</div>`)}
     ${sup ? card(`<div class="lbl2">الموردين</div><div class="rows">${row('users', '#E7F0EB', sup, 'مورد الأصناف الأعلى احتياجًا', `<div class="rv">${esc(rows.filter(r => r.supplier_name === sup).length + ' صنف')}</div>`)}</div>`) : ''}
     ${rows.length ? card(`<div class="money"><div><i>تكلفة الطلب المتوقعة</i><b>${money(cost)} <s>ج.م</s></b></div><div style="text-align:left"><i>أصناف معروضة</i><b>${rows.length}</b></div></div>`) : ''}
-    <div class="note">«محتاجة طلب» = الأصناف اللي رصيدها صفر والمقترح لها طلب أكبر من صفر. معروض أول ${rows.length} صنف. التكلفة تقديرية = الكمية المقترحة × آخر سعر شراء، للأصناف المعروضة.</div>
+    <div class="note">«محتاجة طلب» = الأصناف اللي رصيدها أقل من متوسط حركتها (stock &lt; GREATEST(avg,1))، والمقترح = أكبر من (المتوسط − الرصيد) أو ١. المتوسط = مبيعات ٣٠ يوم. معروض ${fmt(rows.length)} من ${fmt(needN)} صنف، و«رصيدها صفر» منهم ${fmt(zeroN)}. التكلفة تقديرية = المقترح × آخر سعر شراء.</div>
   </div>${nav(4)}`;
   bindUI();
   document.querySelectorAll('[data-shgo]').forEach(el => { el.onclick = () => go(el.getAttribute('data-shgo')); });
@@ -1476,7 +1480,6 @@ async function shortagesScreen() {
       }
     };
   });
-  fillShortCard();
 }
 
 /* بطاقة إحصاء النواقص بتتحسب في الخلفية (عدّ الـview بطيء) */
