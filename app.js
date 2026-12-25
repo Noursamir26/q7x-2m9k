@@ -5864,23 +5864,33 @@ async function openEditEmpSheet(emp) {
   };}
 
 
-/* ---------- v0.57: التقفيل اليومي = دفتر حساب الخزنة (مستقل عن أي مبيعات أو أرصدة تانية) ----------
+/* ---------- v0.57: التقفيل اليومي = دفتر الحساب (مستقل عن أي مبيعات أو أرصدة تانية) ----------
    الرصيد الحالي = رصيد أول المدة + مجموع الإضافات − مجموع المصاريف. */
 const clMoney = (n) => money2(num(n) === null ? 0 : num(n));
-const clShiftName = (sh) => !sh ? 'من غير شفت' : ('شفت ' + dtW(sh.opened_at) + (sh.closed_at ? ' → ' + dtW(sh.closed_at) : ''));
+/* اسم الشفت من ساعة الفتح: ٦ص–٢م صباحي · ٢م–١٠م مسائي · ١٠م–٦ص ليلي */
+const ARD = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const arN = (v) => String(v).replace(/[0-9]/g, d => ARD[+d]);
+const clTime = (iso) => { if (!iso) return ''; const d = new Date(iso); let h = d.getHours(); const m = d.getMinutes(); const ap = h < 12 ? 'ص' : 'م'; h = h % 12; if (!h) h = 12; return arN(h) + ':' + arN(String(m).padStart(2, '0')) + ' ' + ap; };
+const clDay = (iso) => { const d = new Date(iso); return arN(d.getDate()) + '/' + arN(d.getMonth() + 1); };
+/* الشفتات الحقيقية بتفتح حوالي ٥ الصبح، فالصباحي من ٤ص لـ٢م · المسائي ٢م–١٠م · الليلي ١٠م–٤ص */
+const clKind = (iso) => { const h = new Date(iso).getHours(); return (h >= 4 && h < 14) ? 'صباحي' : (h >= 14 && h < 22) ? 'مسائي' : 'ليلي'; };
+const clShiftName = (sh) => !sh ? 'من غير شفت' : ('شفت ' + clKind(sh.opened_at) + ' · ' + clDay(sh.opened_at) + ' · ' + clTime(sh.opened_at) + ' → ' + (sh.closed_at ? clTime(sh.closed_at) : 'لسه مفتوح'));
+/* أي طلب شبكة بيتقفل بسقف زمني — عشان الشاشة متعلّقش لو السيرفر ما ردّش */
+const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => { setTimeout(() => { const e = new Error('timeout'); e.code = 'timeout'; rej(e); }, ms); })]);
+const clErrMsg = (e) => (e && e.code === 'timeout') ? 'السيرفر اتأخر في الرد — جرّب تاني' : srvMsg(e);
 async function closingScreen() {
   const cached = S.cache.cash;
-  root().innerHTML = `<div class="sc">${shd('التقفيل اليومي', 'دفتر حساب الخزنة')}<div class="loading">بيحمّل…</div></div>${nav(4)}`;
+  root().innerHTML = `<div class="sc">${shd('التقفيل اليومي', 'دفتر الحساب')}<div class="loading">بيحمّل…</div></div>${nav(4)}`;
   bindUI();
   let d = null, err = '';
   try {
     if (cached && Date.now() - cached.at < 15000) d = cached.v;
-    else { d = await rpcJ('rpc_cash_board', { p_branch_id: CFG.branch }); if (d && !d.error) S.cache.cash = { at: Date.now(), v: d }; }
-  } catch (e) { err = srvMsg(e); }
+    else { d = await withTimeout(rpcJ('rpc_cash_board', { p_branch_id: CFG.branch }), 20000); if (d && !d.error) S.cache.cash = { at: Date.now(), v: d }; }
+  } catch (e) { err = clErrMsg(e); }
   if (S.screen !== 'closing') return;
   if (!d || d.error) {
     const m = err || (d && d.error === 'forbidden' ? 'مش مسموح لك تشوف التقفيل اليومي' : 'مقدرناش نحمّل الدفتر');
-    root().innerHTML = `<div class="sc">${shd('التقفيل اليومي', 'دفتر حساب الخزنة')}${errBox(m)}
+    root().innerHTML = `<div class="sc">${shd('التقفيل اليومي', 'دفتر الحساب')}${errBox(m)}
       <div class="btn ghost" data-refresh="1" style="margin-top:14px">حاول تاني</div></div>${nav(4)}`;
     bindUI(); return;
   }
@@ -5917,9 +5927,10 @@ async function closingScreen() {
   const chain = groups.length ? card(`<div class="lbl2">تقفيل على تقفيل</div><div class="rows">` + groups.slice().reverse().map(g => `<div class="row"><div class="ic" style="background:#E7F0EB;color:#0F3D33;font-size:15px;font-weight:800;line-height:1">ح</div>
       <div class="rt"><b>${esc(g.shift_id ? clShiftName(g.shift) : 'من غير شفت')}</b><span>${fmt(g.count)} حركة · إضافات ${clMoney(g.additions)} · مصاريف ${clMoney(g.expenses)}</span></div>
       <div class="rv val" style="text-align:left">${clMoney(g.balance_after)}<div style="font-size:9px;font-weight:800;color:#6C7A74">الرصيد بعده</div></div></div>`).join('') + `</div>`) : '';
-  root().innerHTML = `<div class="sc" style="padding-bottom:158px">${shd('التقفيل اليومي', 'دفتر حساب الخزنة')}
+  root().innerHTML = `<div class="sc" style="padding-bottom:196px">${shd('التقفيل اليومي', 'دفتر الحساب')}
     <div class="fline" style="text-align:center;margin-top:2px">آخر تحديث ${hhmmNow(Date.now())}</div>
     ${hero}${capCard}${addBtns}${list}${chain}
+    <div style="height:104px"></div>
   </div>${nav(4)}`;
   bindUI();
   const capGo = document.getElementById('clCapGo');
@@ -5928,10 +5939,10 @@ async function closingScreen() {
     if (v === null || v < 0) return toast('اكتب رصيد صحيح');
     capGo.classList.add('busy'); capGo.textContent = 'بيحفظ…';
     try {
-      const r = await rpcJ('rpc_set_branch_capital', { p_branch_id: CFG.branch, p_capital: v });
+      const r = await withTimeout(rpcJ('rpc_set_branch_capital', { p_branch_id: CFG.branch, p_capital: v }), 20000);
       if (r && r.error) throw new Error(r.error);
       S.cache.cash = null; toast('اتحفظ · رأس المال ' + clMoney(v)); go('closing');
-    } catch (e) { capGo.classList.remove('busy'); capGo.textContent = 'حفظ'; toast(srvMsg(e)); }
+    } catch (e) { capGo.classList.remove('busy'); capGo.textContent = 'حفظ'; toast(clErrMsg(e)); }
   };
   document.querySelectorAll('[data-cash-add]').forEach(el => { el.onclick = () => cashEntrySheet(el.getAttribute('data-cash-add'), shifts, null); });
   document.querySelectorAll('[data-cash-edit]').forEach(el => {
@@ -5941,6 +5952,11 @@ async function closingScreen() {
 function cashEntrySheet(kind, shifts, entry) {
   if (document.getElementById('ceWrap')) return;
   let k = entry ? entry.kind : (kind === 'addition' ? 'addition' : 'expense');
+  const closedShifts = (shifts || []).filter(s => s && s.closed_at).slice(0, 40);
+  const openShifts = (shifts || []).filter(s => s && !s.closed_at);
+  const defShift = entry ? (entry.shift_id || '') : ((closedShifts[0] && closedShifts[0].id) || '');
+  const shiftById = (id) => (shifts || []).filter(s => String(s.id) === String(id))[0] || null;
+  const defShiftLabel = defShift ? ('بتضيف على: ' + clShiftName(shiftById(defShift))) : 'من غير شفت';
   const w = document.createElement('div');
   w.id = 'ceWrap';
   const draw = () => {
@@ -5955,11 +5971,14 @@ function cashEntrySheet(kind, shifts, entry) {
         </div>
         <div class="fld" style="margin-top:12px"><span>الاسم</span><input id="ceName" type="text" maxlength="60" value="${entry ? esc(entry.name || '') : ''}" placeholder="${isExp ? 'مثال: كهربا' : 'مثال: كاش من البيت'}"></div>
         <div class="fld" style="margin-top:10px"><span>المبلغ</span><input id="ceAmt" type="number" inputmode="decimal" dir="ltr" min="0" step="0.01" style="text-align:left" value="${entry ? esc(String(entry.amount)) : ''}" placeholder="0"></div>
-        <div class="lbl2" style="margin-top:12px">الشفت (من المقفولة)</div>
-        <div style="display:grid;grid-template-columns:1fr;gap:6px;margin-top:7px">
-          <div class="chip${!entry || !entry.shift_id ? ' on' : ''}" style="justify-content:center" data-ce-shift="">من غير شفت</div>
-          ${shifts.slice(0, 12).map(s => `<div class="chip${entry && String(entry.shift_id) === String(s.id) ? ' on' : ''}" style="justify-content:center;font-size:10px" data-ce-shift="${esc(s.id)}">${esc(clShiftName(s))}</div>`).join('')}
+        <div class="lbl2" style="margin-top:12px">الشفت (من الشفتات المقفولة)</div>
+        <div id="ceShiftPicked" style="margin-top:2px;background:#E7F0EB;border-radius:12px;padding:9px 11px;font-size:11px;font-weight:800;color:#0F3D33">${esc(defShiftLabel || 'من غير شفت')}</div>
+        <div id="ceShiftList" style="max-height:216px;overflow-y:auto;display:grid;grid-template-columns:1fr;gap:6px;margin-top:7px;-webkit-overflow-scrolling:touch">
+          <div class="chip${!defShift ? ' on' : ''}" style="justify-content:center" data-ce-shift="">من غير شفت</div>
+          ${closedShifts.map(s => `<div class="chip${defShift && String(defShift) === String(s.id) ? ' on' : ''}" style="justify-content:center;font-size:10px" data-ce-shift="${esc(s.id)}">${esc(clShiftName(s))}</div>`).join('')}
+          ${openShifts.map(s => `<div class="chip" style="justify-content:center;font-size:10px;opacity:.5" data-ce-open="1">${esc(clShiftName(s))} · مفتوح — مش متاح</div>`).join('')}
         </div>
+        <div class="note2" style="margin-top:7px">الشفتات دي هي المقفولة فعلًا من فارما فلاي. الشفت المفتوح حاليًا بيظهر هنا بعد ما يتقفل.</div>
         <div class="fld" style="margin-top:12px"><span>ملاحظة (اختياري)</span><input id="ceNote" type="text" maxlength="80" value="${entry && entry.note ? esc(entry.note) : ''}"></div>
         <div class="terr" id="ceErr"></div>
         <div class="okbtn" id="ceGo">${checkI}${entry ? 'حفظ التعديل' : 'تسجيل الحركة'}</div>
@@ -5968,8 +5987,9 @@ function cashEntrySheet(kind, shifts, entry) {
       </div>`;
     document.querySelectorAll('[data-ce-x]').forEach(el => { el.onclick = () => w.remove(); });
     document.querySelectorAll('[data-ce-kind]').forEach(el => { el.onclick = () => { const nm = (document.getElementById('ceName') || {}).value || ''; const am = (document.getElementById('ceAmt') || {}).value || ''; k = el.getAttribute('data-ce-kind'); draw(); const n2 = document.getElementById('ceName'), a2 = document.getElementById('ceAmt'); if (n2) n2.value = nm; if (a2) a2.value = am; }; });
-    let shiftId = entry && entry.shift_id ? String(entry.shift_id) : '';
-    document.querySelectorAll('[data-ce-shift]').forEach(el => { el.onclick = () => { document.querySelectorAll('[data-ce-shift]').forEach(o => o.classList.remove('on')); el.classList.add('on'); shiftId = el.getAttribute('data-ce-shift') || ''; }; });
+    let shiftId = defShift ? String(defShift) : '';
+    document.querySelectorAll('[data-ce-shift]').forEach(el => { el.onclick = () => { document.querySelectorAll('[data-ce-shift]').forEach(o => o.classList.remove('on')); el.classList.add('on'); shiftId = el.getAttribute('data-ce-shift') || ''; const pv = document.getElementById('ceShiftPicked'); if (pv) pv.textContent = shiftId ? ('بتضيف على: ' + clShiftName(shiftById(shiftId))) : 'من غير شفت'; }; });
+    document.querySelectorAll('[data-ce-open]').forEach(el => { el.onclick = () => sheetErr('ceErr', 'الشفت ده لسه مفتوح — اقفله الأول من فارما فلاي وبعدين سجّل عليه'); });
     const go = document.getElementById('ceGo');
     go.onclick = async () => {
       sheetErr('ceErr', '');
@@ -5980,13 +6000,13 @@ function cashEntrySheet(kind, shifts, entry) {
       if (amt === null || amt <= 0) return sheetErr('ceErr', 'اكتب مبلغ أكبر من صفر');
       go.classList.add('busy'); go.textContent = 'بيحفظ…';
       try {
-        const r = await rpcJ('rpc_cash_entry_save', { p_id: entry ? entry.id : null, p_branch_id: CFG.branch, p_kind: k, p_name: nm, p_amount: amt, p_shift_id: shiftId || null, p_note: note || null });
+        const r = await withTimeout(rpcJ('rpc_cash_entry_save', { p_id: entry ? entry.id : null, p_branch_id: CFG.branch, p_kind: k, p_name: nm, p_amount: amt, p_shift_id: shiftId || null, p_note: note || null }), 25000);
         if (r && r.error) throw new Error(r.error === 'shift_not_closed' ? 'الشفت ده مش مقفول — اختار شفت مقفول' : r.error);
         w.remove(); S.cache.cash = null; toast(entry ? 'اتعدّلت' : 'اتسجلت'); go('closing');
-      } catch (e) { go.classList.remove('busy'); go.innerHTML = checkI + (entry ? 'حفظ التعديل' : 'تسجيل الحركة'); sheetErr('ceErr', srvMsg(e)); }
+      } catch (e) { go.classList.remove('busy'); go.innerHTML = checkI + (entry ? 'حفظ التعديل' : 'تسجيل الحركة'); sheetErr('ceErr', clErrMsg(e)); }
     };
     const del = document.getElementById('ceDel');
-    if (del) del.onclick = () => { confirmAsk('مسح الحركة', 'هتتشال من الدفتر خالص.', 'امسح', true, async () => { try { await rpcJ('rpc_cash_entry_delete', { p_id: entry.id }); w.remove(); S.cache.cash = null; toast('اتمسحت'); go('closing'); } catch (e) { sheetErr('ceErr', srvMsg(e)); } }); };
+    if (del) del.onclick = () => { confirmAsk('مسح الحركة', 'هتتشال من الدفتر خالص.', 'امسح', true, async () => { try { await withTimeout(rpcJ('rpc_cash_entry_delete', { p_id: entry.id }), 20000); w.remove(); S.cache.cash = null; toast('اتمسحت'); go('closing'); } catch (e) { sheetErr('ceErr', clErrMsg(e)); } }); };
   };
   document.body.appendChild(w);
   draw();
