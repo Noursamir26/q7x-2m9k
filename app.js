@@ -1428,12 +1428,22 @@ function row2(ic, bg, title, sub, val) {
 async function shortagesScreen() {
   root().innerHTML = `<div class="sc">${shd('النواقص', 'أصناف محتاجة طلب')}<div class="loading">بيحمّل…</div></div>${nav(4)}`;
   bindUI();
-  let rows = [], err = '', total = null;
+  let rows = [], err = '', total = null, meta = null;
   try {
-    if (S.cache.shortages) { rows = S.cache.shortages; }
-    else { rows = await itemRows('v_item_shortages', Object.assign({ limit: 25, order: 'suggested_order.desc' }, B())); S.cache.shortages = rows; }
-    total = rows.length;
-  } catch (e) { err = e.message || 'تعذر تحميل النواقص'; }
+    if (S.cache.shortages) { rows = S.cache.shortages.v; meta = S.cache.shortages.m; }
+    else {
+      /* v0.68: rpc_shortage v2 — الفلترة stock < GREATEST(avg,1) والمطلوب = max(avg − stock, 1) */
+      const r = await withTimeout(rpcJ('rpc_shortage', { p_branch_id: CFG.branch, p_filter: (S.ui.shFilter || 'moved') }), 25000);
+      if (r && r.error) throw new Error(r.error);
+      meta = { count: num(r.count) || 0, days: num(r.days), filter: r.filter || '', byList: r.by_list };
+      rows = (r.items || []).map(x => ({
+        item_code: x.code, name_ar: x.name, stock_qty: num(x.stock), avg_daily_qty: num(x.avg),
+        suggested_order: num(x.required), last_price: num(x.price), supplier_name: x.supplier || null, item_id: x.item_id
+      }));
+      S.cache.shortages = { at: Date.now(), v: rows, m: meta };
+    }
+    total = meta ? meta.count : rows.length;
+  } catch (e) { err = (e && e.code === 'timeout') ? 'السيرفر اتأخر في الرد — جرّب تاني' : (e.message || 'تعذر تحميل النواقص'); }
   const cost = rows.reduce((a, x) => a + ((num(x.suggested_order) || 0) * (num(x.last_price) || 0)), 0);
   const sup = rows[0] && rows[0].supplier_name;
   root().innerHTML = `<div class="sc">${shd('النواقص', 'أصناف محتاجة طلب', total === null ? '' : fmt(total) + ' صنف معروض')}
