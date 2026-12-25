@@ -196,6 +196,13 @@ function navSlots(el) {
   return xs;
 }
 function navGeom(el) { return Object.assign({}, NAVG, { BW: Math.round(el.getBoundingClientRect().width) || NAVG.BW }); }
+/* نفس حدود الموجة — الدايرة والفتحة لازم يتقفلوا بنفس الرقم */
+function navClampX(cx, G) {
+  if (cx === null || cx === undefined) return null;
+  const dy = G.BT - G.CY, J = dy + G.FL, K = G.RN + G.FL;
+  const XMIN = G.RC + Math.sqrt(K * K - J * J);
+  return Math.min(Math.max(cx, XMIN), G.BW - XMIN);
+}
 /* حالة الشريط في لحظة واحدة: أوزان التابات + مكان الفتحة */
 function navApply(el, G, w, cx) {
   const p = navWavePath(cx, G);
@@ -208,7 +215,8 @@ function navApply(el, G, w, cx) {
     if (hc) { hc.setAttribute('cx', p.cx === null ? -99 : p.cx); hc.setAttribute('cy', G.CY); hc.setAttribute('r', G.RN); }
   }
   const th = el.querySelector('[data-navthumb]');
-  if (th && p.cx !== null) th.style.left = (p.cx - G.BTN / 2).toFixed(2) + 'px';
+  const cxc = navClampX(cx, G);
+  if (th && cxc !== null) th.style.left = (cxc - G.BTN / 2).toFixed(2) + 'px';
   el.querySelectorAll('.nv2').forEach((t, i) => {
     const k = w[i] || 0, ic = t.querySelector('.ic'), lb = t.querySelector('s');
     const c = navMix(NAV_C_OFF, NAV_C_ON, k);
@@ -5887,14 +5895,21 @@ const clGoodShifts = (list) => (list || []).filter(s => {
 const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => { setTimeout(() => { const e = new Error('timeout'); e.code = 'timeout'; rej(e); }, ms); })]);
 const clErrMsg = (e) => (e && e.code === 'timeout') ? 'السيرفر اتأخر في الرد — جرّب تاني' : srvMsg(e);
 
+const clDayStr = (d) => { const x = d || new Date(); return x.getFullYear() + '-' + clPad(x.getMonth() + 1) + '-' + clPad(x.getDate()); };
+const clDayShift = (str, delta) => { const p = String(str).split('-'); const d = new Date(+p[0], (+p[1]) - 1, +p[2]); d.setDate(d.getDate() + delta); return clDayStr(d); };
+const clDayLabel = (str) => { const p = String(str).split('-'); return clPad(+p[2]) + '/' + clPad(+p[1]); };
+const clTodayStr = () => clDayStr(new Date());
+
 async function closingScreen() {
+  if (!S.ui.cashDay) S.ui.cashDay = clTodayStr();
+  const day = S.ui.cashDay;
   const cached = S.cache.cash;
   root().innerHTML = `<div class="sc">${shd('التقفيل اليومي', 'دفتر الحساب')}<div class="loading">بيحمّل…</div></div>${nav(4)}`;
   bindUI();
   let d = null, err = '';
   try {
-    if (cached && Date.now() - cached.at < 15000) d = cached.v;
-    else { d = await withTimeout(rpcJ('rpc_cash_board', { p_branch_id: CFG.branch }), 20000); if (d && !d.error) S.cache.cash = { at: Date.now(), v: d }; }
+    if (cached && cached.day === day && Date.now() - cached.at < 15000) d = cached.v;
+    else { d = await withTimeout(rpcJ('rpc_cash_board2', { p_branch_id: CFG.branch, p_day: day }), 20000); if (d && !d.error) S.cache.cash = { at: Date.now(), day: day, v: d }; }
   } catch (e) { err = clErrMsg(e); }
   if (S.screen !== 'closing') return;
   if (!d || d.error) {
@@ -5904,28 +5919,36 @@ async function closingScreen() {
     bindUI(); return;
   }
   const entries = d.entries || [], groups = d.groups || [], shifts = d.shifts || [];
-  const cap = num(d.capital) || 0, cur = num(d.current_balance) || 0;
+  const cap = num(d.capital) || 0, cur = num(d.current_balance) || 0, open = num(d.opening_balance) || 0;
+  const isClosed = !!d.closed_at;
   const brName = (d.branch && d.branch.name) || '';
-  const canW = canEdit('closing');
+  const canW = canEdit('closing') && !isClosed;
   const addT = entries.filter(e => e.kind === 'addition').reduce((a, e) => a + (num(e.amount) || 0), 0);
   const expT = entries.filter(e => e.kind === 'expense').reduce((a, e) => a + (num(e.amount) || 0), 0);
-  const hero = `<div class="c" style="margin-top:12px;padding:15px;background:linear-gradient(180deg,#12483B,#0F3D33);color:#F7F1E6">
+  const dayBar = `<div class="c" style="margin-top:10px;padding:9px 10px;display:flex;align-items:center;gap:8px">
+      <div class="btn ghost" data-cash-day="-1" style="width:38px;height:34px;padding:0;flex:0 0 auto">‹</div>
+      <div style="flex:1;text-align:center"><b style="font-size:14px;font-weight:900">${clDayLabel(day)}</b>
+        <div style="font-size:9.5px;font-weight:800;color:${isClosed ? '#0F6B4F' : '#8B6A2B'};margin-top:2px">${isClosed ? 'مقفول ومحفوظ' : 'مفتوح'}</div></div>
+      <div class="btn ghost" data-cash-day="1" style="width:38px;height:34px;padding:0;flex:0 0 auto">›</div>
+    </div>`;
+  const hero = `<div class="c" style="margin-top:10px;padding:15px;background:linear-gradient(180deg,#12483B,#0F3D33);color:#F7F1E6">
       <div style="font-size:11px;font-weight:800;opacity:.85">الرصيد الحالي${brName ? ' · ' + esc(brName) : ''}</div>
       <div style="display:flex;align-items:flex-end;gap:7px;margin-top:8px"><b style="font-size:32px;font-weight:800;line-height:1;letter-spacing:-1px">${clMoney(cur)}</b><span style="font-size:13px;font-weight:800;padding-bottom:3px">ج.م</span></div>
       <div style="display:flex;gap:14px;margin-top:10px;font-size:10.5px;font-weight:800;opacity:.9">
-        <span>أول المدة ${clMoney(cap)}</span><span>+ إضافات ${clMoney(addT)}</span><span>− مصاريف ${clMoney(expT)}</span>
+        <span>أول المدة ${clMoney(open)}</span><span>+ إضافات ${clMoney(addT)}</span><span>− مصاريف ${clMoney(expT)}</span>
       </div>
+      <div style="margin-top:7px;font-size:9.5px;font-weight:700;opacity:.75">أول المدة جاي تلقائي من تقفيل اليوم اللي قبله (موجب أو سالب)</div>
     </div>`;
-  const capCard = card(`<div class="lbl2">رصيد أول المدة / رأس المال الحالي</div>
+  const capCard = canW ? card(`<div class="lbl2">رصيد أول المدة / رأس المال الأساسي</div>
       <div style="display:flex;gap:8px;margin-top:2px;align-items:stretch">
         <div class="fld" style="flex:1"><span>رأس المال</span><input id="clCap" type="number" inputmode="decimal" dir="ltr" min="0" step="0.01" style="text-align:left" value="${cap}"></div>
-        ${canW ? `<div class="btn" id="clCapGo" style="width:86px;flex:0 0 auto">حفظ</div>` : ''}
+        <div class="btn" id="clCapGo" style="width:86px;flex:0 0 auto">حفظ</div>
       </div>
-      <div class="note2" style="margin-top:6px">ده اللي بتكتبه بإيدك، ومنه بيبدأ حساب الرصيد.</div>`);
+      <div class="note2" style="margin-top:6px">ده أساس الحساب بتاع أول يوم بس — بعده الرصيد بيمشي لوحده.</div>`) : '';
   const addBtns = canW ? `<div class="cbtns" style="margin-top:12px">
       <div class="btn wide" data-cash-add="addition">${sv('plus')}إضافة</div>
       <div class="btn ghost" data-cash-add="expense">${sv('card')}مصاريف</div>
-    </div>` : '';
+    </div>` : (isClosed ? `<div class="note2" style="margin-top:10px;text-align:center">اليوم ده مقفول — افتح يوم تاني من فوق عشان تسجل حركة.</div>` : '');
   const list = entries.length ? card(`<div class="lbl2">الحركات · ${fmt(entries.length)}</div><div class="rows">` + entries.slice().reverse().map(e => {
     const isExp = e.kind === 'expense';
     const sh = shifts.filter(s => String(s.id) === String(e.shift_id))[0] || null;
@@ -5934,16 +5957,18 @@ async function closingScreen() {
     return `<div class="row"${canW ? ` data-cash-edit="${esc(e.id)}"` : ''} style="${canW ? 'cursor:pointer' : ''}"><div class="ic" style="background:${isExp ? '#FDECEC' : '#E7F0EB'};color:${isExp ? '#8B2B2B' : '#0F6B4F'};font-size:17px;font-weight:800;line-height:1">${isExp ? '−' : '+'}</div>
       <div class="rt"><b>${esc(rowTitle)}</b><span>${esc(sh ? clShiftName(sh) : 'من غير شفت')}${e.note ? ' · ' + esc(e.note) : ''}</span></div>
       <div class="rv val" style="color:${isExp ? '#8B2B2B' : '#0F6B4F'}">${isExp ? '−' : '+'}${clMoney(e.amount)}</div></div>`;
-  }).join('') + `</div>`) : card(`<div class="lbl2">الحركات</div><div class="note2">مفيش حركات لسه — ابدأ بـ«إضافة» أو «مصاريف».</div>`);
+  }).join('') + `</div>`) : card(`<div class="lbl2">الحركات</div><div class="note2">مفيش حركات في اليوم ده — ابدأ بـ«إضافة» أو «مصاريف».</div>`);
   const chain = groups.length ? card(`<div class="lbl2">تقفيل على تقفيل</div><div class="rows">` + groups.slice().reverse().map(g => `<div class="row"><div class="ic" style="background:#E7F0EB;color:#0F3D33;font-size:15px;font-weight:800;line-height:1">ح</div>
       <div class="rt"><b>${esc(g.shift_id ? clShiftName(g.shift) : 'من غير شفت')}</b><span>${fmt(g.count)} حركة · إضافات ${clMoney(g.additions)} · مصاريف ${clMoney(g.expenses)}</span></div>
       <div class="rv val" style="text-align:left">${clMoney(g.balance_after)}<div style="font-size:9px;font-weight:800;color:#6C7A74">الرصيد بعده</div></div></div>`).join('') + `</div>`) : '';
+  const closeBtn = canW ? `<div class="okbtn" id="clClose" style="margin-top:14px">${checkI}حفظ التقفيل · ${clDayLabel(day)}</div>
+      <div class="note2" style="margin-top:7px;text-align:center">بيقفل حركات اليوم ويثبّت الرصيد ${clMoney(cur)} — والرصيد ده يبقى أول المدة لليوم اللي بعده.</div>` : '';
   root().innerHTML = `<div class="sc" style="padding-bottom:196px">${shd('التقفيل اليومي', 'دفتر الحساب')}
-    <div class="fline" style="text-align:center;margin-top:2px">آخر تحديث ${hhmmNow(Date.now())}</div>
-    ${hero}${capCard}${addBtns}${list}${chain}
+    ${dayBar}${hero}${capCard}${addBtns}${list}${chain}${closeBtn}
     <div style="height:104px"></div>
   </div>${nav(4)}`;
   bindUI();
+  document.querySelectorAll('[data-cash-day]').forEach(el => { el.onclick = () => { S.ui.cashDay = clDayShift(S.ui.cashDay, +el.getAttribute('data-cash-day')); S.cache.cash = null; go('closing'); }; });
   const capGo = document.getElementById('clCapGo');
   if (capGo) capGo.onclick = async () => {
     const v = num((document.getElementById('clCap') || {}).value);
@@ -5954,6 +5979,17 @@ async function closingScreen() {
       if (r && r.error) throw new Error(r.error);
       S.cache.cash = null; toast('اتحفظ · رأس المال ' + clMoney(v)); go('closing');
     } catch (e) { capGo.classList.remove('busy'); capGo.textContent = 'حفظ'; toast(clErrMsg(e)); }
+  };
+  const closeEl = document.getElementById('clClose');
+  if (closeEl) closeEl.onclick = () => {
+    confirmAsk('حفظ التقفيل', 'هيتقفل يوم ' + clDayLabel(day) + ' برصيد ' + clMoney(cur) + ' ج.م، والرصيد ده ينزل أول المدة لليوم اللي بعده.', 'احفظ', false, async () => {
+      closeEl.classList.add('busy'); closeEl.textContent = 'بيحفظ…';
+      try {
+        const r = await withTimeout(rpcJ('rpc_cash_day_close', { p_branch_id: CFG.branch, p_day: day }), 25000);
+        if (r && r.error) throw new Error(r.error);
+        S.cache.cash = null; toast('اتقفل · الرصيد ' + clMoney(r.closing_balance)); go('closing');
+      } catch (e) { closeEl.classList.remove('busy'); closeEl.innerHTML = checkI + 'حفظ التقفيل · ' + clDayLabel(day); toast(clErrMsg(e)); }
+    });
   };
   document.querySelectorAll('[data-cash-add]').forEach(el => { el.onclick = () => cashEntrySheet(el.getAttribute('data-cash-add'), shifts, null, d.employees || []); });
   document.querySelectorAll('[data-cash-edit]').forEach(el => {
