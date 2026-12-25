@@ -2028,6 +2028,13 @@ function mtPlanSheet(plan, pat) {
   const addMoreBtn = can ? `<div class="btn cream" id="mtAddMore" style="margin-top:9px">${sv('plus')}صنف جديد لنفس العميل</div>` : '';
   const close = mtSheetWrap('mtWrap', cur.item || '—', nm + ' · ' + mtPhone(ph), `
     <div style="margin-top:12px">${stats([['الباقي', cur.rem !== null ? fmt(cur.rem) : '—', 'علبة'], ['آخر استلام', cur.qty !== null ? fmt(cur.qty) : '—', ''], ['التجديد', left === null ? '—' : (left <= 0 ? 'متأخر' : fmt(left)), left !== null && left > 0 ? 'يوم' : '']])}</div>
+    <div style="margin-top:10px;display:flex;align-items:center;gap:8px;background:#F6EFD9;border-radius:12px;padding:9px 11px">
+      <span style="font-size:10.5px;font-weight:800;color:#6C7A74">رصيد فارما فلاي</span>
+      <b id="mtStockV" style="font-size:12.5px;font-weight:900;color:#0F3D33">…</b>
+      <span id="mtStockC" style="font-size:9.5px;font-weight:700;color:#8D9A94"></span>
+      <span style="flex:1"></span>
+      <span id="mtStockQ" style="width:22px;height:22px;border-radius:8px;background:#E7F0EB;color:#0F3D33;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer">؟</span>
+    </div>
     <div class="lbl2" style="margin-top:14px">تعديل الصنف</div>
     <div class="fld"><span>الصنف</span><input id="mtpItem" type="text" value="${esc(cur.item)}" maxlength="80"></div>
     <div class="fld" style="margin-top:10px"><span>النوع</span><input id="mtpType" type="text" value="${esc(cur.type)}" placeholder="اختياري" maxlength="20"></div>
@@ -2056,6 +2063,27 @@ function mtPlanSheet(plan, pat) {
     <div class="btn cream" data-mtx="1">إلغاء</div>`);
   const addMore = document.getElementById('mtAddMore');
   if (addMore) addMore.onclick = () => { close(); mtAddPlanSheet([{ phone: ph, name: nm }]); };
+  /* v0.67: رصيد فارما فلاي — مطابقة بالاسم المطبَّع، ومفيش تخمين: مش متأكد = «—» + ربط بالكود */
+  const stV = document.getElementById('mtStockV'), stC = document.getElementById('mtStockC'), stQ = document.getElementById('mtStockQ');
+  const loadStock = async () => {
+    if (!stV) return;
+    stV.textContent = '…'; if (stC) stC.textContent = '';
+    try {
+      const r = await withTimeout(rpcJ('rpc_item_stock', { p_branch_id: CFG.branch, p_names: [cur.item] }), 15000);
+      const row = (r && r.name !== undefined) ? r : null;
+      if (row && row.qty !== null && row.qty !== undefined) {
+        stV.textContent = qty(row.qty);
+        if (stC) stC.textContent = 'كود ' + (row.code || '—') + (row.linked ? ' · مربوط' : '');
+        if (stQ) stQ.style.display = 'none';
+      } else {
+        stV.textContent = '—';
+        if (stC) stC.textContent = row ? (row.hits > 1 ? 'الاسم متكرر — اربطه بكود' : 'مش متطابق — اربطه بكود') : 'مش متاح';
+        if (stQ) stQ.style.display = 'flex';
+      }
+    } catch (e) { stV.textContent = '—'; if (stC) stC.textContent = 'مقدرناش نجيب الرصيد'; if (stQ) stQ.style.display = 'flex'; }
+  };
+  loadStock();
+  if (stQ) stQ.onclick = () => mtLinkSheet(cur.item, () => loadStock());
   const fv = (id) => String((document.getElementById(id) || {}).value || '').trim();
   const read = () => {
     const item = fv('mtpItem'), type = fv('mtpType'), times = mtTimes(fv('mtpTimes'));
@@ -2246,6 +2274,40 @@ function mtAddPlanSheet(pats) {
     } catch (e) { goB.classList.remove('busy'); goB.innerHTML = checkI + 'إضافة الخطة'; sheetErr('mtaErr', srvMsg(e)); }
   };
 }
+/* ربط صنف العلاج بكود صنف حقيقي — بعد الربط الرصيد بيبقى دقيق */
+function mtLinkSheet(name, onDone) {
+  if (document.getElementById('mtlWrap')) return;
+  const close = mtSheetWrap('mtlWrap', 'ربط الصنف بكود', 'دور بالكود أو بالاسم واختار الصنف الصح', `
+    <div class="fld" style="margin-top:12px"><span>بحث</span><input id="mtlQ" type="text" placeholder="كود أو اسم الصنف" maxlength="60"></div>
+    <div class="okbtn" id="mtlGo" style="margin-top:10px">${checkI}دور</div>
+    <div id="mtlList" style="margin-top:12px;display:grid;grid-template-columns:1fr;gap:6px"></div>
+    <div class="terr" id="mtlErr"></div>
+    <div class="btn cream" data-mtx="1">إلغاء</div>`);
+  const q = document.getElementById('mtlQ');
+  const run = async () => {
+    const v = String((q || {}).value || '').trim();
+    if (!v) return sheetErr('mtlErr', 'اكتب كود أو اسم');
+    const list = document.getElementById('mtlList');
+    list.innerHTML = '<div class="note2">بيدور…</div>';
+    sheetErr('mtlErr', '');
+    try {
+      const rows = await many('items', Object.assign({ limit: 12, order: 'name_ar.asc', select: 'item_code,name_ar' }, B(), { or: '(item_code.ilike.*' + v + '*,name_ar.ilike.*' + v + '*)' })) || [];
+      if (!rows.length) { list.innerHTML = '<div class="note2">مفيش نتايج</div>'; return; }
+      list.innerHTML = rows.map(x => `<div class="chip" style="justify-content:space-between;font-size:10.5px;padding:0 12px" data-mtl="${esc(x.item_code || '')}"><span>${esc(cleanName(x.name_ar) || '—')}</span><b style="font-size:10px;opacity:.75">كود ${esc(x.item_code || '—')}</b></div>`).join('');
+      list.querySelectorAll('[data-mtl]').forEach(el => { el.onclick = async () => {
+        const code = el.getAttribute('data-mtl'); if (!code) return;
+        try {
+          const r = await withTimeout(rpcJ('rpc_item_link', { p_name: name, p_code: code }), 15000);
+          if (r && r.error) throw new Error(r.error);
+          close(); toast('اتربط بكود ' + code); if (onDone) onDone();
+        } catch (e) { sheetErr('mtlErr', srvMsg(e)); }
+      }; });
+    } catch (e) { list.innerHTML = ''; sheetErr('mtlErr', srvMsg(e)); }
+  };
+  const goB = document.getElementById('mtlGo'); if (goB) goB.onclick = run;
+  if (q) q.onkeydown = (e) => { if (e.key === 'Enter') run(); };
+}
+
 function bindMonthly() {
   const plans = (S.ui && S.ui.mtPlans) || [], pats = (S.ui && S.ui.mtPats) || [];
   const pBy = {}; pats.forEach(p => { pBy[String(p.phone)] = p; });
