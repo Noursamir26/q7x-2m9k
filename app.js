@@ -1431,7 +1431,7 @@ async function shortagesScreen() {
   bindUI();
   let rows = [], err = '', total = null, meta = null;
   try {
-    if (S.cache.shortages) { rows = S.cache.shortages.v; meta = S.cache.shortages.m; }
+    if (S.cache.shortages && (Date.now() - S.cache.shortages.at) < 60000) { rows = S.cache.shortages.v; meta = S.cache.shortages.m; }
     else {
       /* v0.68: rpc_shortage v2 — الفلترة stock < GREATEST(avg,1) والمطلوب = max(avg − stock, 1) */
       const r = await withTimeout(rpcJ('rpc_shortage', { p_branch_id: CFG.branch, p_filter: (S.ui.shFilter || 'moved') }), 25000);
@@ -1452,7 +1452,7 @@ async function shortagesScreen() {
   const zeroN = rows.filter(x => (num(x.stock_qty) || 0) <= 0).length;
   root().innerHTML = `<div class="sc">${shd('النواقص', 'أصناف محتاجة طلب', total === null ? '' : fmt(total) + ' صنف معروض')}
     ${err ? `<div class="err">${esc(err)}</div>` : ''}
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px"><div class="chip on" style="justify-content:center;padding:0 4px;font-size:10px">المقترحات</div><div class="chip" data-shgo="sheetch" style="justify-content:center;padding:0 4px;font-size:10px">نواقص الأكسل</div><div class="chip" data-shgo="shcart" style="justify-content:center;padding:0 4px;font-size:10px">السلة</div><div class="chip" data-shgo="shorders" style="justify-content:center;padding:0 4px;font-size:10px">الطلبات</div></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px"><div class="chip on" style="justify-content:center;padding:0 4px;font-size:10px">المقترحات</div><div class="chip" data-shgo="sheetch" style="justify-content:center;padding:0 4px;font-size:10px">المشتريات</div><div class="chip" data-shgo="shcart" style="justify-content:center;padding:0 4px;font-size:10px">السلة</div><div class="chip" data-shgo="shorders" style="justify-content:center;padding:0 4px;font-size:10px">الطلبات</div></div>
     ${card(`<div class="money"><div><i>محتاجة طلب فعلاً</i><b id="shNeed">${fmt(needN)}</b></div><div style="text-align:left"><i>رصيدها صفر</i><b id="shZero">${fmt(zeroN)}</b></div></div>`)}
     ${rows.length ? card(`<div class="rows">` + rows.map(x => row('warn', '#F6EFD9', cleanName(x.name_ar) || ('كود ' + (x.item_code || '—')), [x.stock_qty !== null ? 'رصيد ' + qty(x.stock_qty) : '', x.avg_daily_qty !== null ? 'متوسط ' + qty(x.avg_daily_qty) : '', x.category || ''].filter(Boolean).join(' · '), `<div style="display:flex;align-items:center;gap:7px;justify-content:flex-end"><div style="text-align:center"><span style="display:block;font-size:8.5px;font-weight:700;color:#9AA8A1;line-height:1.2">مقترح</span><span class="val" style="font-size:12px;font-weight:800">${x.suggested_order !== null ? fmt(x.suggested_order) : '—'}</span></div><div data-shadd="${esc(String(x.item_code || ''))}" data-nm="${esc(cleanName(x.name_ar) || '')}" data-q="${esc(String(num(x.suggested_order) || 1))}" style="width:30px;height:30px;border-radius:10px;background:#1E5E4A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;line-height:1;cursor:pointer">+</div></div>`)).join('') + `</div>`) : card(`<div class="lbl2">مفيش نواقص مسجّلة</div>`)}
     ${sup ? card(`<div class="lbl2">الموردين</div><div class="rows">${row('users', '#E7F0EB', sup, 'مورد الأصناف الأعلى احتياجًا', `<div class="rv">${esc(rows.filter(r => r.supplier_name === sup).length + ' صنف')}</div>`)}</div>`) : ''}
@@ -2626,7 +2626,7 @@ async function shOrdersScreen() {
    الصنف مش معاه كود في الشيت، فسطر السلة بياخد معرّف shd:<sheet_row> — مطابقة بالسطر مش بالاسم. */
 const SHD_PREFIX = 'shd:';    /* المفتاح الثابت row_key */
 const SHDR_PREFIX = 'shdr:';  /* احتياطي: رقم الصف — بيتغيّر لما الشيت يزحزح، فمش الأساس */
-const SHD_COLS = 'row_key,sheet_row,date,item_name,sheet_qty,status,customer_name,deposit,notes,ordered';
+const SHD_COLS = 'row_key,sheet_row,date,item_name,sheet_qty,status,customer_name,deposit,notes,ordered,supplier_ok';
 /* هل عمود row_key موجود فعلاً في القراءة الحالية؟ لو أيوه، الصف من غير مفتاح بيتخطى — مفيش اختراع مفتاح */
 let SHD_HAS_KEY = false;
 /* مفتاح سطر السلة: row_key لو العمود موجود، وإلا رقم الصف ببادئة مختلفة (العمود نفسه مش موجود) */
@@ -2667,38 +2667,67 @@ async function sheetShortRows() {
 /* الشاشة بتترسم أكتر من مرة، والتعليم بيحصل مرة واحدة — بنحتفظ بالنتيجة دقيقة
    عشان السطر الأخضر ما يختفيش في الرسمة التانية */
 let SH_MARK_CACHE = { at: 0, n: 0 };
+/* v0.72: «تم الطلب» بيتعلّم لحظة الإرسال للشركة (shMarkSent)،
+   ورد المورد بيحدّد «المورد قال موجود» أو بيشيل علامة «تم الطلب». */
 async function shMarkSheetOrdered() {
   if (!S.session || !S.session.access_token) return 0;
   if (SH_MARK_CACHE.n && (Date.now() - SH_MARK_CACHE.at) < 90000) return SH_MARK_CACHE.n;
-  let marked = 0;
+  let changed = 0;
   try {
     const ords = (await many('shortage_orders', { limit: 8, order: 'created_at.desc', select: 'id,status' })) || [];
+    const hdr = { apikey: CFG.key, Authorization: 'Bearer ' + S.session.access_token, 'Content-Type': 'application/json', Prefer: 'return=representation' };
     for (const o of ords) {
       if (o.status !== 'answered') continue;
       const r = await rpcTry('rpc_shortage_order', [{ p_order_id: o.id }, { order_id: o.id }]);
       const items = (r && r.data && r.data.items) || [];
       /* السيرفر بيرجّع item_id، وبعض النسخ بترجّع id — بنقبل الاتنين */
       const iidOf = (x) => (x && x.item_id !== undefined && x.item_id !== null) ? x.item_id : (x && x.id);
-      const okIds = items.filter(x => x.answer === 'ok' && isSheetCartId(iidOf(x))).map(iidOf);
-      if (!okIds.length) continue;
-      const hdr = { apikey: CFG.key, Authorization: 'Bearer ' + S.session.access_token, 'Content-Type': 'application/json', Prefer: 'return=representation' };
-      for (const id of okIds) {
+      for (const it of items) {
+        const id = iidOf(it);
+        if (!isSheetCartId(id)) continue;
         const key = rowKeyOf(id), num = rowNumOf(id);
-        const q = key ? ('row_key=eq.' + encodeURIComponent(key)) : ('sheet_row=eq.' + num);
-        if (!key && !num) continue;
-        const res = await fetch(CFG.url + '/rest/v1/shortage_daily?' + q + '&ordered=is.false', {
-          method: 'PATCH', headers: hdr, body: JSON.stringify({ ordered: true })
-        });
-        const body = await res.json().catch(() => null);
-        if (res.ok && Array.isArray(body)) marked += body.length;
+        const q = key ? ('row_key=eq.' + encodeURIComponent(key)) : (num ? ('sheet_row=eq.' + num) : '');
+        if (!q) continue;
+        let patch = null;
+        if (it.answer === 'ok') patch = { supplier_ok: true };
+        else if (it.answer === 'no') patch = { ordered: false, supplier_ok: false, ticked_at: null };
+        if (!patch) continue;
+        try {
+          const res = await fetch(CFG.url + '/rest/v1/shortage_daily?' + q, { method: 'PATCH', headers: hdr, body: JSON.stringify(patch) });
+          const body = await res.json().catch(() => null);
+          if (res.ok && Array.isArray(body)) changed += body.length;
+        } catch (e) {}
       }
     }
   } catch (e) {}
-  if (marked) SH_MARK_CACHE = { at: Date.now(), n: marked };
-  return marked;
+  if (changed) SH_MARK_CACHE = { at: Date.now(), n: changed };
+  return changed;
 }
+
+/* v0.72: لحظة الإرسال للشركة — كل صنف في السلة جاي من الشيت يتعلّم «تم الطلب» فورًا */
+async function shMarkSent() {
+  if (!S.session || !S.session.access_token) return 0;
+  const rows = ((S.cache && S.cache.shCart) || []).filter(x => isSheetCartId(x.item_id));
+  if (!rows.length) return 0;
+  const hdr = { apikey: CFG.key, Authorization: 'Bearer ' + S.session.access_token, 'Content-Type': 'application/json', Prefer: 'return=representation' };
+  let n = 0;
+  for (const x of rows) {
+    const id = String(x.item_id || '');
+    const key = rowKeyOf(id), num = rowNumOf(id);
+    const q = key ? ('row_key=eq.' + encodeURIComponent(key)) : (num ? ('sheet_row=eq.' + num) : '');
+    if (!q) continue;
+    try {
+      const res = await fetch(CFG.url + '/rest/v1/shortage_daily?' + q, { method: 'PATCH', headers: hdr, body: JSON.stringify({ ordered: true, supplier_ok: false }) });
+      const body = await res.json().catch(() => null);
+      if (res.ok && Array.isArray(body)) n += body.length;
+    } catch (e) {}
+  }
+  SH_MARK_CACHE = { at: 0, n: 0 };
+  return n;
+}
+
 async function sheetShortScreen() {
-  root().innerHTML = `<div class="sc">${shd('نواقص الأكسل', 'شيت المشتريات')}<div class="loading">بيحمّل…</div></div>${nav(4)}`;
+  root().innerHTML = `<div class="sc">${shd('المشتريات', 'شيت المشتريات')}<div class="loading">بيحمّل…</div></div>${nav(4)}`;
   bindUI();
   let rows = [], err = '', marked = 0;
   try { marked = await shMarkSheetOrdered(); } catch (e) {}
@@ -2707,62 +2736,48 @@ async function sheetShortScreen() {
   const done = rows.filter(x => x.ordered === true).length;
   const keyless = rows.filter(x => !sheetId(x)).length;
   const open = rows.length - done;
-  /* عمود الحالة بيتشال لو الشيت مش بيحط حالات خالص — عمود كله شرطات مش مفيد */
-  const hasStatus = rows.some(x => String(x.status || '').trim() !== '');
-  const tcell = 'padding:6px 4px;font-size:10.5px;font-weight:700;line-height:1.4;vertical-align:middle';
-  const thead = 'padding:7px 4px;font-size:8.5px;font-weight:800;color:#6C7A74;letter-spacing:0;text-align:right;white-space:nowrap';
-  const stTone = (st) => {
-    const t = String(st || '');
-    if (/توفير/.test(t)) return { bg: '#F6EFD9', fg: '#7A6420' };
-    if (/اتسال|اتسأل|سؤال/.test(t)) return { bg: '#E8EFF3', fg: '#2E4E63' };
-    if (/مش متاح|غير متاح|خلصان/.test(t)) return { bg: '#FBEAEA', fg: '#8B2B2B' };
-    return { bg: '#EFF3F1', fg: '#4A5A54' };
-  };
-  root().innerHTML = `<div class="sc">${shd('نواقص الأكسل', 'شيت المشتريات', rows.length ? fmt(rows.length) + ' صنف' : '')}
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px"><div class="chip" data-shgo="shortages" style="justify-content:center;padding:0 4px;font-size:10px">المقترحات</div><div class="chip on" style="justify-content:center;padding:0 4px;font-size:10px">نواقص الأكسل</div><div class="chip" data-shgo="shcart" style="justify-content:center;padding:0 4px;font-size:10px">السلة</div><div class="chip" data-shgo="shorders" style="justify-content:center;padding:0 4px;font-size:10px">الطلبات</div></div>
+  root().innerHTML = `<div class="sc">${shd('المشتريات', 'شيت المشتريات', rows.length ? fmt(rows.length) + ' صنف' : '')}
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px"><div class="chip" data-shgo="shortages" style="justify-content:center;padding:0 4px;font-size:10px">المقترحات</div><div class="chip on" style="justify-content:center;padding:0 4px;font-size:10px">المشتريات</div><div class="chip" data-shgo="shcart" style="justify-content:center;padding:0 4px;font-size:10px">السلة</div><div class="chip" data-shgo="shorders" style="justify-content:center;padding:0 4px;font-size:10px">الطلبات</div></div>
+    <div class="btn" data-shxls="1" style="margin-top:12px;background:#E7F0EB;color:#1E5E4A;border:1px solid #C6DED2;box-shadow:none">${sv('download')}تصدير إكسل للقائمة (${esc(fmt(rows.length))} صنف)</div>
     ${err ? errBox(err) : ''}
-    ${marked ? `<div class="note" style="background:#E7F0EB;border-color:#C6DED2;color:#1E5E4A;font-weight:800">اتعلّم «تم الطلب» على ${fmt(marked)} صنف في الشيت بعد رد المورد.</div>` : ''}
+    ${marked ? `<div class="note" style="background:#E7F0EB;border-color:#C6DED2;color:#1E5E4A;font-weight:800">اتحدّثت حالة ${fmt(marked)} صنف من رد المورد: اللي رجع موجود اتعلّم «المورد قال موجود»، واللي مش موجود اتشال عنه «تم الطلب».</div>` : ''}
     ${keyless ? `<div class="note" style="background:#FDECEC;border-color:#F3C9C9;color:#8B2B2B">${fmt(keyless)} صف في الشيت من غير مفتاح — بيتعرض بس ومش هينفع يتحط في السلة. لازم الشيت يدّيهم مفتاح.</div>` : ''}
     ${rows.length ? card(`<div class="money"><div><i>لسه محتاج طلب</i><b>${fmt(open)}</b></div><div style="text-align:left"><i>تم الطلب</i><b>${fmt(done)}</b></div></div>`) : ''}
-    ${rows.length ? card(`<div style="display:grid;grid-template-columns:40px 1fr 66px ${hasStatus ? '58px' : '0px'};border-bottom:1px solid #E6EDE9;margin:-2px -2px 0">
-        <div style="${thead}">التاريخ</div><div style="${thead}">الصنف</div><div style="${thead};text-align:center">كمية الشيت</div>${hasStatus ? `<div style="${thead};text-align:center">الحالة</div>` : ''}
-      </div>` + rows.map((x, ix) => {
-        const q = String(x.sheet_qty === null || x.sheet_qty === undefined ? '' : x.sheet_qty).trim();
-        const qNum = shdNum(q);
-        const qTxt = (q && qNum === null) ? q : '';
+    ${rows.length ? card(`<div class="rows">` + rows.map((x, ix) => {
+        const qRaw = String(x.sheet_qty === null || x.sheet_qty === undefined ? '' : x.sheet_qty).trim();
+        const qNum = shdNum(qRaw);
+        const qTxt = (qRaw && qNum === null) ? qRaw : '';
         const st = String(x.status || '').trim();
-        const tone = stTone(st);
-        const meta = [];
-        if (x.customer_name) meta.push('العميل: ' + String(x.customer_name));
-        if (x.deposit !== null && x.deposit !== undefined && String(x.deposit).trim() !== '') meta.push('عربون: ' + String(x.deposit));
-        if (x.notes) meta.push('ملاحظات: ' + String(x.notes));
-        return `<div style="border-bottom:1px solid #EDF2EF;${x.ordered === true ? 'opacity:.55;' : ''}">
-          <div style="display:grid;grid-template-columns:40px 1fr 66px ${hasStatus ? '58px' : '0px'};align-items:center">
-            <div style="${tcell};color:#6C7A74;font-variant-numeric:tabular-nums">${esc(shdDay(x.date))}</div>
-            <div style="${tcell};font-size:11.5px;font-weight:800;color:#0F3D33">${esc(cleanName(x.item_name) || '—')}</div>
-            <div style="${tcell};text-align:center;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums">${qNum !== null ? esc(String(qNum)) : '<span style="color:#C3CCC7">—</span>'}</div>
-            ${hasStatus ? `<div style="${tcell};text-align:center"><span style="display:inline-block;background:${tone.bg};color:${tone.fg};font-size:9.5px;font-weight:800;border-radius:8px;padding:3px 6px;line-height:1.3">${esc(st || '—')}</span></div>` : ''}
-          </div>
-          ${(st || qTxt) ? `<div style="display:flex;flex-wrap:wrap;gap:5px;padding:0 4px 6px">
-            ${qTxt ? `<span style="display:inline-block;background:#F6EFD9;color:#7A6420;font-size:9.5px;font-weight:800;border-radius:8px;padding:3px 7px;line-height:1.4">كمية الشيت: ${esc(qTxt)}</span>` : ''}
-            ${st ? `<span style="display:inline-block;background:${tone.bg};color:${tone.fg};font-size:9.5px;font-weight:800;border-radius:8px;padding:3px 7px;line-height:1.4">${esc(st)}</span>` : ''}
-          </div>` : ''}
-          ${meta.length ? `<div style="padding:0 4px 7px;font-size:10px;font-weight:700;color:#8A968F;line-height:1.5">${esc(meta.join(' · '))}</div>` : ''}
-          ${(x.ordered !== true && !sheetId(x) && keyless < rows.length)
-            ? `<div style="padding:0 4px 8px;font-size:9.5px;font-weight:800;color:#8B2B2B">مفيش مفتاح للصف — مش هينفع يتحط في السلة</div>`
-            : ''}
-          ${x.ordered === true
-            ? `<div style="padding:0 4px 8px"><span style="display:inline-flex;align-items:center;gap:5px;background:#E7F0EB;color:#1E5E4A;font-size:9.5px;font-weight:800;border-radius:8px;padding:4px 8px;white-space:nowrap">${checkI}تم الطلب</span></div>`
-            : (sheetId(x) ? `<div style="display:flex;align-items:center;gap:6px;padding:0 4px 8px">
-                 <div class="fld" style="width:74px;height:30px;flex:none"><input id="shdq${ix}" type="number" inputmode="numeric" min="1" placeholder="الكمية" value="${qNum !== null ? esc(String(qNum)) : ''}" style="text-align:center;font-size:12px"></div>
-                 <div class="btn" data-shdadd="${ix}" style="flex:none;height:30px;font-size:10.5px;padding:0 14px;background:#E7F0EB;color:#1E5E4A;border:1px solid #C6DED2;box-shadow:none"><b style="font-size:14px;font-weight:800;margin-left:4px">+</b>أضف للسلة</div>
-               </div>` : '')}
+        const sub = [
+          shdDay(x.date),
+          st,
+          qTxt ? ('في الشيت: ' + qTxt) : '',
+          x.customer_name ? ('عميل: ' + String(x.customer_name)) : '',
+          x.notes ? ('ملاحظات: ' + String(x.notes)) : ''
+        ].filter(Boolean).join(' · ');
+        const right = x.ordered === true
+          ? `<span style="display:inline-flex;align-items:center;gap:4px;background:#E7F0EB;color:#1E5E4A;font-size:9.5px;font-weight:800;border-radius:8px;padding:4px 8px;white-space:nowrap">${checkI}تم الطلب</span>`
+          : (sheetId(x)
+              ? `<div style="display:flex;align-items:center;gap:6px">
+                   <div class="fld" style="width:62px;height:30px;flex:none"><input id="shdq${ix}" type="number" inputmode="numeric" min="1" placeholder="كمية" value="${qNum !== null ? esc(String(qNum)) : ''}" style="text-align:center;font-size:12px"></div>
+                   <div data-shdadd="${ix}" style="width:30px;height:30px;border-radius:10px;background:#1E5E4A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;line-height:1;cursor:pointer">+</div>
+                 </div>`
+              : `<span style="font-size:9.5px;font-weight:800;color:#8B2B2B;white-space:nowrap">مفيش مفتاح</span>`);
+        const okBadge = x.supplier_ok === true
+          ? `<span style="display:inline-block;background:#E7F0EB;color:#1E5E4A;font-size:9.5px;font-weight:800;border-radius:8px;padding:2px 7px;margin-right:6px">المورد قال موجود</span>`
+          : '';
+        return `<div class="row" style="${x.ordered === true ? 'opacity:.62;' : ''}">
+          <div class="ic" style="background:#F6EFD9">${sv('box')}</div>
+          <div class="rt"><b>${esc(cleanName(x.item_name) || '—')}</b>${(okBadge || sub) ? `<span>${okBadge}${esc(sub)}</span>` : ''}</div>
+          ${right}
         </div>`;
       }).join('') + `</div>`) : (err ? '' : emptyBox('مفيش صفوف في شيت المشتريات'))}
     <div class="note">كمية الشيت زي ما هي في الشيت — للعرض بس (رقم أو «كله توفير» أو «اتسال عليه»). الكمية اللي بتطلبها انت اللي تكتبها في الخانة. اللي «تم الطلب» بيتعلّم لوحده في الشيت بعد رد المورد.</div>
   </div>${nav(4)}`;
   bindUI();
   document.querySelectorAll('[data-shgo]').forEach(el => { el.onclick = () => go(el.getAttribute('data-shgo')); });
+  const xlsBtn = document.querySelector('[data-shxls]');
+  if (xlsBtn) xlsBtn.onclick = () => shExportXlsx(null, 'purchases');
   document.querySelectorAll('[data-shdadd]').forEach(el => {
     el.onclick = async (ev) => {
       const b = ev.currentTarget;
@@ -2797,6 +2812,7 @@ async function shCartScreen() {
   S.cache.shCart = rows;
   const total = rows.reduce((a, x) => a + (num(x.qty) || 0), 0);
   root().innerHTML = `<div class="sc">${shd('سلة النواقص', 'اللي لسه محتاج طلب', rows.length ? fmt(rows.length) + ' صنف' : '')}
+    ${card(`<div class="row" data-shgo="sheetch" style="cursor:pointer"><div class="ic" style="background:#F6EFD9">${sv('file')}</div><div class="rt"><b>المشتريات</b><span>شيت المشتريات — ضيف منه للسلة</span></div><div style="display:flex;color:#9AA8A1">${chevL}</div></div>`)}
     ${err ? errBox(err) : ''}
     ${last && last.status === 'answered' ? `<div class="note" style="background:#E7F0EB;border-color:#C6DED2">آخر رد من «${esc(last.company || '—')}»: رجع موجود ${fmt(num(last.ok_count) || 0)} صنف وخرجوا من السلة، وفضل ${fmt(num(last.no_count) || 0)} صنف هنا.</div>` : ''}
     ${rows.length ? card(`<div class="rows">` + rows.map((x, i) => `<div class="row" data-shci="${i}" style="cursor:pointer">
@@ -2818,6 +2834,8 @@ async function shCartScreen() {
   document.querySelectorAll('[data-shci]').forEach(el => {
     el.onclick = () => { const i = parseInt(el.getAttribute('data-shci'), 10); const x = (S.cache.shCart || [])[i]; if (x) shCartItemSheet(x); };
   });
+  const shPurch = document.querySelector('[data-shgo="sheetch"]');
+  if (shPurch) shPurch.onclick = () => go('sheetch');
   const send = document.getElementById('shSend');
   if (send) send.onclick = () => shCreateOrder(send);
   const xl = document.getElementById('shXls'); if (xl) xl.onclick = () => shExportXlsx();
@@ -2900,6 +2918,7 @@ async function shCreateOrder(btn) {
     ]);
     if (!r || !r.ok) throw new Error(((r && r.data && (r.data.error || r.data.message)) || 'http_' + ((r && r.status) || 0)));
     const d = r.data || {};
+    try { await shMarkSent(); } catch (e) {}
     clearAppCache();
     shLinkSheet(d);
   } catch (e) {
@@ -2974,10 +2993,11 @@ async function shOrderScreen() {
 }
 
 /* تنزيل الإكسل — بيتولد على السيرفر (دالة shortage-export) عشان الملف يطلع واحد لكل الأجهزة */
-async function shExportXlsx(orderId) {
+async function shExportXlsx(orderId, scope) {
   try {
     const tok = S.session && S.session.access_token;
-    const url = CFG.url + '/functions/v1/shortage-export' + (orderId ? '?order_id=' + encodeURIComponent(orderId) : '');
+    const qs = orderId ? ('?order_id=' + encodeURIComponent(orderId)) : (scope ? ('?scope=' + encodeURIComponent(scope)) : '');
+    const url = CFG.url + '/functions/v1/shortage-export' + qs;
     const r = await fetch(url, { headers: { apikey: CFG.key, Authorization: 'Bearer ' + tok } });
     if (!r.ok) throw new Error('http_' + r.status);
     const j = await r.json().catch(() => null);
