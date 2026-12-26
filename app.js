@@ -1230,7 +1230,7 @@ async function todayScreen() {
     ${card(`<div class="rows">
       ${row('clock', '#E8EFF3', 'الوردية', sh && sh.closed_at ? 'اتقفلت ' + dtW(sh.closed_at) : (sh ? 'مفتوحة من ' + dtW(sh.opened_at) : 'مفيش وردية'), `<div class="rv">${esc(sh && sh.closed_at ? 'مقفولة' : (sh ? 'مفتوحة' : '—'))}</div>`)}
       ${row('card', '#F6EFD9', 'آخر حركة', hasLast ? (bal.lastKind === 'in' ? 'تحصيل · ' : 'منصرف · ') + lastTxt : lastTxt, `<div class="rv">${lastAmt}</div>`)}
-      <div class="row"><div class="ic" style="background:#E7F0EB">${sv('warn')}</div><div class="rt"><b>نواقص محتاجة طلب</b><span id="tdShortL">بيتحسب…</span></div><div class="rv" id="tdShortV">—</div></div>
+      <div class="row" data-go="shortages" style="cursor:pointer"><div class="ic" style="background:#E7F0EB">${sv('warn')}</div><div class="rt"><b>نواقص محتاجة طلب</b><span id="tdShortL">بيتحسب…</span></div><div class="rv" id="tdShortV">—</div></div>
       ${row('pill', '#F3EDE0', 'علاج شهري مستني', renewN === null ? 'مش متاح' : (renewN === 0 ? 'مفيش تجديد خلال ٥ أيام' : fmt(renewN) + ' تجديد · أقربها ' + nearTxt), `<div class="rv">${renewN !== null ? fmt(renewN) : '—'}</div>`)}
       ${row('user', '#E8EFF3', 'عملاء جدد', newCust !== null ? 'اتضافوا من بداية الوردية' : 'مش مسجل في السينك', `<div class="rv">${newCust !== null ? fmt(newCust) : '—'}</div>`)}
       ${row('file', '#E7F0EB', 'مبيعات أمس', 'اليوم كامل · ' + y.slice(8) + '/' + y.slice(5, 7), `<div class="rv val">${ySales !== null ? money(ySales) : '—'}</div>`)}
@@ -4059,7 +4059,7 @@ async function profileScreen() {
 
 /* ---------- المزيد ---------- */
 function moreScreen() {
-  const tiles = [['card', 'الحسابات', 'accounts'], ['pill', 'العلاج الشهري', 'monthly'], ['box', 'الأصناف', 'items'], ['alt', 'البدائل', 'alts'], ['users', 'الموظفين', 'staff'],
+  const tiles = [['box', 'النواقص', 'shortages'], ['card', 'الحسابات', 'accounts'], ['pill', 'العلاج الشهري', 'monthly'], ['box', 'الأصناف', 'items'], ['alt', 'البدائل', 'alts'], ['users', 'الموظفين', 'staff'],
                  ['file', 'التقارير', 'reports'], ['clock', 'حضور وانصراف', 'team'], ['card', 'الرواتب', 'payroll'], ['card', 'التقفيل اليومي', 'closing'], ['tag', 'الأقسام', 'sections'], ['shield', 'الصلاحيات', 'permissions'], ['clock', 'الورديات', 'shifts'],
                  ['home', 'اليوم', 'today'], ['user', 'العملاء', 'customers'], ['chart', 'نتيجة المبيعات', 'msales'], ['star', 'الأعلى مبيعًا', 'top'], ['gear', 'الإعدادات', 'settings']];
   root().innerHTML = `<div class="sc">${shd('المزيد', 'كل حاجة في التطبيق')}${branchSwitchHtml()}
