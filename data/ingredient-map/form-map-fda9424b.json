@@ -1,0 +1,32 @@
+{
+ "generated": "2026-12-30",
+ "why": "A systemic dose rule must not be offered for a cream, eye drop or inhaler that shares the ingredient. Classify by item name; the catalogue group field is unreliable.",
+ "order": "first match wins: ophthalmic, rectal, injectable, inhaled, topical, oral",
+ "classes": [
+  {
+   "form": "ophthalmic",
+   "pattern": "E\\s*[/\\\\]\\s*E|EYE|OPHTH|\\bOCC\\b|E\\.D\\b"
+  },
+  {
+   "form": "rectal",
+   "pattern": "\\d+\\s*SUPPS?\\b|\\bSUPPS?\\b|SUPPOSIT|OVULE|PESSAR|ENEMA|RECTAL|VAGINAL"
+  },
+  {
+   "form": "injectable",
+   "pattern": "\\d+\\s*VL\\b|\\bVL\\b|\\d+\\s*AMPS?\\b|\\bAMPS?\\b|\\d+\\s*VIAL|\\bVIAL|INFUSION|\\bINF\\b|\\bI\\.?V\\b|\\bI\\.?M\\b"
+  },
+  {
+   "form": "inhaled",
+   "pattern": "INHAL|DISKUS|AEROSOL|NEBUL|ROTACAP|TURBUHAL|RESPULE|EVOHALER|\\bHFA\\b"
+  },
+  {
+   "form": "topical",
+   "pattern": "CREAM|\\bCRM\\b|OINT|\\bUNG\\b|EMULGEL|\\bGEL\\b|LOTION|\\bLOT\\b|FOAM|LINIMENT|PLASTER|PATCH|SPRAY|SHAMPOO|SOAP|CLEANSER|MASK\\b|DOUCHE|MOUTH WASH|GARGLE|PAINT|SERUM|SUNSCREEN|SUNBLOCK|DEODORANT"
+  },
+  {
+   "form": "oral",
+   "pattern": "\\d+\\s*TABS?\\b|\\bTABS?\\b|\\d+\\s*T\\b|\\d+\\s*CAPS?\\b|\\bCAPS?\\b|\\d+\\s*CP\\b|\\bSYP\\b|\\bSUSP|\\d+\\s*SACH|\\bSACH|\\d+\\s*GRAN|\\bGRAN|\\bEFF\\b|\\bCHEW|\\d+\\s*DROPS?|\\bDROPS\\b|\\bDRP|\\bSOL\\b|SOLUTION|\\bPOWD|\\bELIX|\\bSYRUP|\\d+\\s*CC\\b|\\d+\\s*CARD\\b|\\bCARD\\b"
+  }
+ ],
+ "caveat": "Digit-adjacent tokens are everywhere (20TAB, 14T, 1VL, 6AMP, 5SUPP, 60CC), so every token allows a number in front. Items whose name is only a brand (PANADOL ADVANCE) stay unknown; for those, no form filter is possible and the panel should say which route the rule assumes."
+}

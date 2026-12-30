@@ -1,0 +1,348 @@
+{
+ "pending": "age-band dosing",
+ "generated": "2026-12-30",
+ "reason": "computeDose supports a single fixed mg per ingredient; these drugs are dosed by age band, so a single number would be wrong for most ages. Each entry carries the band table, ready for a generic bands branch in the app.",
+ "rules": [
+  {
+   "ingredient": "chlorpheniramine",
+   "route": "oral",
+   "paediatric": true,
+   "bands": [
+    {
+     "min_age": 12,
+     "max_age": 24,
+     "mg": 1,
+     "per_day": 2
+    },
+    {
+     "min_age": 24,
+     "max_age": 72,
+     "mg": 1,
+     "per_day": 4
+    },
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 2,
+     "per_day": 4
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 4,
+     "per_day": 4
+    }
+   ],
+   "note": "١–٢ سنة: ١ مجم مرتين · ٢–٦ سنين: ١ مجم كل ٤–٦ ساعات (٦ مجم/يوم) · ٦–١٢ سنة: ٢ مجم كل ٤–٦ ساعات (١٢ مجم/يوم) · ١٢ سنة وأكثر: ٤ مجم كل ٤–٦ ساعات (٢٤ مجم/يوم).",
+   "source": "openFDA drug label — chlorpheniramine (children directions)",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02fbe8b3-49e2-8712-e063-6294a90add50",
+   "source_quote": "adults & children 12 yrs & over 30 mL every 6 hrs; children 6 to under 12 yrs 15 mL every 6 hrs; children under 4 yrs do not use"
+  },
+  {
+   "ingredient": "loratadine",
+   "route": "oral",
+   "paediatric": true,
+   "bands": [
+    {
+     "min_age": 24,
+     "max_age": 72,
+     "mg": 5,
+     "per_day": 1
+    },
+    {
+     "min_age": 72,
+     "max_age": null,
+     "mg": 10,
+     "per_day": 1
+    }
+   ],
+   "note": "٢–٥ سنين: ٥ مجم مرة يوميًا · ٦ سنين وأكثر: ١٠ مجم مرة يوميًا.",
+   "source": "openFDA drug label — DYE-FREE CHILDRENS LORATADINE",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01d6de60-58b0-453f-a0be-95146ce29ea3",
+   "source_quote": "adults and children 6 years and over chew 2 tablets daily; children 2 to under 6 years of age chew 1 tablet daily."
+  },
+  {
+   "ingredient": "fexofenadine",
+   "route": "oral",
+   "paediatric": true,
+   "bands": [
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 30,
+     "per_day": 2
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 60,
+     "per_day": 2
+    }
+   ],
+   "note": "٦–١١ سنة: ٣٠ مجم كل ١٢ ساعة · ١٢ سنة وأكثر: ٦٠ مجم كل ١٢ ساعة (١٨٠ مجم/يوم كحد أقصى للكبار).",
+   "source": "openFDA drug label — Childrens Allegra Allergy",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06115cea-5a44-409d-85ed-bb71743491c1",
+   "source_quote": "adults and children 12 years of age and over take 2 tablets every 12 hours; children 6 to under 12 years of age take 1 tablet every 12 hours."
+  },
+  {
+   "ingredient": "desloratadine",
+   "route": "oral",
+   "paediatric": true,
+   "bands": [
+    {
+     "min_age": 12,
+     "max_age": 72,
+     "mg": 1.25,
+     "per_day": 1
+    },
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 2.5,
+     "per_day": 1
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 5,
+     "per_day": 1
+    }
+   ],
+   "note": "١٢ شهر–٥ سنين: ١٫٢٥ مجم · ٦–١١ سنة: ٢٫٥ مجم · ١٢ سنة وأكثر: ٥ مجم، مرة يوميًا.",
+   "source": "openFDA drug label — Desloratadine Oral Solution",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f",
+   "source_quote": "Children 6 to 11 Years of Age: 1 teaspoonful (2.5 mg in 5 mL) once daily. Children 12 Months to 5 Years of Age: 1/2 teaspoonful (1.25 mg in 2.5 mL) once daily."
+  },
+  {
+   "ingredient": "diphenhydramine",
+   "route": "oral",
+   "paediatric": true,
+   "bands": [
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 25,
+     "per_day": 4
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 50,
+     "per_day": 4
+    }
+   ],
+   "note": "٦–١١ سنة: ٢٥ مجم كل ٤–٦ ساعات · ١٢ سنة وأكثر: ٥٠ مجم كل ٤–٦ ساعات، بحد أقصى ٦ جرعات/يوم. ممنوع أقل من ٦ سنين.",
+   "source": "openFDA drug label — DIPHENHYDRAMINE HYDROCHLORIDE",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0203d919-dc1f-cca0-e063-6394a90aa1aa",
+   "source_quote": "adults and children 12 years and over 1 to 2 capsules; children 6 to under 12 years 1 capsule; children under 6 years do not use this product in children under 6 years of age."
+  },
+  {
+   "ingredient": "folic acid",
+   "route": "oral",
+   "paediatric": true,
+   "bands": [
+    {
+     "min_age": 0,
+     "max_age": 48,
+     "mg": 0.3,
+     "per_day": 1
+    },
+    {
+     "min_age": 48,
+     "max_age": null,
+     "mg": 0.4,
+     "per_day": 1
+    }
+   ],
+   "note": "الأطفال أقل من ٤ سنين: ٠٫٣ مجم/يوم · ٤ سنين وأكثر: ٠٫٤ مجم/يوم · الحمل والرضاعة: ٠٫٨ مجم/يوم.",
+   "source": "openFDA drug label — Folic Acid",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03b0aee4-804a-de63-e063-6394a90a6635",
+   "source_quote": "a daily maintenance level should be used, i.e., 0.1 mg for infants and up to 0.3 mg for children under 4 years of age, 0.4 mg for adults and children 4 or more years of age, and 0.8 mg for pregnant and lactating women."
+  },
+  {
+   "ingredient": "salbutamol",
+   "route": "oral",
+   "paediatric": true,
+   "bands": [
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 2,
+     "per_day": 3
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 4,
+     "per_day": 3
+    }
+   ],
+   "note": "فمويًا: ٦–١٢ سنة ٢ مجم ٣–٤ مرات/يوم · أكثر من ١٢ سنة ٢–٤ مجم ٣–٤ مرات/يوم. البخاخة: بخة إلى بختين عند الحاجة.",
+   "source": "openFDA drug label — Albuterol (oral tablets)",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=230d66fc-f62c-42a6-adb3-0a0f879c8ad4",
+   "source_quote": "Pediatric Patients 6 to 12 Years of Age: the usual dosage is 2 mg three or four times a day. Adults and Pediatric Patients Over 12 Years of Age: usual starting dosage is 2 or 4 mg three or four times a day."
+  },
+  {
+   "ingredient": "ambroxol",
+   "route": "oral",
+   "paediatric": true,
+   "unit": "mg",
+   "bands": [
+    {
+     "min_age": 0,
+     "max_age": 24,
+     "mg": 7.5,
+     "per_day": 2
+    },
+    {
+     "min_age": 24,
+     "max_age": 72,
+     "mg": 7.5,
+     "per_day": 3
+    },
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 15,
+     "per_day": 3
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 30,
+     "per_day": 3
+    }
+   ],
+   "note": "أقل من سنتين: ٧٫٥ مجم مرتين · ٢–٥ سنين: ٧٫٥ مجم ٣ مرات · ٦–١٢ سنة: ١٥ مجم ٢–٣ مرات · ١٢ سنة وأكثر: ٣٠ مجم ٣ مرات ثم ٣٠ مجم مرتين.",
+   "source": "German Fachinformation — Ambroxol-ratiopharm Hustensaft 15 mg/5 ml",
+   "source_url": "https://www.ratiopharm.de/assets/products/de/label/Ambroxol-ratiopharm%20Hustensaft%20-%208.pdf?pzn=563105",
+   "source_quote": "Kinder bis 2 Jahre nehmen 2-mal taeglich je 2,5 ml (15 mg/Tag). Kinder von 2 bis 5 Jahren 3-mal taeglich je 2,5 ml (22,5 mg/Tag). Kinder von 6 bis 12 Jahren 2-3-mal taeglich je 5 ml (30-45 mg/Tag)."
+  },
+  {
+   "ingredient": "bromhexine",
+   "route": "oral",
+   "paediatric": true,
+   "unit": "mg",
+   "bands": [
+    {
+     "min_age": 60,
+     "max_age": 120,
+     "mg": 4,
+     "per_day": 3
+    },
+    {
+     "min_age": 120,
+     "max_age": null,
+     "mg": 8,
+     "per_day": 3
+    }
+   ],
+   "note": "٥–١٠ سنين: ٤–٨ مجم ٣ مرات · أكثر من ١٠ سنين: ٤–١٦ مجم ٣ مرات. ممنوع أقل من سنتين وغير مناسب أقل من ٥ سنين.",
+   "source": "Dutch SmPC (CBG-MEB) — Bisolvon 8 mg tablets (bromhexine)",
+   "source_url": "https://db.cbg-meb.nl/smpc/h09246_smpc.pdf",
+   "source_quote": "Volwassenen en kinderen boven 10 jaar 3 maal daags 4-16 mg. Kinderen van 5-10 jaar 3 maal daags 4-8 mg."
+  },
+  {
+   "ingredient": "guaifenesin",
+   "route": "oral",
+   "paediatric": true,
+   "unit": "mg",
+   "bands": [
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 200,
+     "per_day": 4
+    }
+   ],
+   "note": "٦–١٢ سنة: ١٠ مل شراب ٤ مرات يوميًا (٢٠٠ مجم للجرعة، ٤٠٠ مجم/يوم كحد أقصى). ممنوع أقل من ٦ سنين.",
+   "source": "UK SmPC (emc) — Benylin Children's Chesty Coughs (guaifenesin 100 mg/5 ml)",
+   "source_url": "https://www.medicines.org.uk/emc/product/1479/smpc",
+   "source_quote": "Children aged 6 to 12 years: 10 ml syrup four times daily. Maximum daily dose: 40 ml syrup (400 mg guaifenesin). Contraindicated in children under the age of 6 years."
+  },
+  {
+   "ingredient": "nystatin",
+   "route": "oral",
+   "paediatric": true,
+   "unit": "units",
+   "bands": [
+    {
+     "min_age": 0,
+     "max_age": null,
+     "mg": 100000,
+     "per_day": 4
+    }
+   ],
+   "note": "الرضع والأطفال: ١ مل (١٠٠٠٠٠ وحدة) ٤ مرات يوميًا في الفم. الوقاية للمواليد: ١ مل مرة يوميًا.",
+   "source": "UK SmPC (emc) — Nystan Oral Suspension (nystatin 100,000 units/ml)",
+   "source_url": "https://www.medicines.org.uk/emc/product/408/smpc",
+   "source_quote": "In intestinal and oral candidosis (thrush) in infants and children, 1 ml should be dropped into the mouth four times a day. For prophylaxis in the newborn the suggested dose is 1 ml once daily."
+  },
+  {
+   "ingredient": "miconazole",
+   "route": "oral",
+   "paediatric": true,
+   "unit": "ml",
+   "bands": [
+    {
+     "min_age": 4,
+     "max_age": 24,
+     "mg": 1.25,
+     "per_day": 4
+    },
+    {
+     "min_age": 24,
+     "max_age": null,
+     "mg": 2.5,
+     "per_day": 4
+    }
+   ],
+   "note": "جل فموي: ٤–٢٤ شهر ١٫٢٥ مل ٤ مرات يوميًا بعد الأكل · سنتين وأكثر ٢٫٥ مل ٤ مرات يوميًا.",
+   "source": "UK SmPC (emc) — Daktarin Oral Gel (miconazole)",
+   "source_url": "https://www.medicines.org.uk/emc/product/14746/smpc",
+   "source_quote": "Infants: 4-24 months: 1.25 ml of gel, applied four times a day after meals. Adults and children 2 years of age and older: 2.5 mL of gel, applied four times a day after meals."
+  },
+  {
+   "ingredient": "cholecalciferol",
+   "route": "oral",
+   "paediatric": true,
+   "unit": "iu",
+   "bands": [
+    {
+     "min_age": 0,
+     "max_age": null,
+     "mg": 800,
+     "per_day": 1
+    }
+   ],
+   "note": "٨٠٠ وحدة مرة يوميًا، وبحد أقصى ٤٠٠٠ وحدة/يوم. الوقاية للأطفال ٤٠٠ وحدة/يوم من عمر يوم.",
+   "source": "UK SmPC (emc) — Fultium-D3 800IU capsules",
+   "source_url": "https://www.medicines.org.uk/emc/product/2813/smpc",
+   "source_quote": "Recommended dose: One capsule per day. The daily dose should not exceed 4,000 IU (5 capsules per day)."
+  },
+  {
+   "ingredient": "omeprazole",
+   "route": "oral",
+   "paediatric": true,
+   "unit": "mg",
+   "bands": [
+    {
+     "min_age": 12,
+     "max_age": 24,
+     "mg": 10,
+     "per_day": 1
+    },
+    {
+     "min_age": 24,
+     "max_age": null,
+     "mg": 20,
+     "per_day": 1
+    }
+   ],
+   "note": "من سنة و١٠ كجم: ١٠ مجم مرة يوميًا (وتزاد إلى ٢٠). من سنتين وأكثر من ٢٠ كجم: ٢٠ مجم مرة يوميًا (وتزاد إلى ٤٠).",
+   "source": "UK SmPC (emc) — Omeprazole 10mg Capsules",
+   "source_url": "https://www.medicines.org.uk/emc/product/4896/smpc",
+   "source_quote": "Age Weight Posology: >= 1 year of age 10-20 kg 10 mg once daily. The dose can be increased to 20 mg once daily if needed. >= 2 years of age > 20 kg 20 mg once daily. The dose can be increased to 40 mg once daily if needed."
+  }
+ ]
+}

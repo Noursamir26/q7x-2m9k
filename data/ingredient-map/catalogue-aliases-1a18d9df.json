@@ -1,0 +1,248 @@
+{
+ "generated": "2026-12-30",
+ "note": "raw catalogue ingredient string -> rule key(s); use when info.ingredient contains a parenthetical synonym",
+ "map": {
+  "acetylsalicylic acid+caffeine+codeine+paracetamol(acetaminophen)+phenobarbitone": [
+   "paracetamol"
+  ],
+  "acetylsalicylic acid+caffeine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "biotin+mixed bioflvonoids+selenium+molybdenum+vitamin(a+c+e)+zinc": [
+   "zinc"
+  ],
+  "brompheniramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "caffeine+chlorpheniramine+paracetamol(acetaminophen)+phenylpropanolamine": [
+   "paracetamol"
+  ],
+  "caffeine+chlorpheniramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "caffeine+chlorpheniramine+paracetamol(acetaminophen)+vitamin c": [
+   "paracetamol"
+  ],
+  "caffeine+domperidone+ergotamine tartarate+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "caffeine+doxylamine succinate+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "caffeine+drotaverine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "caffeine+ergotamine+metoclopramide+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)+phenylephrine hydrochloride": [
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)+phenylephrine+ascorbic acid": [
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)+phenylephrine+terpine hydrate+vitamin c": [
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)+propyphenazone": [
+   "paracetamol"
+  ],
+  "calcium pantothenate+folic acid+magnesium +manganese +nicotinamide+vitamin(a+b1+b2+b6+c+d3+e)+zinc": [
+   "zinc"
+  ],
+  "calcium+magnesium+glucosamine+chondroitin+ginger+vitamin (d3+c)+zinc+copper+manganese+selenium": [
+   "zinc"
+  ],
+  "calcium+magnesium+vitamins(b6+b12+c+d3+k)+omega 3+zinc": [
+   "zinc"
+  ],
+  "carbinoxamine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "carisoprodol+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "cetirizine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "cetirizine",
+   "paracetamol"
+  ],
+  "chlorpheniramine+dextromethorphan+paracetamol(acetaminophen)+phenylephrine": [
+   "paracetamol"
+  ],
+  "chlorpheniramine+dextromethorphan+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "chlorpheniramine+paracetamol(acetaminophen)+phenylephrine": [
+   "paracetamol"
+  ],
+  "chlorpheniramine+paracetamol(acetaminophen)+phenylpropanolamine": [
+   "paracetamol"
+  ],
+  "chlorpheniramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "chlorzoxazone+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "dantrolene+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "dextromethorphan hydrobromide+doxylamine succinate+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "dextromethorphan+diphenhydramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "dextromethorphan+guaifenesin+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "diphenhydramine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "diphenhydramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "fish oil dha+beta carotene+lutein+vitamin (b1 - b2 - b3 - b5- b6 - b12)+folic acid+biotin+vitamin c+vitamin d3+vitamin e+calcium+iodine+iron+selenium+zinc": [
+   "zinc"
+  ],
+  "gelsemium extract+grindelia extract+niaouli essence+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "glibenclamide(glyburide)+metformin": [
+   "metformin"
+  ],
+  "glutathione+selenium+silymarin+vitamin(a+b1+b2+b6+b12+c+e)+zinc": [
+   "zinc"
+  ],
+  "guaifenesin+oxomemazine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "guaifenesin+oxomemazine+paracetamol(acetaminophen)+sodium benzoate": [
+   "paracetamol"
+  ],
+  "guaifenesin+paracetamol(acetaminophen)+phenylepherine": [
+   "paracetamol"
+  ],
+  "guaifenesin+paracetamol(acetaminophen)+vitamin c": [
+   "paracetamol"
+  ],
+  "hyoscine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "ibuprofen+paracetamol(acetaminophen)": [
+   "ibuprofen",
+   "paracetamol"
+  ],
+  "iron+zinc+copper+molybdenum+vitamins(b1+b2+b3+b5+b6+b7+b8+b9+b12)+beta-carotene+vitamin c+vitamin e": [
+   "zinc"
+  ],
+  "iron+zinc+copper+vitamin(b6+b12)+folic acid": [
+   "zinc"
+  ],
+  "iron+zinc+molybdneum+copper+vitamins(a-b1--b12-c-e)": [
+   "zinc"
+  ],
+  "l-arginine+acetyl l-carnitine+upedicarinone (coenzyme q10)+lycopene+zinc": [
+   "zinc"
+  ],
+  "loratadine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "methionine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "methocarbamol+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "metoclopramide+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "omega-3+vit(a+c+d3+e)+folic acid+iodine+zinc+pantothenic acid+niacin": [
+   "zinc"
+  ],
+  "orphenadrin+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "pamabrom+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "pamabrom+paracetamol(acetaminophen)+pyrilamine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+diphenhydramine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+phenobarbitone": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+phenylepherine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+phenylephrine+promethazine+salicylamide": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+pholcodine+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+pseudoephedrine +dextromethorphan+chlorpheniramine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+pseudoephedrine+sodium ascorbate+vitamin c": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+pseudoephedrine+triprolidine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+vitamin c": [
+   "paracetamol"
+  ],
+  "silymarin+acetylcistein+vitamin (a+e+c)+zinc": [
+   "zinc"
+  ],
+  "thioctic acid(alpha lipoic acid)+zinc+chromium+vitamin b12": [
+   "zinc"
+  ],
+  "vitamin c+vitamin a+vitamin b (1+2+6+12)+vitamin d3+vitamin e+magnesium+ginseng extract+royal jelly+niacin+zinc+folate+iodine+biotin+pantothenic acid+manganese": [
+   "zinc"
+  ],
+  "vitamin(a+e+b12+c)+calcium+phosphorus+iodine+magnesium+zinc+folic acid": [
+   "zinc"
+  ],
+  "vitamins(a+b1+b2+b3+b5+b6+b7+b12+c+d3+e)+folic acid+chromium+copper+iodine+iron+magnesium+manganese+molybdenum+selenium+zinc+calcium": [
+   "zinc"
+  ],
+  "vitamins(a+c+d+e+k+b1+b2+b6+b12)+biotin+calcium+iodine+magnesium+zinc+selenium+copper+chromium+potassium+molybdenum": [
+   "zinc"
+  ],
+  "vitamins(a+c+d3+e+b1+b2+b3+b6+b12)+folic acid+calcium+iron+iodine+zinc": [
+   "zinc"
+  ],
+  "vitamins(a+c+d3+e+b1+b2+b6+b12)+biotin+pantothenic acid+calcium+phosphorus+magnesium+zinc+manganese+paba+coline": [
+   "zinc"
+  ],
+  "vitamins(a+c+d3+e+k+b6+b12)+thiamine+riboflavin+niacin+folic acid+biotin+pantothenic acid+calcium+iron+phosphorus+iodine+magnesium+zinc+selenium+..": [
+   "zinc"
+  ],
+  "vitamins(a+d3+e+c+b1+b2+b6+b12)+folic acid+niacin+iodine+selenium+iron+copper+zinc": [
+   "zinc"
+  ],
+  "vitamins(c+d3+e+b1+b2+b3+b6+b7+b9+b12)+iron+zinc+selenium+copper+magnesium+manganese+chromium+iodine+marine collagen+coenzyme-q10+grape seed ext.": [
+   "zinc"
+  ],
+  "vitamins(d3+e+c+b1+b2+b3+b6+b12)+folic acid+biotin+pantothenic acid+magnesium+iron+zinc+copper+manganese+selenium+chromium": [
+   "zinc"
+  ],
+  "vitamins(e+c+b1+b6+b12)+folic acid+nicotinamide+pantothenic acid+copper+zinc": [
+   "zinc"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "note": "Catalogue ingredient strings that must open an existing block. Loader: if an ingredient key is not found in blocks, look it up here and use the block named in the value.",
+ "aliases": {
+  "b6": "vitamin b6",
+  "c": "vitamin c",
+  "d3": "vitamin d3",
+  "vitamin d": "vitamin d3",
+  "cholecalciferol(vitamin d3)": "vitamin d3",
+  "b1": "vitamin b1",
+  "bisoprolol fumarate": "bisoprolol",
+  "glycerol": "glycerin",
+  "metformin hydrochloride": "metformin",
+  "diclofenac potassium": "diclofenac sodium",
+  "aloe vera extract": "aloe vera",
+  "chamomile extract": "chamomile",
+  "liquorice extract": "liquorice",
+  "peppermint": "peppermint oil",
+  "nicotinamide": "niacin"
+ }
+}

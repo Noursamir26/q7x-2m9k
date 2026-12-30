@@ -1,0 +1,3512 @@
+{
+ "generated": "2026-12-30",
+ "why": "Name-keyed view of the dose rules for the admin app (إدارة صيدلية د. وسام), whose drug reference is keyed by drug name rather than catalogue item code.",
+ "key": "name_en",
+ "match": "Compare case-insensitively on trimmed text; if no hit, try name_ar and then synonyms. The old reference may store either the English ingredient name or the Arabic one.",
+ "counts": {
+  "entries": 101,
+  "computable": 87,
+  "age_band_only": 13,
+  "unit_only": 1
+ },
+ "rules": {
+  "acyclovir": {
+   "name_en": "acyclovir",
+   "name_ar": "أسيكلوفير",
+   "synonyms": [
+    "aciclovir"
+   ],
+   "catalogue_ingredient_strings": [
+    "acyclovir"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "acyclovir",
+    "basis": "per_dose",
+    "min": 10,
+    "max": 10,
+    "per_day": 3,
+    "max_dose": 800,
+    "min_age": 0,
+    "route": "iv",
+    "paediatric": true,
+    "note": "وريد للأطفال أقل من ١٢ سنة: ١٠ مجم/كجم كل ٨ ساعات (حد أقصى ٢٠ مجم/كجم كل ٨ ساعات). فمويًا للكبار: ٤٠٠ مجم ٣ مرات يوميًا.",
+    "source": "openFDA drug label — Acyclovir Sodium",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23a7cf9e-f21b-06c2-e063-6394a90aa623",
+    "source_quote": "Pediatrics (Under 12 years of age) 10 mg/kg infused at a constant rate over 1 hour, every 8 hours for 7 days. A maximum dose equivalent to 20 mg/kg every 8 hours should not be exceeded for any patient.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "allopurinol": {
+   "name_en": "allopurinol",
+   "name_ar": "ألوبيورينول",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "allopurinol",
+    "allopurinol+benzbromarone"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "allopurinol",
+    "basis": "per_day",
+    "min": 10,
+    "max": 10,
+    "per_day": 1,
+    "max_dose": 300,
+    "min_age": 1,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الأطفال: ١٠ مجم/كجم/يوم (بحد أقصى ٨٠٠ مجم/يوم). الكبار: ٣٠٠ مجم/يوم ويُعدّل حسب حمض اليوريك.",
+    "source": "openFDA drug label — Allopurinol",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=20eef55e-0d70-874b-e063-6394a90aa06a",
+    "source_quote": "Pediatric patients: 100 mg/m2 orally every 8 hours to 12 hours (10 mg/kg/day, maximum 800 mg/day). Adult patients - 300 mg to 800 mg orally daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "amlodipine": {
+   "name_en": "amlodipine",
+   "name_ar": "أملوديبين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "amlodipine",
+    "amlodipine + perindopril",
+    "amlodipine+atorvastatin",
+    "amlodipine+benazepril",
+    "amlodipine+hydrochlorothiazide+valsartan",
+    "amlodipine+indapamide+perindopril",
+    "amlodipine+olmesartan",
+    "amlodipine+olmesartan+hydrochlorothiazide",
+    "amlodipine+perindopril",
+    "amlodipine+valsartan",
+    "amlodipine+valsartan+hydrochlorothiazide",
+    "bisoprolol fumarate+amlodipine",
+    "indapamide+amlodipine",
+    "nebivolol+amlodipine",
+    "olmesartan+amlodipine",
+    "telmisartan+amlodipine",
+    "telmisartan+amlodipine+hydrochlorothiazide"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "amlodipine",
+    "basis": "fixed",
+    "fixed": 5,
+    "per_day": 1,
+    "min_age": 72,
+    "route": "oral",
+    "note": "من ٦–١٧ سنة: ٢٫٥–٥ مجم مرة يوميًا. الكبار: ٥ مجم وتزاد حتى ١٠ مجم.",
+    "source": "openFDA drug label — Amlodipine besylate",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1080fcea-a5da-499d-a855-690c13559071",
+    "source_quote": "The effective antihypertensive oral dose in pediatric patients ages 6 to 17 years is 2.5 mg to 5 mg once daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "amoxicillin": {
+   "name_en": "amoxicillin",
+   "name_ar": "أموكسيسيلين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "amoxicillin",
+    "amoxicillin+clavulanic acid",
+    "amoxicillin+dicloxacillin",
+    "amoxicillin+flucloxacillin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "amoxicillin",
+    "basis": "per_day",
+    "min": 20,
+    "max": 45,
+    "per_day": 3,
+    "max_dose": 3000,
+    "min_age": 3,
+    "route": "oral",
+    "paediatric": true,
+    "note": "٢٠–٤٥ مجم/كجم/يوم مقسّمة كل ٨–١٢ ساعة (٤٥ للأشد). أقل من ٣ شهور: ٣٠ مجم/كجم/يوم مقسّمة كل ١٢ ساعة.",
+    "source": "openFDA drug label — Amoxicillin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=039d2677-b04f-436c-e063-6294a90ac519",
+    "source_quote": "In Pediatric Patients > 3 Months of Age, 20-45 mg/kg/day in divided doses every 8-12 hours. The upper dose for neonates and infants <= 3 months is 30 mg/kg/day divided every 12 hours.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "amoxicillin+clavulanic acid": {
+   "name_en": "amoxicillin+clavulanic acid",
+   "name_ar": "أموكسيسيلين + حمض كلافولانيك",
+   "synonyms": [
+    "amoxicillin/clavulanic acid",
+    "co-amoxiclav",
+    "amoxicillin and clavulanate"
+   ],
+   "catalogue_ingredient_strings": [
+    "amoxicillin+clavulanic acid",
+    "amoxicillin+clavulinic acid"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "amoxicillin+clavulanic acid",
+    "basis": "per_day",
+    "min": 20,
+    "max": 40,
+    "per_day": 3,
+    "max_dose": 2000,
+    "min_age": 3,
+    "route": "oral",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "paediatric": true,
+    "confidence": "high",
+    "note": "أوجمنتين: أقل من ٤٠ كجم — ٢٠–٤٠ مجم/كجم/يوم من الأموكسيسيلين (مع ٥–١٠ مجم كلافولانيك) على ٣ جرعات في العدوى البسيطة والمتوسطة، و٤٠–٦٠ مجم/كجم/يوم (مع ١٠–١٥ كلافولانيك) في العدوى الأشد. ٤٠ كجم وأكثر: تركيبات الكبار (١ جم مرتين يوميًا). الأموكسيسيلين لوحده ليه قاعدة منفصلة.",
+    "source": "Egyptian Augmentin 156 mg/5 mL product information (Arabic), reproducing the SmPC regimen",
+    "source_url": "https://eldawaelmasry.com/product/%d8%a7%d9%88%d8%ac%d9%85%d9%86%d8%aa%d9%8a%d9%86-156%d9%85%d8%ac%d9%85-80-%d9%85%d9%84-%d8%b4%d8%b1%d8%a7%d8%a8",
+    "source_quote": "أقل من 40 كيلو، الجرعة الأقل: من 20 مجم أموكسيسيلين و5 مجم حمض كلافولانيك إلى 40 مجم و10 مجم لكل كيلو يوميًا، مقسمة على 3 جرعات.",
+    "source_quote_alt": "GSK Augmentin PI: Lower dose 20/5 to 40/10 mg/kg/day in three divided doses for mild to moderate infections. Higher dose 40/10 to 60/15 mg/kg/day in three divided doses for more serious infections. AUGMENTIN 1g tablet twice daily.",
+    "retrieved": "2026-12-30",
+    "note_route": "الحساب ده للشكل الفموي بس (أقراص/معلق/أكياس)."
+   }
+  },
+  "ampicillin": {
+   "name_en": "ampicillin",
+   "name_ar": "أمبيسيلين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "ampicillin",
+    "ampicillin+cloxacillin",
+    "ampicillin+dicloxacillin",
+    "ampicillin+flucloxacillin",
+    "ampicillin+sulbactam"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "ampicillin",
+    "basis": "per_day",
+    "min": 25,
+    "max": 50,
+    "per_day": 4,
+    "route": "oral",
+    "paediatric": true,
+    "note": "أقل من ٤٠ كجم: ٢٥–٥٠ مجم/كجم/يوم مقسّمة كل ٦–٨ ساعات. التهاب السحايا ١٥٠–٢٠٠ مجم/كجم/يوم.",
+    "source": "openFDA drug label — Ampicillin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29675d9c-3248-337a-e063-6294a90a2e20",
+    "source_quote": "Patients weighing less than 40 kg (88 lbs): 25 to 50 mg/kg/day in equally divided doses at 6- to 8-hour intervals. Bacterial Meningitis Adults and children - 150 to 200 mg/kg/day in equally divided doses every 3 to 4 hours.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "atorvastatin": {
+   "name_en": "atorvastatin",
+   "name_ar": "أتورفاستاتين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "amlodipine+atorvastatin",
+    "atorvastatin",
+    "atorvastatin+ezetimibe"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "atorvastatin",
+    "basis": "fixed",
+    "fixed": 10,
+    "per_day": 1,
+    "min_age": 120,
+    "route": "oral",
+    "note": "من ١٠ سنين (فرط كوليسترول وراثي): ١٠ مجم مرة يوميًا. الكبار: ١٠–٨٠ مجم.",
+    "source": "openFDA drug label — Atorvastatin calcium",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00afce9b-48c9-487a-a738-e359c005c707",
+    "source_quote": "Pediatric Patients Aged 10 Years of Age and Older with HeFH: Recommended starting dosage is 10 mg once daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "azithromycin": {
+   "name_en": "azithromycin",
+   "name_ar": "أزيثرومايسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "azithromycin",
+    "azithromycin+dexamethasone"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "azithromycin",
+    "basis": "per_day",
+    "min": 10,
+    "max": 10,
+    "per_day": 1,
+    "max_dose": 500,
+    "min_age": 6,
+    "route": "oral",
+    "paediatric": true,
+    "note": "١٠ مجم/كجم مرة يوميًا ٣ أيام، أو ٣٠ مجم/كجم جرعة واحدة (حد أقصى ٥٠٠ مجم).",
+    "source": "openFDA drug label — azithromycin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01649d79-4677-4577-a3e4-e054f3f9fc3b",
+    "source_quote": "Acute otitis media (6 months of age and older) 30 mg/kg as a single dose or 10 mg/kg once daily for 3 days or 10 mg/kg as a single dose on Day 1 followed by 5 mg/kg/day on Days 2 through 5.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "bisoprolol": {
+   "name_en": "bisoprolol",
+   "name_ar": "بيسوبرولول",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "bisoprolol",
+    "bisoprolol fumarate",
+    "bisoprolol fumarate+amlodipine",
+    "bisoprolol fumarate+hydrochlorothiazide",
+    "bisoprolol+perindopril"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "bisoprolol",
+    "basis": "fixed",
+    "fixed": 5,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "يبدأ ٥ مجم مرة يوميًا (٢٫٥ مجم لو فيه حساسية شعبية أو قصور كلوي/كبدي)، ويزاد حتى ١٠ ثم ٢٠ مجم.",
+    "source": "openFDA drug label — Bisoprolol fumarate",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=084308e4-3b8b-40d6-acbf-d775772a8a73",
+    "source_quote": "The usual starting dose is 5 mg once daily. In some patients, 2.5 mg may be an appropriate starting dose. The dose may be increased to 10 mg and then, if necessary, to 20 mg once daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "carbamazepine": {
+   "name_en": "carbamazepine",
+   "name_ar": "كاربامازيبين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "carbamazepine"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "carbamazepine",
+    "basis": "per_day",
+    "min": 10,
+    "max": 20,
+    "per_day": 2,
+    "min_age": 1,
+    "route": "oral",
+    "paediatric": true,
+    "note": "أقل من ٦ سنين: يبدأ ١٠–٢٠ مجم/كجم/يوم على جرعتين أو ثلاث، والصيانة عادة أقل من ٣٥ مجم/كجم/يوم.",
+    "source": "openFDA drug label — Carbamazepine",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2e3c4854-89a1-4e3f-88d4-e164829585fb",
+    "source_quote": "Children under 6 years of age-Initial: 10 mg/kg/day to 20 mg/kg/day twice a day or three times a day ... Maintenance: Ordinarily, optimal clinical response is achieved at daily doses below 35 mg/kg.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "cefaclor": {
+   "name_en": "cefaclor",
+   "name_ar": "سيفاكلور",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefaclor"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefaclor",
+    "basis": "per_day",
+    "min": 20,
+    "max": 40,
+    "per_day": 3,
+    "max_dose": 1000,
+    "route": "oral",
+    "paediatric": true,
+    "note": "٢٠ مجم/كجم/يوم مقسّمة كل ٨ ساعات، و٤٠ مجم/كجم/يوم في العدوى الشديدة والتهاب الأذن، بحد أقصى ١ جم/يوم.",
+    "source": "openFDA drug label — Cefaclor",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=224af904-38f3-4210-a750-e21006db4c66",
+    "source_quote": "The usual recommended daily dosage for pediatric patients is 20 mg/kg/day in divided doses every 8 hours. In more serious infections, otitis media ... 40 mg/kg/day are recommended, with a maximum dosage of 1 g/day.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "cefadroxil": {
+   "name_en": "cefadroxil",
+   "name_ar": "سيفادروكسيل",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefadroxil",
+    "cefadroxil monohydrate"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefadroxil",
+    "basis": "per_day",
+    "min": 30,
+    "max": 30,
+    "per_day": 2,
+    "max_dose": 2000,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الأطفال: ٣٠ مجم/كجم/يوم مقسّمة كل ١٢ ساعة.",
+    "source": "openFDA drug label — Cefadroxil",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=27009a05-4d2b-4618-be76-39f348240eda",
+    "source_quote": "For urinary tract infections, the recommended daily dosage for children is 30 mg/kg/day in divided doses every 12 hours.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "cefalexin": {
+   "name_en": "cefalexin",
+   "name_ar": "سيفاليكسين",
+   "synonyms": [
+    "cephalexin"
+   ],
+   "catalogue_ingredient_strings": [
+    "cefalexin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefalexin",
+    "basis": "per_day",
+    "min": 25,
+    "max": 50,
+    "per_day": 4,
+    "max_dose": 4000,
+    "min_age": 12,
+    "route": "oral",
+    "paediatric": true,
+    "note": "٢٥–٥٠ مجم/كجم/يوم مقسّمة كل ٦ ساعات. التهاب الأذن الوسطى ٧٥–١٠٠ مجم/كجم/يوم. لا تتعدَّ جرعة الكبار.",
+    "source": "openFDA drug label — Cephalexin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18518154-30ba-48a4-852a-3a7723030071",
+    "source_quote": "Pediatric patients (over 1 year of age) Otitis media: 75 to 100 mg/kg in equally divided doses every 6 hours. All other indications: 25 to 50 mg/kg given in equally divided doses. The pediatric dosage should not exceed the adult dosage.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "cefazolin": {
+   "name_en": "cefazolin",
+   "name_ar": "سيفازولين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefazolin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefazolin",
+    "basis": "per_day",
+    "min": 25,
+    "max": 50,
+    "per_day": 3,
+    "max_dose": 6000,
+    "route": "im/iv",
+    "paediatric": true,
+    "note": "٢٥–٥٠ مجم/كجم/يوم على ٣ أو ٤ جرعات، وتزاد إلى ١٠٠ مجم/كجم/يوم في العدوى الشديدة.",
+    "source": "openFDA drug label — Cefazolin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=47a8928f-708d-418a-829b-36eded96bac0",
+    "source_quote": "In pediatric patients, a total daily dosage of 25 to 50 mg per kg of body weight, divided into 3 or 4 equal doses, is effective for most mild to moderately severe infections. Total daily dosage may be increased to 100 mg per kg of body weight for severe infections.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "cefdinir": {
+   "name_en": "cefdinir",
+   "name_ar": "سيفدينير",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefdinir"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefdinir",
+    "basis": "per_day",
+    "min": 14,
+    "max": 14,
+    "per_day": 1,
+    "max_dose": 600,
+    "min_age": 6,
+    "route": "oral",
+    "paediatric": true,
+    "note": "١٤ مجم/كجم/يوم مرة واحدة (أو ٧ مجم/كجم كل ١٢ ساعة)، بحد أقصى ٦٠٠ مجم/يوم.",
+    "source": "openFDA drug label — Cefdinir",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1805cb71-b33c-4b0b-8d01-45d7700ab9f4",
+    "source_quote": "the total daily dose for all infections is 14 mg/kg, up to a maximum dose of 600 mg per day. Acute Bacterial Otitis Media 7 mg/kg q12h or 14 mg/kg q24h. Pediatric patients who weigh >= 43 kg should receive the maximum daily dose of 600 mg.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "cefepime": {
+   "name_en": "cefepime",
+   "name_ar": "سيفيبيم",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefepime"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefepime",
+    "basis": "per_dose",
+    "min": 50,
+    "max": 50,
+    "per_day": 2,
+    "max_dose": 2000,
+    "route": "iv",
+    "paediatric": true,
+    "note": "الأطفال: ٥٠ مجم/كجم للجرعة كل ١٢ ساعة (كل ٨ ساعات في الحمى المتعادلة والعدوى الشديدة).",
+    "source": "openFDA drug label — Cefepime Hydrochloride",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b9914e7e-13f6-42d4-9cbb-8c7ed1ce7a01",
+    "source_quote": "The usual recommended dosage in pediatric patients is 50 mg per kg per dose administered every 12 hours (every 8 hours for febrile neutropenia).",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "cefixime": {
+   "name_en": "cefixime",
+   "name_ar": "سيفيكسيم",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefixime"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefixime",
+    "basis": "per_day",
+    "min": 8,
+    "max": 8,
+    "per_day": 1,
+    "max_dose": 400,
+    "min_age": 6,
+    "route": "oral",
+    "paediatric": true,
+    "note": "٨ مجم/كجم/يوم مرة واحدة أو مقسّمة كل ١٢ ساعة (٤ مجم/كجم كل ١٢ ساعة).",
+    "source": "openFDA drug label — Cefixime",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=068e6edd-a5fe-40d8-8dcf-ac82b78dced4",
+    "source_quote": "Pediatric patients (6 months or older): The recommended dose is 8 mg/kg/day of the cefixime for oral suspension. This may be administered as a single daily dose or may be given in two divided doses, as 4 mg/kg every 12 hours.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "cefotaxime": {
+   "name_en": "cefotaxime",
+   "name_ar": "سيفوتاكسيم",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefotaxime"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefotaxime",
+    "basis": "per_day",
+    "min": 50,
+    "max": 180,
+    "per_day": 4,
+    "route": "im/iv",
+    "paediatric": true,
+    "note": "حديثو الولادة: ٥٠ مجم/كجم/جرعة كل ١٢ ساعة (أول ٧ أيام) ثم كل ٨ ساعات. من ٢٩ يومًا إلى ١٢ سنة: ٥٠–١٨٠ مجم/كجم/يوم مقسّمة كل ٦ ساعات.",
+    "source": "openFDA drug label — CLAFORAN (cefotaxime)",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=434fb630-c8d6-4583-b3ee-8e4ba6552c3d",
+    "source_quote": "Birth to 7 days of age 50 mg/kg per dose every 12 hours IV. 8 days to 28 days of age 50 mg/kg per dose every 8 hours IV. 29 days to 12 years: For body weights less than 50 kg, the recommended daily dose is 50 mg/kg to 180 mg/kg IM or IV body weight divided into four to six equal doses.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "cefoxitin": {
+   "name_en": "cefoxitin",
+   "name_ar": "سيفوكستين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefoxitin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefoxitin",
+    "basis": "per_day",
+    "min": 80,
+    "max": 160,
+    "per_day": 4,
+    "max_dose": 12000,
+    "min_age": 3,
+    "route": "im/iv",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "paediatric": true,
+    "note": "الأطفال من ٣ شهور: ٨٠–١٦٠ مجم/كجم/يوم مقسّمة على ٤–٦ جرعات (٣٠–٤٠ مجم/كجم للجرعة).",
+    "source": "openFDA drug label — Cefoxitin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a9d1e7b-96ee-4e6c-a1e8-47b76b924422",
+    "source_quote": "The recommended dosage in pediatric patients 3 months of age and older is 80 to 160 mg/kg of body weight per day divided into four to six equal doses. Pediatric Patients (3 Months and Older): 30 to 40 mg/kg doses may be given.",
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب.",
+    "retrieved": "2026-12-30",
+    "confidence": "high"
+   }
+  },
+  "cefpodoxime": {
+   "name_en": "cefpodoxime",
+   "name_ar": "سيفبودوكسيم",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefpodoxime"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefpodoxime",
+    "basis": "fixed",
+    "fixed": 100,
+    "per_day": 2,
+    "min_age": 144,
+    "route": "oral",
+    "note": "الكبار ومن ١٢ سنة: ١٠٠ مجم كل ١٢ ساعة (٢٠٠ مجم/يوم) في التهاب الحلق، و٢٠٠ مجم كل ١٢ ساعة في الالتهاب الرئوي.",
+    "source": "openFDA drug label — CEFPODOXIME PROXETIL",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4587a7c1-cd6c-4946-a0dd-fcfe0c8504b9",
+    "source_quote": "Adults and Adolescents (age 12 years and older): Pharyngitis and/or tonsillitis 200 mg total daily dose, 100 mg Q 12 hours. Acute community-acquired pneumonia 400 mg, 200 mg Q 12 hours.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "cefprozil": {
+   "name_en": "cefprozil",
+   "name_ar": "سيفبروزيل",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefprozil"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefprozil",
+    "basis": "per_dose",
+    "min": 7.5,
+    "max": 7.5,
+    "per_day": 2,
+    "max_dose": 500,
+    "min_age": 6,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الأطفال: ٧٫٥ مجم/كجم كل ١٢ ساعة في التهاب الحلق، و٢٠ مجم/كجم مرة يوميًا في عدوى الجلد.",
+    "source": "openFDA drug label — CEFPROZIL",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14527f4a-ce99-449d-a5a5-9edd7fb28dee",
+    "source_quote": "CHILDREN (2 years to 12 years) Pharyngitis/Tonsillitis 7.5 mg/kg q12h. SKIN AND SKIN STRUCTURE Uncomplicated Skin and Skin Structure Infections 20 mg/kg q24h.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "ceftriaxone": {
+   "name_en": "ceftriaxone",
+   "name_ar": "سيفترياكسون",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "ceftriaxone"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "ceftriaxone",
+    "basis": "per_day",
+    "min": 50,
+    "max": 75,
+    "per_day": 1,
+    "max_dose": 4000,
+    "route": "im/iv",
+    "paediatric": true,
+    "note": "٥٠–٧٥ مجم/كجم/يوم مرة واحدة (أو مقسّمة كل ١٢ ساعة). التهاب الأذن الوسطى: ٥٠ مجم/كجم عضل جرعة واحدة (بحد أقصى ١ جم).",
+    "source": "openFDA drug label — Ceftriaxone Sodium",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03283208-8616-4117-9d2b-aa8046017a4f",
+    "source_quote": "For the treatment of skin and skin structure infections, the recommended total daily dose is 50 to 75 mg/kg given once a day. For acute bacterial otitis media, a single intramuscular dose of 50 mg/kg (not to exceed 1 gram) is recommended.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "cefuroxime": {
+   "name_en": "cefuroxime",
+   "name_ar": "سيفيوروكسيم",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cefuroxime"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cefuroxime",
+    "basis": "fixed",
+    "fixed": 250,
+    "per_day": 2,
+    "min_age": 144,
+    "route": "oral",
+    "note": "الكبار ومن ١٣ سنة: ٢٥٠ مجم كل ١٢ ساعة (٥٠٠ مجم في العدوى الأشد).",
+    "source": "openFDA drug label — Cefuroxime axetil",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=48d96608-d3da-b512-e063-6294a90a07d5",
+    "source_quote": "Adults and Adolescents (13 years and older): Pharyngitis/tonsillitis 250 mg every 12 hours; Acute bacterial sinusitis 250 mg every 12 hours.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "cephradine": {
+   "name_en": "cephradine",
+   "name_ar": "سيفرادين",
+   "synonyms": [
+    "cefradine"
+   ],
+   "catalogue_ingredient_strings": [
+    "cephradine"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cephradine",
+    "basis": "per_day",
+    "min": 25,
+    "max": 50,
+    "per_day": 4,
+    "max_dose": 4000,
+    "route": "oral",
+    "paediatric": true,
+    "note": "أقل من ١٠ سنين: ٢٥–٥٠ مجم/كجم/يوم مقسّمة كل ٦ أو ١٢ ساعة. التهاب الأذن الوسطى ٧٥–١٠٠ مجم/كجم/يوم. الحد الأقصى ٤ جم/يوم.",
+    "source": "Irish SmPC (HPRA) — Cefradine capsules",
+    "source_url": "https://assets.hpra.ie/products/Human/12748/LicenseSPC_PA0002-014-001_17052010221723.pdf",
+    "source_quote": "Children under 10 years: The usual dose is from 25 to 50mg/kg/day total, administered in equally divided doses every 6 or 12 hours. For otitis media daily doses from 75 to 100mg/kg administered in equally divided doses every 6 to 12 hours are recommended. The maximum dose should not exceed 4g per day.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "cetirizine": {
+   "name_en": "cetirizine",
+   "name_ar": "سيتيريزين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "cetirizine",
+    "cetirizine+paracetamol(acetaminophen)+pseudoephedrine",
+    "cetirizine+pseudoephedrine"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "cetirizine",
+    "basis": "fixed",
+    "fixed": 10,
+    "per_day": 1,
+    "min_age": 6,
+    "route": "oral",
+    "paediatric": true,
+    "note": "٦ أشهر–٥ سنين: ٢٫٥ مجم مرة يوميًا · ٦–١١ سنة: ٥ مجم · ١٢ سنة وأكثر: ١٠ مجم.",
+    "source": "openFDA drug label — Childrens Zyrtec / cetirizine oral solution",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05324e41-ee3f-0e4b-e063-6294a90a102c",
+    "source_quote": "Children 2 to 5 Years: initial dose 2.5 mg once daily. Children 6 months to < 2 years: 2.5 mg once daily; in children 12 to 23 months the dose can be increased to a maximum of 5 mg per day.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "strength_basis": "The 10 mg default is the adult/12+ band of the same label: \"adults and children 6 years and over 5 mL or 10 mL once daily\" (cetirizine 5 mg/5 mL). The app hardcodes 2.5/5/10 mg by age for this ingredient.",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "ciprofloxacin": {
+   "name_en": "ciprofloxacin",
+   "name_ar": "سيبروفلوكساسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "ciprofloxacin",
+    "ciprofloxacin+dexamethasone",
+    "ciprofloxacin+hydrocortisone",
+    "ciprofloxacin+metronidazole",
+    "ciprofloxacin+tinidazole"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "ciprofloxacin",
+    "basis": "fixed",
+    "fixed": 500,
+    "per_day": 2,
+    "min_age": 216,
+    "route": "oral",
+    "note": "الكبار: ٥٠٠–٧٥٠ مجم كل ١٢ ساعة حسب نوع العدوى. يُعدّل في القصور الكلوي.",
+    "source": "openFDA drug label — ciprofloxacin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c355077-7361-41d0-9e82-eb31beaf5daa",
+    "source_quote": "Adult Dosage Guidelines: Skin and Skin Structure 500-750mg every 12 hours 7 to 14 days; Infectious Diarrhea 500mg every 12 hours 5 to 7 days.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "clarithromycin": {
+   "name_en": "clarithromycin",
+   "name_ar": "كلاريثرومايسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "clarithromycin",
+    "clarithromycin+omeprazole+tinidazole"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "clarithromycin",
+    "basis": "per_day",
+    "min": 15,
+    "max": 15,
+    "per_day": 2,
+    "max_dose": 1000,
+    "route": "oral",
+    "paediatric": true,
+    "note": "١٥ مجم/كجم/يوم مقسّمة كل ١٢ ساعة حتى جرعة الكبار (٥٠٠ مجم كل ١٢ ساعة).",
+    "source": "openFDA drug label — Clarithromycin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cb8a78a-0f07-49e8-a23e-a77628006209",
+    "source_quote": "The recommended daily dosage is 15 mg/kg/day divided every 12 hours for 10 days (up to the adult dose).",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "clavulanic acid": {
+   "name_en": "clavulanic acid",
+   "name_ar": "حمض كلافولانيك",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "amoxicillin+clavulanic acid",
+    "clavulanic acid"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "clavulanic acid",
+    "basis": "per_day",
+    "min": 6.4,
+    "max": 6.4,
+    "per_day": 2,
+    "min_age": 3,
+    "max_age": 144,
+    "route": "oral",
+    "paediatric": true,
+    "confidence": "medium",
+    "note": "مكوّن الكلافولانيك في نظام الأموكسيسيلين ٩٠ مجم/كجم/يوم (٣ شهور–١٢ سنة): ٦٫٤ مجم/كجم/يوم مقسّمة كل ١٢ ساعة. الكبار على أنظمة ٨٧٥/١٢٥ — الجرعة بتاعة الصنف نفسه.",
+    "source": "openFDA drug label — amoxicillin and clavulanate potassium for oral suspension",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00b86913-50c8-443f-8467-f4f499d358af",
+    "source_quote": "Pediatric patients aged 3 months to 12 years weighing less than or equal to 40 kg: the recommended dose ... is 90 mg/kg/day divided every 12 hours. This dose provides 6.4 mg/kg/day of the clavulanic acid component.",
+    "retrieved": "2026-12-30",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "clopidogrel": {
+   "name_en": "clopidogrel",
+   "name_ar": "كلوبيدوجريل",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "clopidogrel",
+    "clopidogrel+acetylsalicylic acid"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "clopidogrel",
+    "basis": "fixed",
+    "fixed": 75,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "٧٥ مجم مرة يوميًا. في المتلازمة التاجية الحادة: جرعة تحميل ٣٠٠ مجم مرة واحدة ثم ٧٥ مجم يوميًا.",
+    "source": "openFDA drug label — Clopidogrel",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0078fb3d-3595-4ae1-a059-1d5e81c879cf",
+    "source_quote": "Initiate clopidogrel tablets with a single 300 mg oral loading dose and then continue at 75 mg once daily. Recent MI, recent stroke, or established peripheral arterial disease: 75 mg once daily orally without a loading dose.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "dexamethasone": {
+   "name_en": "dexamethasone",
+   "name_ar": "ديكساميثازون",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "azithromycin+dexamethasone",
+    "calcium dobesilate+dexamethasone+lidocaine",
+    "chloramphenicol+dexamethasone",
+    "chloramphenicol+dexamethasone+tetryzoline",
+    "chlorhexidine+dexamethasone+nandrolone",
+    "chlorpheniramine+dexamethasone",
+    "cinchocaine+dexamethasone+framycetin+gramicidin",
+    "ciprofloxacin+dexamethasone",
+    "dexamethasone",
+    "dexamethasone sodium phosphate",
+    "dexamethasone+clotrimazole",
+    "dexamethasone+gentamicin",
+    "dexamethasone+hydroxyethyl salicylate+salicylamide",
+    "dexamethasone+moxifloxacin",
+    "dexamethasone+neomycin sulphate+polymyxin b sulphate",
+    "dexamethasone+netilmicin",
+    "dexamethasone+ofloxacin",
+    "dexamethasone+panthenol",
+    "dexamethasone+tobramycin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "dexamethasone",
+    "basis": "fixed",
+    "fixed": 6,
+    "per_day": 1,
+    "min_age": 144,
+    "route": "oral",
+    "note": "من ١٢ سنة و٤٠ كجم وأكثر: ٦ مجم مرة يوميًا حتى ١٠ أيام. الكبار: ٠٫٥–٩ مجم/يوم حسب المرض، والجرعة المزمنة لا تتجاوز ١٫٥ مجم/يوم. الأطفال أصغر من كده الجرعة يحددها الطبيب لكل طفل.",
+    "source": "UK SmPC (emc) — Dexsol 2mg/5ml Oral Solution (dexamethasone)",
+    "source_url": "https://www.medicines.org.uk/emc/product/1344/smpc",
+    "source_quote": "Paediatric patients (adolescents aged 12 years and older with body weight at least 40kg) are recommended to take 6mg orally, once a day for up to 10 days. The initial dosage varies from 0.5 - 9mg a day. Chronic dosage should preferably not exceed 1.5mg dexamethasone daily. Dexamethasone should only be administered to children with caution ... The daily dose should be determined by the physician for each child individually.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "dextromethorphan": {
+   "name_en": "dextromethorphan",
+   "name_ar": "ديكستروميثورفان",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "carbinoxamine+dextromethorphan+pseudoephedrine",
+    "chlorpheniramine+dextromethorphan",
+    "chlorpheniramine+dextromethorphan+ephedrine+guaifenesin",
+    "chlorpheniramine+dextromethorphan+guaifenesin+phenylephrine",
+    "chlorpheniramine+dextromethorphan+guaifenesin+pseudoephedrine",
+    "chlorpheniramine+dextromethorphan+paracetamol(acetaminophen)+phenylephrine",
+    "chlorpheniramine+dextromethorphan+paracetamol(acetaminophen)+pseudoephedrine",
+    "chlorpheniramine+dextromethorphan+phenylephrine",
+    "dextromethorphan",
+    "dextromethorphan+diphenhydramine+ephedrine+guaifenesin",
+    "dextromethorphan+diphenhydramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "dextromethorphan+guaifenesin",
+    "dextromethorphan+guaifenesin+paracetamol(acetaminophen)+pseudoephedrine",
+    "dextromethorphan+pseudoephedrine",
+    "diphenhydramine+dextromethorphan+ephedrine+guaifenesin",
+    "paracetamol(acetaminophen)+pseudoephedrine +dextromethorphan+chlorpheniramine"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "dextromethorphan",
+    "basis": "fixed",
+    "fixed": 15,
+    "per_day": 4,
+    "min_age": 144,
+    "route": "oral",
+    "note": "١٢ سنة وأكثر: ١٥ مجم حتى ٤ مرات يوميًا، بحد أقصى ٦٠ مجم/يوم. ممنوع أقل من ١٢ سنة.",
+    "source": "UK SmPC (emc) — Benylin Dry Coughs 7.5mg/5ml Syrup",
+    "source_url": "https://www.medicines.org.uk/emc/product/1523/smpc",
+    "source_quote": "Adults and Children aged 12 years and over: 10 ml syrup (15 mg dextromethorphan) 4 times a day. Maximum daily dose: 40 ml syrup (60 mg dextromethorphan). This product is contraindicated in children under the age of 12 years.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "diclofenac potassium": {
+   "name_en": "diclofenac potassium",
+   "name_ar": "ديكلوفيناك بوتاسيوم",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "chlorzoxazone+diclofenac potassium",
+    "diclofenac potassium",
+    "diclofenac potassium+methocarbamol"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "diclofenac potassium",
+    "basis": "fixed",
+    "fixed": 25,
+    "per_day": 4,
+    "min_age": 144,
+    "route": "oral",
+    "note": "ألم حاد: ٢٥ مجم ٤ مرات يوميًا للأطفال من ١٢ سنة والكبار.",
+    "source": "openFDA drug label — diclofenac potassium",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2184805c-b9b3-4be8-8726-4ce1b1197477",
+    "source_quote": "For treatment of mild to moderate acute pain in adult and pediatric patients 12 years of age and older, the dosage is 25 mg four times a day.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "diclofenac sodium": {
+   "name_en": "diclofenac sodium",
+   "name_ar": "ديكلوفيناك صوديوم",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "diclofenac sodium",
+    "diclofenac sodium+diflunisal",
+    "diclofenac sodium+vitamin b1+vitamin b6+vitamin b12"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "diclofenac sodium",
+    "basis": "per_day",
+    "min": 1,
+    "max": 3,
+    "per_day": 2,
+    "max_dose": 150,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الأطفال: ١–٣ مجم/كجم/يوم مقسّمة. الكبار: ١٠٠ مجم/يوم مقسّمة، وتزاد إلى ١٥٠ مجم/يوم.",
+    "source": "Irish SmPC (HPRA) — Diclofenac gastro-resistant tablets",
+    "source_url": "https://assets.hpra.ie/products/Human/17480/LicenseSPC_PA0436-009-002_07112005135211.pdf",
+    "source_quote": "Adults: The usual daily dosage is 100mg in divided doses. This may be increased to 150mg daily. Children: The usual total daily dose is 1 - 3mg/kg daily in divided doses.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "domperidone": {
+   "name_en": "domperidone",
+   "name_ar": "دومبيريدون",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "caffeine+domperidone+ergotamine tartarate+paracetamol(acetaminophen)",
+    "cinnarizine+domperidone",
+    "domperidone"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "domperidone",
+    "basis": "fixed",
+    "fixed": 10,
+    "per_day": 3,
+    "min_age": 144,
+    "route": "oral",
+    "note": "١٢ سنة وأكثر و٣٥ كجم وأكثر: ١٠ مجم (١٠ مل من ١ مجم/مل) حتى ٣ مرات يوميًا، بحد أقصى ٣٠ مجم/يوم وأسبوع واحد. الفعالية تحت ١٢ سنة غير مثبتة.",
+    "source": "Irish SmPC (HPRA) — Motilium 1 mg/ml oral suspension",
+    "source_url": "https://assets.hpra.ie/products/Human/22241/Licence_PA23490-039-001_30012026171855.pdf",
+    "source_quote": "Adults and adolescents (12 years of age and older and weighting 35 kg or more) 10 ml (of 1mg/ml oral suspension) up to three times per day with a maximum dose of 30 ml per day. The efficacy of MOTILIUM in children less than 12 years of age has not been established.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "doxycycline": {
+   "name_en": "doxycycline",
+   "name_ar": "دوكسيسيكلين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "ambroxol+doxycycline",
+    "doxycycline"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "doxycycline",
+    "basis": "per_dose",
+    "min": 2.2,
+    "max": 2.2,
+    "per_day": 2,
+    "max_dose": 100,
+    "min_age": 96,
+    "route": "oral",
+    "note": "الأطفال ٨ سنين وأكثر وأقل من ٤٥ كجم: ٢٫٢ مجم/كجم كل ١٢ ساعة (اليوم الأول ٤٫٤ مجم/كجم مقسّمة). الكبار: ١٠٠ مجم كل ١٢ ساعة.",
+    "source": "openFDA drug label — DOXYCYCLINE HYCLATE",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a18d4c7-9484-4d3e-b61b-e81fe63fefec",
+    "source_quote": "For pediatric patients weighing less than 45 kg with severe or life-threatening infections, the recommended dose is 2.2 mg per kg of body weight administered every 12 hours.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "empagliflozin": {
+   "name_en": "empagliflozin",
+   "name_ar": "إمباجليفلوزين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "empagliflozin",
+    "empagliflozin+linagliptin",
+    "empagliflozin+linagliptin+metformin",
+    "empagliflozin+metformin",
+    "metformin+empagliflozin+linagliptin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "empagliflozin",
+    "basis": "fixed",
+    "fixed": 10,
+    "per_day": 1,
+    "min_age": 120,
+    "route": "oral",
+    "note": "من ١٠ سنين: ١٠ مجم مرة يوميًا صباحًا.",
+    "source": "openFDA drug label — Jardiance (empagliflozin)",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=334f1b3d-5670-6685-e063-6294a90a7e47",
+    "source_quote": "Pediatric patients aged 10 years and older, glycemic control in type 2 diabetes mellitus: 10 mg orally once daily in the morning.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "erythromycin": {
+   "name_en": "erythromycin",
+   "name_ar": "إريثرومايسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "benzoyl peroxide+erythromycin",
+    "erythromycin",
+    "erythromycin+isotretinoin",
+    "erythromycin+tretinoin",
+    "erythromycin+trimethoprim",
+    "erythromycin+zinc acetate"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "erythromycin",
+    "basis": "per_day",
+    "min": 30,
+    "max": 50,
+    "per_day": 4,
+    "route": "oral",
+    "paediatric": true,
+    "note": "٣٠–٥٠ مجم/كجم/يوم مقسّمة على ٤ جرعات.",
+    "source": "openFDA drug label — Erythromycin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0277341c-8513-4317-9334-c242f97630c1",
+    "source_quote": "The usual dosage is 30 mg/kg/day to 50 mg/kg/day, in equally divided doses.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "escitalopram": {
+   "name_en": "escitalopram",
+   "name_ar": "إسيتالوبرام",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "escitalopram"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "escitalopram",
+    "basis": "fixed",
+    "fixed": 10,
+    "per_day": 1,
+    "min_age": 84,
+    "route": "oral",
+    "note": "من ١٠ سنين: ١٠ مجم مرة يوميًا (حد أقصى ٢٠ مجم).",
+    "source": "openFDA drug label — Escitalopram",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=09945404-e4cf-6269-e063-6294a90a5b8d",
+    "source_quote": "MDD in Pediatric Patients 12 years and older: Initial 10 mg once daily, Recommended 10 mg once daily, Maximum 20 mg once daily. GAD in Pediatric Patients 7 years and older: Initial 10 mg once daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "esomeprazole": {
+   "name_en": "esomeprazole",
+   "name_ar": "إيزوميبرازول",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "esomeprazole"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "esomeprazole",
+    "basis": "fixed",
+    "fixed": 20,
+    "per_day": 1,
+    "min_age": 144,
+    "route": "oral",
+    "note": "من ١٢–١٧ سنة: ٢٠ مجم مرة يوميًا (ارتجاع)، و٢٠–٤٠ مجم في التهاب المريء. الكبار: ٢٠–٤٠ مجم.",
+    "source": "openFDA drug label — Esomeprazole Magnesium",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1278cf6f-cc7a-462b-e063-6394a90a34e5",
+    "source_quote": "Healing of EE 12 years to 17 years: 20 mg or 40 mg once daily. Treatment of Symptomatic GERD 12 years to 17 years: 20 mg once daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "ezetimibe": {
+   "name_en": "ezetimibe",
+   "name_ar": "إزيتيميب",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "atorvastatin+ezetimibe",
+    "bempedoic acid+ezetimibe",
+    "ezetimibe",
+    "ezetimibe+rosuvastatin",
+    "ezetimibe+simvastatin",
+    "rosuvastatin+ezetimibe"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "ezetimibe",
+    "basis": "fixed",
+    "fixed": 10,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "الكبار: ١٠ مجم مرة يوميًا، في أي وقت، مع أو بدون أكل. لا توجد توصية جرعة معتمدة للأطفال.",
+    "source": "UK SmPC (emc) — Ezetimibe 10 mg tablets",
+    "source_url": "https://www.medicines.org.uk/emc/product/9278/smpc",
+    "source_quote": "The recommended dose is one Ezetimibe 10 mg tablet daily. Children and adolescents >= 6: the safety and efficacy of ezetimibe in children aged 6 to 17 years has not been established ... no recommendation on a posology can be made.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "famotidine": {
+   "name_en": "famotidine",
+   "name_ar": "فاموتيدين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "aluminium hydroxide+famotidine+magnesium hydroxide",
+    "calcium carbonate+famotidine+magnesium hydroxide",
+    "famotidine"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "famotidine",
+    "basis": "per_day",
+    "min": 0.5,
+    "max": 0.5,
+    "per_day": 1,
+    "max_dose": 40,
+    "min_age": 12,
+    "route": "oral",
+    "paediatric": true,
+    "note": "من سنة إلى ١٧ سنة: ٠٫٥ مجم/كجم مرة يوميًا (أو ٠٫٢٥ مجم/كجم مرتين)، وقد تُرفع إلى ١ مجم/كجم يوميًا أو ٠٫٥ مجم/كجم مرتين.",
+    "source": "openFDA drug label — Famotidine",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04aaf296-f136-29d7-e063-6294a90affe1",
+    "source_quote": "Peptic Ulcer Disease 1 year to less than 17 years: Starting dosage 0.5 mg/kg once daily; or 0.25 mg/kg twice daily; may increase to 1 mg/kg once daily at bedtime or 0.5 mg/kg twice daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "fluconazole": {
+   "name_en": "fluconazole",
+   "name_ar": "فلوكونازول",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "fluconazole"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "fluconazole",
+    "basis": "per_day",
+    "min": 3,
+    "max": 6,
+    "per_day": 1,
+    "min_age": 6,
+    "route": "oral",
+    "paediatric": true,
+    "note": "جرعة تحميل ٦ مجم/كجم أول يوم ثم ٣ مجم/كجم/يوم. قد تُرفع حتى ١٢ مجم/كجم/يوم حسب الاستجابة.",
+    "source": "openFDA drug label — Fluconazole",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02f74fe7-0649-46c5-a06a-0700cd265773",
+    "source_quote": "The recommended dosage of fluconazole for oropharyngeal candidiasis in pediatric patients 6 months and older is 6 mg/kg on the first day, followed by 3 mg/kg once daily. Doses up to 12 mg/kg/day may be used.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "furosemide": {
+   "name_en": "furosemide",
+   "name_ar": "فوروسيميد",
+   "synonyms": [
+    "frusemide"
+   ],
+   "catalogue_ingredient_strings": [
+    "furosemide",
+    "furosemide+potasium chloride",
+    "furosemide+spironolactone"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "furosemide",
+    "basis": "per_dose",
+    "min": 1,
+    "max": 1,
+    "per_day": 1,
+    "max_dose": 40,
+    "min_age": 1,
+    "route": "im/iv",
+    "paediatric": true,
+    "confidence": "medium",
+    "note": "الأطفال: جرعة أولى ١ مجم/كجم وريد/عضل، وتزاد ١ مجم/كجم بعد ساعتين حسب الحاجة. الكبار فمويًا: ٤٠ مجم.",
+    "source": "openFDA drug label — Furosemide",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=08a44bdd-028d-41af-9d4e-70971b0bcc4e",
+    "source_quote": "The initial dose in pediatric patients is 1 mg/kg body weight once given slowly intramuscularly or intravenously. If needed, dosage may be increased by 1 mg/kg not sooner than 2 hours after the previous dose.",
+    "retrieved": "2026-12-30",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "gabapentin": {
+   "name_en": "gabapentin",
+   "name_ar": "جابابنتين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "gabapentin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "gabapentin",
+    "basis": "per_day",
+    "min": 10,
+    "max": 15,
+    "per_day": 3,
+    "min_age": 36,
+    "route": "oral",
+    "paediatric": true,
+    "note": "من ٣–١١ سنة: يبدأ ١٠–١٥ مجم/كجم/يوم على ٣ جرعات، والجرعة المستهدفة ٢٥–٣٥ مجم/كجم/يوم (٤٠ مجم/كجم من ٣–٤ سنين). الكبار: ٣٠٠ مجم ٣ مرات، وتزاد حتى ٦٠٠ مجم ٣ مرات.",
+    "source": "openFDA drug label — Gabapentin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01b810b7-f4c8-4412-bbc5-b9220d8770d8",
+    "source_quote": "Patients 3 to 11 years of age: starting dose range is 10 to 15 mg/kg/day, given in three divided doses; recommended dose in patients 3 to 4 years of age is 40 mg/kg/day ... 5 to 11 years of age is 25 to 35 mg/kg/day, given in three divided doses.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "gentamicin": {
+   "name_en": "gentamicin",
+   "name_ar": "جنتاميسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "betamethasone+clioquinol+gentamicin+tolnaftate",
+    "betamethasone+clotrimazole+gentamicin",
+    "betamethasone+gentamicin",
+    "dexamethasone+gentamicin",
+    "gentamicin",
+    "gentamicin+miconazole+mometasone",
+    "gentamicin+prednisolone",
+    "gentamicin+zinc sulphate"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "gentamicin",
+    "basis": "per_day",
+    "min": 3,
+    "max": 5,
+    "per_day": 3,
+    "route": "im/iv",
+    "note": "الكبار: ٣ مجم/كجم/يوم على ٣ جرعات كل ٨ ساعات (حتى ٥ مجم/كجم/يوم في العدوى الشديدة). جرعة الأطفال والمواليد مختلفة — راجع الوزن والسن.",
+    "source": "openFDA drug label — Gentamicin Sulfate",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3532bb39-a1a6-9d67-e063-6294a90abc0c",
+    "source_quote": "The recommended dosage of gentamicin sulfate for patients with serious infections and normal renal function is 3 mg/kg/day, administered in three equal doses every eight hours. For patients with life-threatening infections, dosages up to 5 mg/kg/day.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "glimepiride": {
+   "name_en": "glimepiride",
+   "name_ar": "جليمبريد",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "glimepiride",
+    "glimepiride+metformin",
+    "glimepiride+pioglitazone"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "glimepiride",
+    "basis": "fixed",
+    "fixed": 1,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "يبدأ ١ مجم مرة يوميًا مع أول وجبة، ويزاد كل ١–٢ أسبوع، بحد أقصى ٨ مجم/يوم.",
+    "source": "openFDA drug label — Glimepiride",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0003458f-352a-46fa-9d99-230daa76ae29",
+    "source_quote": "Recommended starting dose is 1 or 2 mg once daily. Increase in 1 or 2 mg increments no more frequently than every 1 to 2 weeks. Maximum recommended dose is 8 mg once daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "hydrochlorothiazide": {
+   "name_en": "hydrochlorothiazide",
+   "name_ar": "هيدروكلوروثيازيد",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "amiloride+atenolol+hydrochlorothiazide",
+    "amiloride+hydrochlorothiazide",
+    "amlodipine 10mg+valsartan 160mg+hydrochlorothiazide",
+    "amlodipine+hydrochlorothiazide+valsartan",
+    "amlodipine+olmesartan+hydrochlorothiazide",
+    "amlodipine+valsartan+hydrochlorothiazide",
+    "benazepril+hydrochlorothiazide",
+    "bisoprolol fumarate+hydrochlorothiazide",
+    "candesartan cilexetil+hydrochlorothiazide",
+    "captopril+hydrochlorothiazide",
+    "carvedilol+hydrochlorothiazide",
+    "enalapril+hydrochlorothiazide",
+    "fosinopril+hydrochlorothiazide",
+    "hydrochlorothiazide",
+    "hydrochlorothiazide+irbesartan",
+    "hydrochlorothiazide+lisinopril",
+    "hydrochlorothiazide+losartan",
+    "hydrochlorothiazide+moexipril",
+    "hydrochlorothiazide+olmesartan",
+    "hydrochlorothiazide+ramipril",
+    "hydrochlorothiazide+spironolactone",
+    "hydrochlorothiazide+telmisartan",
+    "hydrochlorothiazide+valsartan",
+    "nebivolol hydrochloride+hydrochlorothiazide",
+    "olmesartan+hydrochlorothiazide",
+    "olmesratan+hydrochlorothiazide",
+    "telmisartan+amlodipine+hydrochlorothiazide"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "hydrochlorothiazide",
+    "basis": "per_day",
+    "min": 1,
+    "max": 2,
+    "per_day": 1,
+    "max_dose": 100,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الأطفال: ١–٢ مجم/كجم/يوم مرة أو مقسّمة على مرتين، بحد أقصى ٣٧٫٥ مجم/يوم لأقل من سنتين و١٠٠ مجم/يوم من ٢–١٢ سنة.",
+    "source": "openFDA drug label — Hydrochlorothiazide",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01ad3531-5ed9-434c-b7d5-02d72aa82e46",
+    "source_quote": "The usual pediatric dosage is 0.5 to 1 mg per pound (1 to 2 mg/kg) per day in single or two divided doses, not to exceed 37.5 mg per day in infants up to 2 years of age or 100 mg per day in children 2 to 12 years of age.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "hyoscine butylbromide": {
+   "name_en": "hyoscine butylbromide",
+   "name_ar": "هيوسين بوتيل بروميد",
+   "synonyms": [
+    "hyoscine",
+    "hyoscine-n-butyl bromide",
+    "scopolamine butylbromide"
+   ],
+   "catalogue_ingredient_strings": [
+    "hyoscine butylbromide",
+    "hyoscine-n-butyl bromide"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "hyoscine butylbromide",
+    "basis": "fixed",
+    "fixed": 20,
+    "per_day": 4,
+    "min_age": 72,
+    "route": "oral",
+    "note": "٦–١٢ سنة: ١٠ مجم ٣ مرات يوميًا · ١٢ سنة وأكثر: ٢٠ مجم ٤ مرات يوميًا.",
+    "source": "UK SmPC (emc) — Buscopan 10 mg Tablets",
+    "source_url": "https://www.medicines.org.uk/emc/product/1775/smpc",
+    "source_quote": "Adults: 2 tablets four times daily. Children 6 - 12 years: 1 tablet three times daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "strength_basis": "\"2 tablets\" is 20 mg because the product is Buscopan 10 mg Tablets, stated in the SmPC title and section 1.",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "ibuprofen": {
+   "name_en": "ibuprofen",
+   "name_ar": "إيبوبروفين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "caffeine+chlorpheniramine+ibuprofen+phenylpropanolamine",
+    "chlorpheniramine+ibuprofen+pseudoephedrine",
+    "chlorzoxazone+ibuprofen",
+    "ibuprofen",
+    "ibuprofen+methocarbamol",
+    "ibuprofen+paracetamol",
+    "ibuprofen+paracetamol(acetaminophen)",
+    "ibuprofen+paracetamol+caffeine",
+    "ibuprofen+pseudoephedrine",
+    "pseudoephedrine+ibuprofen"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "ibuprofen",
+    "basis": "per_dose",
+    "min": 5,
+    "max": 5,
+    "per_day": 3,
+    "max_dose": 400,
+    "min_age": 3,
+    "route": "oral",
+    "paediatric": true,
+    "note": "حسب نشرة بروفين المصرية: ٢٠ مجم/كجم/يوم مقسمة كل ٦–٨ ساعات (٥ مجم/كجم للجرعة)، ومتبدأش أقل من ٣ شهور أو أقل من ٥ كجم. في الحمى الشديدة بعض النشرات بتسمح بـ١٠ مجم/كجم للجرعة بحد أقصى ٤٠ مجم/كجم/يوم.",
+    "source": "Egyptian Brufen syrup patient information (pharonline product page, Arabic leaflet text)",
+    "source_url": "https://pharonline.com/dawa/brufen-11631",
+    "source_quote": "لا ينبغي إعطاء هذا الدواء إذا كان وزن طفلك أقل من 5 كجم. الجرعة اليومية المعتادة عند الأطفال هي 20 مجم لكل كيلوجرام من وزن الجسم مقسمة على جرعات كل 6 إلى 8 ساعات إذا لزم الأمر. اترك ما لا يقل عن 4 ساعات بين الجرعات. لا يعطى للأطفال أقل من 3 شهور.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "previous_source": "openFDA — Ibuprofen oral suspension label (10 mg/kg per dose, max 40 mg/kg/day, from 6 months)",
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "iron": {
+   "name_en": "iron",
+   "name_ar": "حديد",
+   "synonyms": [
+    "ferrous sulfate",
+    "ferrous sulphate",
+    "ferrous fumarate",
+    "elemental iron"
+   ],
+   "catalogue_ingredient_strings": [
+    "biotin+choline+folic acid+inositol+iron+paba+vitamin(b1+b2+b3+b5+b6+b12+c)",
+    "biotin+selenium+iron+copper+zinc+pantothenic acid+vit. b complex",
+    "calcium carbonate+vitamin c+vitamin d3+iron+folic acid+zinc",
+    "calcium pantothenate+nicotinamide+vitamin b1+vitamin b2+vitamin b6+iron",
+    "copper sulphate+folic acid+iron+manganese sulphate+vitamin b12+vitamin c",
+    "cyanocobalamine+iron+zinc",
+    "fish oil dha+beta carotene+lutein+vitamin (b1 - b2 - b3 - b5- b6 - b12)+folic acid+biotin+vitamin c+vitamin d3+vitamin e+calcium+iodine+iron+selenium+zinc",
+    "folic acid+iron+calcium",
+    "folic acid+iron+manganese+vitamin b12+vitamin c+zinc",
+    "folic acid+iron+vitamin c+vitamin b12+histidin",
+    "folic acid+iron+zinc+copper+vitamin b12+vitamin b6",
+    "halibut liver oil+folic acid+vitamin e+iron+melissa+zinc yeast+dried yeast+vitamin c",
+    "iron",
+    "iron(ferrous fumarate)+vitamins (b12+folic acid+b6)",
+    "iron+copper+magnesium+calcium+vitamin b12+vitamin e+vitamin b6",
+    "iron+folic acid+vit c+vit b12",
+    "iron+folic acid+vitamin b complex",
+    "iron+folic acid+vitamin c+b6+b12",
+    "iron+folic+vitamins+copper+manganese+betaine",
+    "iron+lactoferrin",
+    "iron+lactoferrin+folic acid+vit b12+vit 6+vit c+copper",
+    "iron+nicotinamide+panthenol+vitamin b1+vitamin b2+vitamin b6+vitamin b12",
+    "iron+vit.(c+b6+b12)+folic acid",
+    "iron+vitamin b6+vitamin b12+folic acid+zinc+copper",
+    "iron+vitamin c",
+    "iron+vitamin c+vitamin b6+folic acid+vitamin b12",
+    "iron+vitamin c+vitamin b6+folic acid+vitamin b12+vit d3",
+    "iron+vitamin c+vitamin b6+folic acid+vitamin b12+vitamin d",
+    "iron+zinc vitamin d3+copper+vitamin a+b-complex+vitamin b1+vitamin b2+vitamin b3+vitamin b5+vitamin b6+vitamin b7+vitamin b9+vitamin b12+vitamin e+magnesium+manganese+chromium+selenium+vitamin c.",
+    "iron+zinc+copper+folic acid+vitamin b complex",
+    "iron+zinc+copper+molybdenum+vitamin b1+vitamin b2+vitamin b6+vitamin b12+folic acid+biotin+vitamin c",
+    "iron+zinc+copper+molybdenum+vitamins(b1+b2+b3+b5+b6+b7+b8+b9+b12)+beta-carotene+vitamin c+vitamin e",
+    "iron+zinc+copper+vitamin(b6+b12)+folic acid",
+    "iron+zinc+lysine+minerals+vitamin b complex",
+    "iron+zinc+molybdneum+copper+vitamins(a-b1--b12-c-e)",
+    "iron+zinc+vitamin c+vitamin b+liposomal iron witn folic acid+vitamin c b3 6 12",
+    "iron+zinc+vitamin d3+copper+vitamin a+b-complex+vitamin b1+vitamin b2+vitamin b3+vitamin b5+vitamin b6+vitamin b7+vitamin b9+vitamin b12+vitamin e+magnesium+manganese+chromium+selenium+vitamin c.",
+    "l-lysine+b complex+iron+zink+omega 3",
+    "lactoferrin 100mg+iron+folic acid+vitamin d+zinc+b complex+vitamin c",
+    "lactoferrin+iron+vitamin b complex+folic acid+vitamin c+cocoa powder+chocolate flavor",
+    "lactoferrin+zinc+vitamin c+vitamin d+vitamin b complex+folic acid+iron",
+    "marine collagen+biotin+zinc+iron+grape seed extract+v b6+v c+l-methionine+v e+pantothenic acid+v b3+v b1+coenzyme q10+v b2+manganese+copper+folic acid+v b12 +",
+    "multivitamins+iron",
+    "multivitamins+iron+manganese+copper+chromium+selenium+zinc+iodine+magnesium+potassium+chlorid+phosphporous+calcium",
+    "protein+calcium+iron+vitamin c+vitamin d3",
+    "trigonella + probiotics + iron + zinc + vitamin c + vitamin d + vitamin e",
+    "vitamin a+vitamin b+iron+calcium+folate+vitamin d3+vitamin c+iodine+zinc",
+    "vitamins(a+b1+b2+b3+b5+b6+b7+b12+c+d3+e)+folic acid+chromium+copper+iodine+iron+magnesium+manganese+molybdenum+selenium+zinc+calcium",
+    "vitamins(a+c+d3+e+b1+b2+b3+b6+b12)+folic acid+calcium+iron+iodine+zinc",
+    "vitamins(a+c+d3+e+k+b6+b12)+thiamine+riboflavin+niacin+folic acid+biotin+pantothenic acid+calcium+iron+phosphorus+iodine+magnesium+zinc+selenium+..",
+    "vitamins(a+d3+b1+b2+b5+b6+b9+b12+c+e)+iron+zinv+copper+selenium",
+    "vitamins(a+d3+e+c+b1+b2+b6+b12)+folic acid+niacin+iodine+selenium+iron+copper+zinc",
+    "vitamins(c+d3+e+b1+b2+b3+b6+b7+b9+b12)+iron+zinc+selenium+copper+magnesium+manganese+chromium+iodine+marine collagen+coenzyme-q10+grape seed ext.",
+    "vitamins(d3+e+c+b1+b2+b3+b6+b12)+folic acid+biotin+pantothenic acid+magnesium+iron+zinc+copper+manganese+selenium+chromium",
+    "vitamins+iron"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "iron",
+    "basis": "per_day",
+    "min": 3,
+    "max": 6,
+    "per_day": 2,
+    "max_dose": 200,
+    "route": "oral",
+    "paediatric": true,
+    "note": "علاج أنيميا نقص الحديد للأطفال: ٣–٦ مجم حديد عنصري/كجم/يوم على جرعتين أو ثلاث، بحد أقصى ٢٠٠ مجم/يوم. وقائي للمبتسرين: ٥ مجم/يوم.",
+    "source": "UK SmPC (emc) — Ironorm Drops (ferrous sulfate oral solution)",
+    "source_url": "https://www.medicines.org.uk/emc/product/2305/smpc",
+    "source_quote": "Therapeutic: Paediatric: 0.12ml to 0.24ml (3mg - 6mg elemental iron) per kg body weight, up to a maximum of 8ml (200mg elemental iron) given daily in two or three divided doses.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "ketoprofen": {
+   "name_en": "ketoprofen",
+   "name_ar": "كيتوبروفين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "camphor+ketoprofen+menthol",
+    "chlorzoxazone+ketoprofen",
+    "hyoscine+ketoprofen",
+    "ketoprofen"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "ketoprofen",
+    "basis": "fixed",
+    "fixed": 100,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "الكبار فقط: ١٠٠–٢٠٠ مجم/يوم كجرعة واحدة مع الأكل، بحد أقصى ٢٠٠ مجم/يوم.",
+    "source": "Irish SmPC (HPRA) — Oruvail 200 mg prolonged-release capsules (ketoprofen)",
+    "source_url": "https://assets.hpra.ie/products/Human/18057/Licence_PA0540-119-003_14082023123344.pdf",
+    "source_quote": "Adults Only: The usual total daily dose is 100 to 200 mg as a single dose to be taken with food. The maximum daily dose is 200 mg.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "levetiracetam": {
+   "name_en": "levetiracetam",
+   "name_ar": "ليفيتيراسيتام",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "levetiracetam"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "levetiracetam",
+    "basis": "per_dose",
+    "min": 10,
+    "max": 10,
+    "per_day": 2,
+    "min_age": 1,
+    "route": "oral",
+    "paediatric": true,
+    "note": "بداية الجرعة: شهر–٦ شهور ٧ مجم/كجم مرتين، ٦ شهور–٤ سنين ١٠ مجم/كجم مرتين، وتزاد كل أسبوعين حتى ٢١–٢٥ مجم/كجم مرتين حسب السن.",
+    "source": "openFDA drug label — Levetiracetam",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d67cb3c-1173-4dce-a79b-a3c36934ab2e",
+    "source_quote": "1 Month to < 6 Months: 7 mg/kg twice daily; increase by 7 mg/kg twice daily every 2 weeks to recommended dose of 21 mg/kg twice daily. 6 Months to < 4 Years: 10 mg/kg twice daily; increase by 10 mg/kg twice daily every 2 weeks to recommended dose of 25 mg/kg twice daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "levofloxacin": {
+   "name_en": "levofloxacin",
+   "name_ar": "ليفوفلوكساسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "levofloxacin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "levofloxacin",
+    "basis": "fixed",
+    "fixed": 500,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "الكبار: ٥٠٠ مجم كل ٢٤ ساعة (٧٥٠ مجم في الالتهاب الرئوي الشديد). يُعدّل في القصور الكلوي.",
+    "source": "openFDA drug label — Levofloxacin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d400bf9-988f-42ec-93f1-e71a93a324b2",
+    "source_quote": "Community Acquired Pneumonia 500 mg every 24 hours 7 to 14 days; Nosocomial Pneumonia 750 mg 7 to 14 days.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "linezolid": {
+   "name_en": "linezolid",
+   "name_ar": "لينيزوليد",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "linezolid"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "linezolid",
+    "basis": "per_dose",
+    "min": 10,
+    "max": 10,
+    "per_day": 3,
+    "max_dose": 600,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الأطفال: ١٠ مجم/كجم كل ٨ ساعات. الكبار: ٦٠٠ مجم كل ١٢ ساعة.",
+    "source": "openFDA drug label — Linezolid",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=217f3ee2-2534-4c32-8e9d-09b6d65df4af",
+    "source_quote": "Pediatric Patients 10 mg/kg intravenous or oral every 8 hours. Adults and Adolescents 600 mg intravenous or oral every 12 hours.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "losartan": {
+   "name_en": "losartan",
+   "name_ar": "لوسارتان",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "hydrochlorothiazide+losartan",
+    "losartan",
+    "losartan potassium"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "losartan",
+    "basis": "per_day",
+    "min": 0.7,
+    "max": 0.7,
+    "per_day": 1,
+    "max_dose": 50,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الأطفال: يبدأ ٠٫٧ مجم/كجم مرة يوميًا (بحد أقصى ٥٠ مجم)، ولا تُدرس جرعات فوق ١٫٤ مجم/كجم أو ١٠٠ مجم. الكبار: ٥٠ مجم مرة يوميًا.",
+    "source": "openFDA drug label — Losartan Potassium",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=021cd76a-b093-4704-8410-5e7d01e20a54",
+    "source_quote": "Usual pediatric starting dose: 0.7 mg per kg once daily (up to 50 mg). Doses above 1.4 mg per kg (or in excess of 100 mg) daily have not been studied in pediatric patients.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "meloxicam": {
+   "name_en": "meloxicam",
+   "name_ar": "ميلوكسيكام",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "meloxicam"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "meloxicam",
+    "basis": "fixed",
+    "fixed": 7.5,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "الكبار: ٧٫٥ مجم مرة يوميًا، وتزاد إلى ١٥ مجم. الأطفال ٦٠ كجم وأكثر: ٧٫٥ مجم مرة يوميًا.",
+    "source": "openFDA drug label — Meloxicam",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2322a070-25f0-4fc6-a98e-44ad1fb52dc5",
+    "source_quote": "OA and RA: Starting dose: 7.5 mg once daily. Dose may be increased to 15 mg once daily. JRA: 7.5 mg once daily in children >=60 kg.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "meropenem": {
+   "name_en": "meropenem",
+   "name_ar": "ميروبينيم",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "meropenem"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "meropenem",
+    "basis": "per_dose",
+    "min": 10,
+    "max": 20,
+    "per_day": 3,
+    "max_dose": 1000,
+    "min_age": 3,
+    "route": "iv",
+    "paediatric": true,
+    "note": "١٠ مجم/كجم كل ٨ ساعات (جلد)، ٢٠ مجم/كجم (بطن)، ٤٠ مجم/كجم (سحايا)، بحد أقصى ٥٠٠ مجم / ١ جم / ٢ جم على الترتيب.",
+    "source": "openFDA drug label — MEROPENEM",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06d84c55-94ff-46e5-8477-b8881c12eb0a",
+    "source_quote": "Pediatric Patients 3 Months of Age and Older: Complicated skin and skin structure 10 mg/kg (max 500 mg) every 8 hours; Intra-abdominal 20 mg/kg (max 1 gram) every 8 hours; Meningitis 40 mg/kg (max 2 gram) every 8 hours.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "metformin": {
+   "name_en": "metformin",
+   "name_ar": "ميتفورمين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "alogliptin+metformin",
+    "dapagliflozin+metformin",
+    "empagliflozin+linagliptin+metformin",
+    "empagliflozin+metformin",
+    "glibenclamide(glyburide)+metformin",
+    "glimepiride+metformin",
+    "glipizide+metformin",
+    "linagliptin+metformin",
+    "metformin",
+    "metformin hydrochloride",
+    "metformin hydrochloride+vildagliptin",
+    "metformin+empagliflozin+linagliptin",
+    "metformin+pioglitazone",
+    "metformin+sitagliptin",
+    "nateglinide+metformin",
+    "vildagliptin+metformin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "metformin",
+    "basis": "fixed",
+    "fixed": 500,
+    "per_day": 2,
+    "min_age": 120,
+    "route": "oral",
+    "note": "من ١٠ سنين: ٥٠٠ مجم مرتين يوميًا مع الأكل.",
+    "source": "openFDA drug label — Metformin hydrochloride",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=011de1a5-1ac0-4831-9e8d-26ec79ba2205",
+    "source_quote": "The recommended starting dose of metformin hydrochloride tablets for pediatric patients 10 years of age and older is 500 mg orally twice a day, given with meals.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "metoclopramide": {
+   "name_en": "metoclopramide",
+   "name_ar": "ميتوكلوبراميد",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "caffeine+ergotamine+metoclopramide+paracetamol(acetaminophen)",
+    "dimethicon+metoclopramide",
+    "dimethicone+metoclopramide+vitamin b6",
+    "metoclopramide",
+    "metoclopramide+paracetamol(acetaminophen)",
+    "metoclopramide+vitamin b6"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "metoclopramide",
+    "basis": "per_dose",
+    "min": 0.1,
+    "max": 0.15,
+    "per_day": 3,
+    "max_dose": 10,
+    "min_age": 12,
+    "route": "oral",
+    "paediatric": true,
+    "note": "من سنة إلى ١٨ سنة: ٠٫١–٠٫١٥ مجم/كجم حتى ٣ مرات يوميًا، بحد أقصى ٠٫٥ مجم/كجم/يوم و١٠ مجم للجرعة، ولمدة ٥ أيام. الكبار: ١٠ مجم حتى ٣ مرات.",
+    "source": "UK SmPC (emc) — Metoclopramide Hydrochloride 5mg/5ml Oral Solution",
+    "source_url": "https://www.medicines.org.uk/emc/product/1561/smpc",
+    "source_quote": "The recommended dose is 0.1 to 0.15 mg/kg body weight, repeated up to three times daily by oral route. The maximum dose in 24 hours is 0.5 mg/kg body weight. The recommended single dose is 10 mg, repeated up to three times daily (adults).",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "metronidazole": {
+   "name_en": "metronidazole",
+   "name_ar": "ميترونيدازول",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "bismuth subcitrate potassium+metronidazole+tetracycline",
+    "ciprofloxacin+metronidazole",
+    "diiodohydroxyquinoline+metronidazole",
+    "diloxanide furoate+mebeverine+metronidazole",
+    "diloxanide furoate+metronidazole",
+    "metronidazole",
+    "metronidazole+nystatin",
+    "metronidazole+spiramycin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "metronidazole",
+    "basis": "per_day",
+    "min": 35,
+    "max": 50,
+    "per_day": 3,
+    "max_dose": 2250,
+    "route": "oral",
+    "paediatric": true,
+    "note": "٣٥–٥٠ مجم/كجم/يوم مقسّمة على ٣ جرعات، بحد أقصى ٢٢٥٠ مجم/يوم و٧٥٠ مجم/جرعة.",
+    "source": "openFDA drug label — LIKMEZ (metronidazole)",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23927a8b-1641-4104-aa85-d7b7bf4ebb9d",
+    "source_quote": "Pediatric Patients: 35 mg/kg/24 hours to 50 mg/kg/24 hours, divided into three doses, to a maximum dose of 2,250 mg/24 hours (maximum dose 750 mg/dose).",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "montelukast": {
+   "name_en": "montelukast",
+   "name_ar": "مونتيلوكاست",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "montelukast"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "montelukast",
+    "basis": "fixed",
+    "fixed": 10,
+    "per_day": 1,
+    "min_age": 6,
+    "route": "oral",
+    "paediatric": true,
+    "note": "٦ شهور–٥ سنين: ٤ مجم · ٦–١٤ سنة: ٥ مجم · ١٥ سنة وأكثر: ١٠ مجم، مرة يوميًا مساءً.",
+    "source": "openFDA drug label — montelukast sodium",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04b3faff-1ea1-4d2a-aa31-9d6e742e1759",
+    "source_quote": "Asthma: Once daily in the evening for patients 2 years and older. Acute prevention of EIB: One tablet at least 2 hours before exercise for patients 6 years of age and older.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "strength_basis": "The 10 mg default is the 15-years-and-over tablet strength (4 mg and 5 mg are the paediatric chewable bands). The app hardcodes 4/5/10 mg by age for this ingredient.",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "moxifloxacin": {
+   "name_en": "moxifloxacin",
+   "name_ar": "موكسيفلوكساسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "dexamethasone+moxifloxacin",
+    "moxifloxacin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "moxifloxacin",
+    "basis": "fixed",
+    "fixed": 400,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "الكبار: ٤٠٠ مجم كل ٢٤ ساعة. لا يحتاج تعديل في القصور الكلوي أو الكبدي.",
+    "source": "openFDA drug label — MOXIFLOXACIN HYDROCHLORIDE",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02c29e8e-8346-4e28-b7fc-2f4cb61ad37d",
+    "source_quote": "The dose of moxifloxacin is 400 mg (orally) once every 24 hours. No dosage adjustment in patients with renal or hepatic impairment.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "naproxen": {
+   "name_en": "naproxen",
+   "name_ar": "نابروكسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "diflunisal+naproxen",
+    "naproxen"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "naproxen",
+    "basis": "per_day",
+    "min": 10,
+    "max": 10,
+    "per_day": 2,
+    "max_dose": 1000,
+    "min_age": 24,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الأطفال: ١٠ مجم/كجم/يوم مقسّمة على جرعتين (٥ مجم/كجم كل ١٢ ساعة).",
+    "source": "openFDA drug label — Naproxen",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=000155a8-709c-44e5-a75f-cd890f3a7caf",
+    "source_quote": "Recommended total daily dose of naproxen is approximately 10 mg/kg given in 2 divided doses.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "nitrofurantoin": {
+   "name_en": "nitrofurantoin",
+   "name_ar": "نيتروفورانتوين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "nitrofurantoin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "nitrofurantoin",
+    "basis": "per_day",
+    "min": 5,
+    "max": 7,
+    "per_day": 4,
+    "min_age": 1,
+    "route": "oral",
+    "paediatric": true,
+    "note": "٥–٧ مجم/كجم/يوم مقسّمة على ٤ جرعات. ممنوع أقل من شهر.",
+    "source": "openFDA drug label — Nitrofurantoin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04af8b73-7e15-7da8-e063-6294a90af284",
+    "source_quote": "Pediatric Patients: 5 mg/kg to 7 mg/kg of body weight per 24 hours, given in four divided doses (contraindicated under one month of age).",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "olmesartan": {
+   "name_en": "olmesartan",
+   "name_ar": "أولميسارتان",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "amlodipine+olmesartan",
+    "amlodipine+olmesartan+hydrochlorothiazide",
+    "hydrochlorothiazide+olmesartan",
+    "olmesartan",
+    "olmesartan+amlodipine",
+    "olmesartan+hydrochlorothiazide"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "olmesartan",
+    "basis": "fixed",
+    "fixed": 20,
+    "per_day": 1,
+    "min_age": 72,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الكبار: ٢٠ مجم مرة يوميًا (حتى ٤٠). من ٦ سنين: ١٠ مجم لو ٢٠–٣٥ كجم، ٢٠ مجم لو ٣٥ كجم وأكثر.",
+    "source": "openFDA drug label — Olmesartan Medoxomil",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04f0107b-4194-4412-9ebb-3219da5a9ac9",
+    "source_quote": "Adult Hypertension: Starting Dose 20 mg once daily, Dose Range 20 to 40 mg once daily. Pediatric Hypertension (6 years of age and older): 20 to <35 kg 10 mg once daily; >=35 kg 20 mg once daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "omeprazole": {
+   "name_en": "omeprazole",
+   "name_ar": "أوميبرازول",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "clarithromycin+omeprazole+tinidazole",
+    "omeprazole",
+    "omeprazole+sodium bicarbonate"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "omeprazole",
+    "basis": "fixed",
+    "fixed": 20,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "الكبار: ٢٠ مجم مرة يوميًا قبل الأكل لمدة ٤ أسابيع (ارتجاع)، والحالات الشديدة ٤٠ مجم.",
+    "source": "openFDA drug label — omeprazole",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0c6e00a2-31e8-4e84-928d-80e69a5fc634",
+    "source_quote": "Symptomatic GERD 20 mg once daily for up to 4 weeks. Active Benign Gastric Ulcer 40 mg once daily for 4 to 8 weeks.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "ondansetron": {
+   "name_en": "ondansetron",
+   "name_ar": "أوندانسيترون",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "ondansetron"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "ondansetron",
+    "basis": "per_dose",
+    "min": 0.1,
+    "max": 0.1,
+    "per_day": 1,
+    "max_dose": 4,
+    "min_age": 1,
+    "route": "oral",
+    "paediatric": true,
+    "note": "من شهر إلى ١٢ سنة وأقل من ٤٠ كجم: ٠٫١ مجم/كجم للجرعة (حد أقصى ٤ مجم). وريد: ٠٫١٥ مجم/كجم للجرعة (حد أقصى ١٦ مجم).",
+    "source": "openFDA drug label — Ondansetron",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cc94c7a-617c-4238-8248-e3fabc9612c7",
+    "source_quote": "Pediatric patients 1 month to 12 years and 40 kg or less 0.1 mg/kg. Adults and pediatric patients 6 months of age and older: 0.15 mg/kg per dose for 3 doses (maximum of 16 mg per dose), infused intravenously.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "oseltamivir": {
+   "name_en": "oseltamivir",
+   "name_ar": "أوسيلتاميفير",
+   "synonyms": [
+    "oseltamivir phosphate"
+   ],
+   "catalogue_ingredient_strings": [
+    "oseltamivir"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "oseltamivir",
+    "basis": "per_dose",
+    "min": 3,
+    "max": 3,
+    "per_day": 2,
+    "max_dose": 75,
+    "min_age": 0.5,
+    "route": "oral",
+    "paediatric": true,
+    "note": "من أسبوعين لأقل من سنة: ٣ مجم/كجم مرتين يوميًا ٥ أيام. من ١–١٢ سنة بالوزن: ≤١٥ كجم ٣٠ مجم، ١٥–٢٣ كجم ٤٥ مجم، ٢٣–٤٠ كجم ٦٠ مجم، >٤٠ كجم ٧٥ مجم — مرتين يوميًا.",
+    "source": "openFDA drug label — Oseltamivir Phosphate for Oral Suspension",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=11cf45d4-0e6c-4408-bbe6-5ed94468cf2e",
+    "source_quote": "Pediatric patients 2 weeks to less than 1 year of age: 3 mg/kg twice daily for 5 days.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "pantoprazole": {
+   "name_en": "pantoprazole",
+   "name_ar": "بانتوبرازول",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "pantoprazole"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "pantoprazole",
+    "basis": "per_day",
+    "min": 0.8,
+    "max": 0.8,
+    "per_day": 1,
+    "max_dose": 40,
+    "min_age": 3,
+    "route": "iv",
+    "paediatric": true,
+    "confidence": "medium",
+    "note": "٣ شهور–سنة وأقل من ١٢٫٥ كجم: ٠٫٨ مجم/كجم مرة يوميًا. من سنة: ١٠ مجم (≤١٥ كجم)، ٢٠ مجم (١٥–٤٠ كجم)، ٤٠ مجم (>٤٠ كجم).",
+    "source": "openFDA drug label — Protonix I.V. (pantoprazole)",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3cde88e6-28f2-4cbe-8c3f-770b05cc0e1b",
+    "source_quote": "3 months to less than 1 year of age Less than 12.5 kg 0.8 mg/kg once daily. 1 year to 17 years of age Up to 15 kg 10 mg once daily; Greater than 15 kg up to 40 kg 20 mg once daily; Greater than 40 kg 40 mg once daily.",
+    "retrieved": "2026-12-30",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "paracetamol": {
+   "name_en": "paracetamol",
+   "name_ar": "باراسيتامول",
+   "synonyms": [
+    "acetaminophen"
+   ],
+   "catalogue_ingredient_strings": [
+    "acetylsalicylic acid+caffeine+codeine+paracetamol(acetaminophen)+phenobarbitone",
+    "acetylsalicylic acid+caffeine+paracetamol(acetaminophen)",
+    "brompheniramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "caffeine+chlorpheniramine+paracetamol(acetaminophen)+phenylpropanolamine",
+    "caffeine+chlorpheniramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "caffeine+chlorpheniramine+paracetamol(acetaminophen)+vitamin c",
+    "caffeine+domperidone+ergotamine tartarate+paracetamol(acetaminophen)",
+    "caffeine+doxylamine succinate+paracetamol(acetaminophen)+pseudoephedrine",
+    "caffeine+drotaverine+paracetamol(acetaminophen)",
+    "caffeine+ergotamine+metoclopramide+paracetamol(acetaminophen)",
+    "caffeine+paracetamol(acetaminophen)",
+    "caffeine+paracetamol(acetaminophen)+phenylephrine hydrochloride",
+    "caffeine+paracetamol(acetaminophen)+phenylephrine+ascorbic acid",
+    "caffeine+paracetamol(acetaminophen)+phenylephrine+terpine hydrate+vitamin c",
+    "caffeine+paracetamol(acetaminophen)+propyphenazone",
+    "carbinoxamine+paracetamol(acetaminophen)+pseudoephedrine",
+    "carisoprodol+paracetamol(acetaminophen)",
+    "cetirizine+paracetamol(acetaminophen)+pseudoephedrine",
+    "chlorpheniramine+dextromethorphan+paracetamol(acetaminophen)+phenylephrine",
+    "chlorpheniramine+dextromethorphan+paracetamol(acetaminophen)+pseudoephedrine",
+    "chlorpheniramine+paracetamol(acetaminophen)+phenylephrine",
+    "chlorpheniramine+paracetamol(acetaminophen)+phenylpropanolamine",
+    "chlorpheniramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "chlorpheniramine+paracetamol+caffeine+vitamin c",
+    "chlorzoxazone+paracetamol(acetaminophen)",
+    "dantrolene+paracetamol(acetaminophen)",
+    "dextromethorphan hydrobromide+doxylamine succinate+paracetamol(acetaminophen)",
+    "dextromethorphan+diphenhydramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "dextromethorphan+guaifenesin+paracetamol(acetaminophen)+pseudoephedrine",
+    "diphenhydramine+paracetamol(acetaminophen)",
+    "diphenhydramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "gelsemium extract+grindelia extract+niaouli essence+paracetamol(acetaminophen)",
+    "guaifenesin+oxomemazine+paracetamol(acetaminophen)",
+    "guaifenesin+oxomemazine+paracetamol(acetaminophen)+sodium benzoate",
+    "guaifenesin+paracetamol(acetaminophen)+phenylepherine",
+    "guaifenesin+paracetamol(acetaminophen)+vitamin c",
+    "hyoscine+dicyclomine+paracetamol",
+    "hyoscine+paracetamol(acetaminophen)",
+    "ibuprofen+paracetamol",
+    "ibuprofen+paracetamol(acetaminophen)",
+    "ibuprofen+paracetamol+caffeine",
+    "loratadine+paracetamol(acetaminophen)+pseudoephedrine",
+    "methionine+paracetamol(acetaminophen)",
+    "methocarbamol+paracetamol(acetaminophen)",
+    "metoclopramide+paracetamol(acetaminophen)",
+    "orphenadrin+paracetamol(acetaminophen)",
+    "pamabrom+paracetamol(acetaminophen)",
+    "pamabrom+paracetamol(acetaminophen)+pyrilamine",
+    "paracetamol",
+    "paracetamol(acetaminophen)",
+    "paracetamol(acetaminophen)+diphenhydramine",
+    "paracetamol(acetaminophen)+phenobarbitone",
+    "paracetamol(acetaminophen)+phenylepherine",
+    "paracetamol(acetaminophen)+phenylephrine+promethazine+salicylamide",
+    "paracetamol(acetaminophen)+pholcodine+pseudoephedrine",
+    "paracetamol(acetaminophen)+pseudoephedrine",
+    "paracetamol(acetaminophen)+pseudoephedrine +dextromethorphan+chlorpheniramine",
+    "paracetamol(acetaminophen)+pseudoephedrine+sodium ascorbate+vitamin c",
+    "paracetamol(acetaminophen)+pseudoephedrine+triprolidine",
+    "paracetamol(acetaminophen)+vitamin c",
+    "paracetamol+propylphenazone+caffien",
+    "paracetamol+pseudoephedrine"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "paracetamol",
+    "basis": "per_dose",
+    "min": 10,
+    "max": 15,
+    "per_day": 4,
+    "max_dose": 1000,
+    "min_age": 2,
+    "route": "oral",
+    "paediatric": true,
+    "confidence": "high",
+    "note": "حسب نشرة بانادول: ١٠–١٥ مجم/كجم للجرعة كل ٤–٦ ساعات، بحد أقصى ٦٠ مجم/كجم/يوم و٤ جرعات في اليوم. من عمر شهرين (٢–٣ شهور تحت إشراف الطبيب). متجبش أكتر من مصدر باراسيتامول في نفس الوقت.",
+    "source": "GSK Middle East — Panadol Baby & Infant suspension (Arabic product information)",
+    "source_url": "https://www.panadol.com/ar-me/products/children/panadol-bi-suspen/",
+    "source_quote": "تكرر الجرعة بمقدار 10-15 مجم/كجم. لا يُعطى الطفل أكثر من 60 مجم/كجم مقسمة على جرعات خلال 24 ساعات. لا يُعطى الطفل هذا الدواء أكثر من مرة كل 4 ساعات. لا يُعطى الطفل أكثر من 4 جرعات خلال 24 ساعات. يُعطى للأطفال بعمر 2-3 أشهر تحت إشراف الطبيب.",
+    "retrieved": "2026-12-30",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "previous_source": "openFDA — Acetaminophen injection label (15 mg/kg q6h, max 75 mg/kg/day, from 2 years)",
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "pioglitazone": {
+   "name_en": "pioglitazone",
+   "name_ar": "بيوجليتازون",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "alogliptin+pioglitazone",
+    "glimepiride+pioglitazone",
+    "metformin+pioglitazone",
+    "pioglitazone"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "pioglitazone",
+    "basis": "fixed",
+    "fixed": 15,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "يبدأ ١٥–٣٠ مجم مرة يوميًا، ويزاد ١٥ مجم حتى ٤٥ مجم/يوم.",
+    "source": "openFDA drug label — PIOGLITAZONE HYDROCHLORIDE",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0331400c-b163-4856-bfb0-965470247cb3",
+    "source_quote": "Initiate pioglitazone tablets at 15 mg or 30 mg once daily. If there is inadequate glycemic control, the dose can be increased in 15 mg increments up to a maximum of 45 mg once daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "prednisolone": {
+   "name_en": "prednisolone",
+   "name_ar": "بريدنيزولون",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "aluminium acetate+lidocaine+prednisolone+ruscus extract+zinc oxide",
+    "chloramphenicol+prednisolone",
+    "gentamicin+prednisolone",
+    "neomycin+polymyxin+prednisolone",
+    "nystatin+neomycin+prednisolone+ternidazole",
+    "prednisolone",
+    "prednisolone+phenylepherine",
+    "prednisolone+sulfacetamide",
+    "prednisolone+tetracycline"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "prednisolone",
+    "basis": "per_day",
+    "min": 1,
+    "max": 2,
+    "per_day": 2,
+    "max_dose": 60,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الربو غير المستقر: ١–٢ مجم/كجم/يوم على جرعة واحدة أو مقسّمة، بحد أقصى ٦٠ مجم/يوم.",
+    "source": "openFDA drug label — Prednisolone Sodium Phosphate",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14b7f41b-4df1-42cb-bd1b-c74b28de2670",
+    "source_quote": "The NHLBI recommended dosing for systemic prednisone, prednisolone or methylprednisolone in children whose asthma is uncontrolled by inhaled corticosteroids and long-acting bronchodilators is 1-2 mg/kg/day in single or divided doses.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "pregabalin": {
+   "name_en": "pregabalin",
+   "name_ar": "بريجابالين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "pregabalin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "pregabalin",
+    "basis": "per_day",
+    "min": 2.5,
+    "max": 10,
+    "per_day": 2,
+    "max_dose": 600,
+    "min_age": 1,
+    "route": "oral",
+    "paediatric": true,
+    "note": "أقل من ٣٠ كجم: ١٤ مجم/كجم/يوم. ٣٠ كجم وأكثر: يبدأ ٢٫٥ مجم/كجم/يوم وحتى ١٠ مجم/كجم/يوم (بحد أقصى ٦٠٠ مجم/يوم). الكبار: ١٥٠–٦٠٠ مجم/يوم على جرعتين.",
+    "source": "openFDA drug label — Pregabalin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0101cd1f-4a95-40e9-86a8-ccde8d656e3d",
+    "source_quote": "Adults (17 years and older) 150 mg/day, maximum 600 mg/day. Pediatric patients weighing 30 kg or more 2.5 mg/kg/day, 10 mg/kg/day (not to exceed 600 mg/day).",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "pseudoephedrine": {
+   "name_en": "pseudoephedrine",
+   "name_ar": "سودوإيفيدرين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "brompheniramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "caffeine+chlorpheniramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "caffeine+doxylamine succinate+paracetamol(acetaminophen)+pseudoephedrine",
+    "carbinoxamine+dextromethorphan+pseudoephedrine",
+    "carbinoxamine+paracetamol(acetaminophen)+pseudoephedrine",
+    "carbinoxamine+pseudoephedrine",
+    "cetirizine+paracetamol(acetaminophen)+pseudoephedrine",
+    "cetirizine+pseudoephedrine",
+    "chlorpheniramine+dextromethorphan+guaifenesin+pseudoephedrine",
+    "chlorpheniramine+dextromethorphan+paracetamol(acetaminophen)+pseudoephedrine",
+    "chlorpheniramine+ibuprofen+pseudoephedrine",
+    "chlorpheniramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "chlorpheniramine+propyphenazone+pseudoephedrine",
+    "chlorpheniramine+pseudoephedrine",
+    "desloratadine+pseudoephedrine",
+    "dextromethorphan+diphenhydramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "dextromethorphan+guaifenesin+paracetamol(acetaminophen)+pseudoephedrine",
+    "dextromethorphan+pseudoephedrine",
+    "diphenhydramine+paracetamol(acetaminophen)+pseudoephedrine",
+    "fexofenadine+pseudoephedrine",
+    "guaifenesin+pseudoephedrine",
+    "guaifenesin+pseudoephedrine+triprolidine",
+    "ibuprofen+pseudoephedrine",
+    "loratadine+paracetamol(acetaminophen)+pseudoephedrine",
+    "loratadine+pseudoephedrine",
+    "paracetamol(acetaminophen)+pholcodine+pseudoephedrine",
+    "paracetamol(acetaminophen)+pseudoephedrine",
+    "paracetamol(acetaminophen)+pseudoephedrine +dextromethorphan+chlorpheniramine",
+    "paracetamol(acetaminophen)+pseudoephedrine+sodium ascorbate+vitamin c",
+    "paracetamol(acetaminophen)+pseudoephedrine+triprolidine",
+    "paracetamol+pseudoephedrine",
+    "pseudoephedrine",
+    "pseudoephedrine+ibuprofen",
+    "pseudoephedrine+triprolidine"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "pseudoephedrine",
+    "basis": "fixed",
+    "fixed": 60,
+    "per_day": 4,
+    "min_age": 144,
+    "route": "oral",
+    "note": "١٢ سنة وأكثر: ٦٠ مجم كل ٤–٦ ساعات، بحد أقصى ٤ جرعات/يوم. ممنوع أقل من ١٢ سنة.",
+    "source": "UK SmPC (emc) — Sudafed Decongestant Tablets (pseudoephedrine 60 mg)",
+    "source_url": "https://www.medicines.org.uk/emc/product/6199/smpc",
+    "source_quote": "Adults and Children over 12 years: 1 tablet every 4 - 6 hours up to 4 times a day.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "strength_basis": "\"1 tablet\" is 60 mg because the product is Sudafed Decongestant Tablets, pseudoephedrine hydrochloride 60 mg, stated in the SmPC title and section 2.",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "quetiapine": {
+   "name_en": "quetiapine",
+   "name_ar": "كيتيابين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "quetiapine"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "quetiapine",
+    "basis": "fixed",
+    "fixed": 25,
+    "per_day": 2,
+    "min_age": 216,
+    "route": "oral",
+    "note": "بداية الكبار: ٢٥ مجم مرتين يوميًا، وتزاد تدريجيًا حتى ١٥٠–٧٥٠ مجم/يوم حسب الحالة.",
+    "source": "openFDA drug label — Quetiapine fumarate",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02b19885-2987-4c46-8d2a-5e59656f72e8",
+    "source_quote": "Schizophrenia-Adults: Initial Dose 25 mg twice daily, Recommended Dose 150 to 750 mg/day, Maximum Dose 750 mg/day.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "rosuvastatin": {
+   "name_en": "rosuvastatin",
+   "name_ar": "روزوفاستاتين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "ezetimibe+rosuvastatin",
+    "rosuvastatin",
+    "rosuvastatin+ezetimibe"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "rosuvastatin",
+    "basis": "fixed",
+    "fixed": 5,
+    "per_day": 1,
+    "min_age": 96,
+    "route": "oral",
+    "note": "من ٨ سنين: ٥–١٠ مجم مرة يوميًا (١٠ سنين وأكثر حتى ٢٠ مجم). الكبار: ٥–٤٠ مجم.",
+    "source": "openFDA drug label — Rosuvastatin calcium",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02797697-300a-43db-92cf-9b78f08626be",
+    "source_quote": "Recommended dosage range is 5 to 10 mg once daily for patients aged 8 to less than 10 years of age, and 5 to 20 mg once daily for patients aged 10 years and older.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "roxithromycin": {
+   "name_en": "roxithromycin",
+   "name_ar": "روكسيثروميسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "roxithromycin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "roxithromycin",
+    "basis": "per_day",
+    "min": 5,
+    "max": 8,
+    "per_day": 2,
+    "min_age": 1,
+    "route": "oral",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "paediatric": true,
+    "note": "الأطفال: ٥–٨ مجم/كجم/يوم على جرعتين (المتوسط في الدراسات ٦ مجم/كجم/يوم). الكبار: ٣٠٠ مجم/يوم. مدة العلاج لا تتجاوز ١٠ أيام.",
+    "source": "French RCP (ANSM) — Rulid (roxithromycine)",
+    "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0414528.htm",
+    "source_quote": "La posologie est de 5 à 8 mg/kg/jour en 2 prises par voie orale (la dose moyenne utilisée dans les essais cliniques pédiatriques a été de 6 mg/kg/jour).",
+    "note_route": "الحساب للشكل الفموي بس.",
+    "retrieved": "2026-12-30",
+    "confidence": "high"
+   }
+  },
+  "simethicone": {
+   "name_en": "simethicone",
+   "name_ar": "سيميثيكون",
+   "synonyms": [
+    "simeticone",
+    "dimethicone (do not confuse)"
+   ],
+   "catalogue_ingredient_strings": [
+    "aluminium hydroxide+magnesium hydroxide+simethicone",
+    "alverine citrate+simethicone",
+    "calcium carbonate+magnesium carbonate+simethicone",
+    "calcium carbonate+simethicone",
+    "diastase+papain+simethicone",
+    "dicyclomine+papain+sanzyme 3500+simethicone+sodium dehydrocholate",
+    "dihydroxyaluminum sodium carbonate+simethicone",
+    "dill seed oil+simethicone",
+    "loperamide+simethicone",
+    "peppermint oil+simethicone",
+    "simethicone",
+    "simethicone+sodium chloride+sodium lauryl sulphate+sodium phosphate"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "simethicone",
+    "basis": "fixed",
+    "fixed": 20,
+    "per_day": 4,
+    "max_age": 24,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الرضع: ٢٠ مجم (٠٫٥ مل) قبل كل رضعة، وتزاد إلى ٤٠ مجم (١ مل) لو لزم.",
+    "source": "Irish SmPC (HPRA) — Infacol (simeticone 40 mg/ml)",
+    "source_url": "https://assets.hpra.ie/products/Human/29964/Licence_PA0247-004-001_15052019160642.pdf",
+    "source_quote": "For infants: 20mg (0.5ml). If necessary this may be increased to 40mg (1ml). Infacol should be administered orally before each feed.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "simvastatin": {
+   "name_en": "simvastatin",
+   "name_ar": "سيمفاستاتين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "ezetimibe+simvastatin",
+    "simvastatin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "simvastatin",
+    "basis": "fixed",
+    "fixed": 10,
+    "per_day": 1,
+    "min_age": 120,
+    "route": "oral",
+    "note": "من ١٠–١٧ سنة (فرط كوليسترول وراثي): يبدأ ١٠ مجم/يوم. الكبار: ١٠–٤٠ مجم (٨٠ مجم للمستمرين عليه فقط).",
+    "source": "openFDA drug label — simvastatin",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=121b0e00-abb7-4e07-a7b2-311be89fabb7",
+    "source_quote": "Adolescents (10 to 17 years of age) with HeFH: starting dose is 10 mg/day. Use of the 80-mg dose should be restricted to patients who have been taking simvastatin 80 mg chronically.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "sitagliptin": {
+   "name_en": "sitagliptin",
+   "name_ar": "سيتاجليبتين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "metformin+sitagliptin",
+    "sitagliptin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "sitagliptin",
+    "basis": "fixed",
+    "fixed": 100,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "١٠٠ مجم مرة يوميًا (أقصى جرعة يومية). يُعدّل في القصور الكلوي.",
+    "source": "openFDA drug label — ZITUVIMET (sitagliptin/metformin)",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0098dec4-f0e5-45d5-8aa4-5d0faf9ab142",
+    "source_quote": "The maximum recommended daily dose is 100 mg of sitagliptin and 2,000 mg of metformin HCl.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "spironolactone": {
+   "name_en": "spironolactone",
+   "name_ar": "سبيرونولاكتون",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "furosemide+spironolactone",
+    "hydrochlorothiazide+spironolactone",
+    "spironolactone"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "spironolactone",
+    "basis": "fixed",
+    "fixed": 25,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "هبوط القلب: يبدأ ٢٥ مجم مرة يوميًا. الضغط: ٢٥–١٠٠ مجم/يوم. الوذمة: يبدأ ١٠٠ مجم/يوم.",
+    "source": "openFDA drug label — spironolactone",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0347c155-4164-46bb-a554-2d5b96489b6f",
+    "source_quote": "Heart Failure: Initiate treatment at 25 mg once daily. Hypertension: Initiate treatment at 25 to 100 mg daily in either single or divided doses.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "sulfamethoxazole": {
+   "name_en": "sulfamethoxazole",
+   "name_ar": "سلفاميثوكسازول",
+   "synonyms": [
+    "co-trimoxazole (with trimethoprim)"
+   ],
+   "catalogue_ingredient_strings": [
+    "kaolin+pectin+sulfamethoxazole+trimethoprim",
+    "sulfamethoxazole"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "sulfamethoxazole",
+    "basis": "per_day",
+    "min": 40,
+    "max": 40,
+    "per_day": 2,
+    "route": "oral",
+    "paediatric": true,
+    "note": "كوتريموكسازول: ٤٠ مجم/كجم/يوم مقسّمة كل ١٢ ساعة (مع الترايميثوبريم ٨ مجم/كجم).",
+    "source": "openFDA drug label — Sulfamethoxazole and Trimethoprim",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07da67b1-b50c-4471-8cde-8a119eb8c935",
+    "source_quote": "The recommended dose for children with urinary tract infections or acute otitis media is 40 mg/kg sulfamethoxazole and 8 mg/kg trimethoprim per 24 hours, given in two divided doses every 12 hours for 10 days.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "tadalafil": {
+   "name_en": "tadalafil",
+   "name_ar": "تادالافيل",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "tadalafil"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "tadalafil",
+    "basis": "fixed",
+    "fixed": 10,
+    "per_day": 1,
+    "min_age": 216,
+    "route": "oral",
+    "note": "عند الحاجة: ١٠ مجم قبل النشاط، وتُعدّل بين ٥ و٢٠ مجم، جرعة واحدة يوميًا كحد أقصى. الاستخدام اليومي: ٢٫٥–٥ مجم.",
+    "source": "openFDA drug label — tadalafil",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00cbc656-768d-4995-bb6d-a0d4b32a248c",
+    "source_quote": "ED: Starting dose: 10 mg as needed prior to sexual activity. Increase to 20 mg or decrease to 5 mg based upon efficacy/tolerability. Not to be taken more than once per day.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "trimethoprim": {
+   "name_en": "trimethoprim",
+   "name_ar": "ترايميثوبريم",
+   "synonyms": [
+    "co-trimoxazole (with sulfamethoxazole)"
+   ],
+   "catalogue_ingredient_strings": [
+    "erythromycin+trimethoprim",
+    "kaolin+pectin+sulfamethoxazole+trimethoprim",
+    "phenazopyridine hydrochloride+sulphamethoxazole+trimethoprim",
+    "phenazopyridine+trimethoprim",
+    "sulphamethoxazole+trimethoprim",
+    "trimethoprim"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "trimethoprim",
+    "basis": "per_day",
+    "min": 8,
+    "max": 8,
+    "per_day": 2,
+    "route": "oral",
+    "paediatric": true,
+    "note": "كوتريموكسازول: ٨ مجم/كجم/يوم من الترايميثوبريم (مع ٤٠ مجم/كجم سلفاميثوكسازول) مقسّمة كل ١٢ ساعة.",
+    "source": "openFDA drug label — Sulfamethoxazole and Trimethoprim",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=07da67b1-b50c-4471-8cde-8a119eb8c935",
+    "source_quote": "The recommended dose for children with urinary tract infections or acute otitis media is 40 mg/kg sulfamethoxazole and 8 mg/kg trimethoprim per 24 hours, given in two divided doses every 12 hours for 10 days.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "valsartan": {
+   "name_en": "valsartan",
+   "name_ar": "فالسارتان",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "amlodipine+hydrochlorothiazide+valsartan",
+    "amlodipine+valsartan",
+    "amlodipine+valsartan+hydrochlorothiazide",
+    "hydrochlorothiazide+valsartan",
+    "sacubitril+valsartan",
+    "valsartan"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "valsartan",
+    "basis": "per_day",
+    "min": 1,
+    "max": 1,
+    "per_day": 1,
+    "max_dose": 40,
+    "min_age": 12,
+    "route": "oral",
+    "paediatric": true,
+    "note": "من ١–١٦ سنة: ١ مجم/كجم مرة يوميًا (بحد أقصى ٤٠ مجم)، والمدى حتى ٤ مجم/كجم أو ١٦٠ مجم. الكبار: ٨٠–١٦٠ مجم مرة يوميًا.",
+    "source": "openFDA drug label — Diovan (valsartan)",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5ddba454-f3e6-43c2-a7a6-58365d297213",
+    "source_quote": "Hypertension Adults: Starting Dose 80 mg to 160 mg once daily, Dose Range 80 mg to 320 mg once daily. 1 to 16 years: 1 mg/kg once daily, Up to 40 mg daily; 1 mg/kg to 4 mg/kg once daily, Up to 160 mg daily.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ]
+   }
+  },
+  "vancomycin": {
+   "name_en": "vancomycin",
+   "name_ar": "فانكومايسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "vancomycin"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "vancomycin",
+    "basis": "per_dose",
+    "min": 10,
+    "max": 10,
+    "per_day": 4,
+    "max_dose": 1000,
+    "min_age": 1,
+    "route": "iv",
+    "paediatric": true,
+    "note": "الأطفال من شهر: ١٠ مجم/كجم للجرعة كل ٦ ساعات. المواليد لهم جدول خاص.",
+    "source": "openFDA drug label — Vancomycin Hydrochloride",
+    "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0543b2b5-b1c7-4ad6-b38c-3be0086f0e06",
+    "source_quote": "Pediatric Patients (1 month and older): 10 mg/kg per dose given every 6 hours. Neonates: See full prescribing information for recommended doses in neonates.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "parenteral",
+    "forms_allowed": [
+     "injectable"
+    ],
+    "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب."
+   }
+  },
+  "zinc": {
+   "name_en": "zinc",
+   "name_ar": "زنك",
+   "synonyms": [
+    "zinc sulfate",
+    "zinc sulphate",
+    "zinc acetate"
+   ],
+   "catalogue_ingredient_strings": [
+    "acetylcysteine+vitamin c+quercetin+zinc+vitamin d3",
+    "alcohol 70%+zinc sulfate+salicylic acid+vitamin e+chamomile extract+glycerin",
+    "beta glucan+zinc",
+    "biotin+copper+folic acid+selenium+vitamin a+vitamin b1+vitamin b12+vitamin b6+vitamin c+vitamin d+vitamin e+zinc",
+    "biotin+mixed bioflvonoids+selenium+molybdenum+vitamin(a+c+e)+zinc",
+    "biotin+selenium+iron+copper+zinc+pantothenic acid+vit. b complex",
+    "biotin+vitamin d+vitamin e+zinc+selenium",
+    "ca+mg+vit d3+zinc",
+    "calcium carbonate+magnesium carbonate+vitamin d3+zinc",
+    "calcium carbonate+magnesium+vitamin d3+zinc",
+    "calcium carbonate+vitamin c+vitamin d3+iron+folic acid+zinc",
+    "calcium pantothenate+folic acid+magnesium +manganese +nicotinamide+vitamin(a+b1+b2+b6+c+d3+e)+zinc",
+    "calcium+magnesium+glucosamine+chondroitin+ginger+vitamin (d3+c)+zinc+copper+manganese+selenium",
+    "calcium+magnesium+vitamin d3+zinc",
+    "calcium+magnesium+vitamin d3+zinc+copper",
+    "calcium+magnesium+vitamin d3+zinc+copper+manganese+selenium+boron",
+    "calcium+magnesium+vitamin d3+zinc+selenium+manganese+copper+boron",
+    "calcium+magnesium+vitamind3+zinc+manganese+copper",
+    "calcium+magnesium+vitamins(b6+b12+c+d3+k)+omega 3+zinc",
+    "calcium+magnesium+zinc",
+    "calcium+magnesium+zinc+boron+vitamin d3+manganese+copper+selenium",
+    "calcium+magnesium+zinc+vitamin d3",
+    "calcium+magnesum+vitamin d3+zinc",
+    "calcium+vit d+magnesium+zinc",
+    "calcium+vit d3+mg+zinc+k2",
+    "calcium+vitamin d3+magnesium+zinc",
+    "calcium+vitamin d3+magnesium+zinc+boron+manganese+copper+selenium",
+    "calcium+vitamin k2+vitamin d3+zinc+selenium+boron+copper+manganese+magnesium",
+    "carawy+copper+fennel+ferrous+yeast+zinc",
+    "carbonyl iron+folic acid+zinc sulphate",
+    "chicory inulin+lactobacillus+zinc",
+    "chlorpheniramine+naphazoline+zinc sulphate",
+    "citicoline+omega 3+ginko biloba+l carnitine+vit.d+selenium+zinc+vit.e",
+    "clacium+vitamin c+vitamin d+mg+zinc",
+    "cod liver oil+vitamin e+selenium+zinc+lecithin",
+    "collagen peptides type ii+glucosamine sulfate+chondroitin+vit c+vit e+vit d+vit b12+folic acid+zinc+manganese+selenium+copper+ginger",
+    "copper+selenium+zinc+vitamin e+vitamin c+l-cysteine+l-methionine+l-arginine",
+    "cyanocobalamine+iron+zinc",
+    "d-aspartic acid+coenzyme q10+zinc",
+    "diphenhydramine+menthol+zinc acetate",
+    "diphenhydramine+naphazoline+zinc sulphate",
+    "diphenhydramine+zinc acetate",
+    "echinacea dry extract+vitamin c+zinc",
+    "echinacea purpurea+vitamin c+zinc",
+    "epicor+vitamin c+vitamin d+zinc",
+    "erythromycin+zinc acetate",
+    "ferrous fumarate+zinc+copper+pyridoxine+folic acid+vitamin b12",
+    "ferrous sulfate+vitamin c+zinc sulfate",
+    "fish oil dha+beta carotene+lutein+vitamin (b1 - b2 - b3 - b5- b6 - b12)+folic acid+biotin+vitamin c+vitamin d3+vitamin e+calcium+iodine+iron+selenium+zinc",
+    "folic acid+iron+manganese+vitamin b12+vitamin c+zinc",
+    "folic acid+iron+zinc+copper+vitamin b12+vitamin b6",
+    "fortifled with iron +folic acid +copper +zinc",
+    "gaba+ashwagnda+camomile extract+st.john wort+mint leaves+brocly extract+vit.d+folic acid+vit.e+vit.d+selenium+zinc+biotin+magnesium",
+    "gentamicin+zinc sulphate",
+    "ginseng + royal jelly + bee pollen + omega-3 + l-arginine + wheat grem oil + vitamin b1 + vitamin b2 + vitamin b6 + vitamin b12 + vitamin c + vitamin d + manganese + zinc + copper",
+    "ginseng+wheat germ oil+evening primrose oil+yeast concentrate+vitamin c+zinc sulphate",
+    "glucosamine sulphate+curcumin+vitamin c+vitamin d3+vitamin e+silica+boron+selenium+molybdneum+zinc++",
+    "glucose (dextrose)+potassium citrate+sodium chloride+sodium citrate+zinc acetate",
+    "glutathione+selenium+silymarin+vitamin(a+b1+b2+b6+b12+c+e)+zinc",
+    "green tea+grape seeds+zinc",
+    "high purified omega 3+coenzyme q10+selenium+zinc",
+    "iron 11mg/1ml+vit d 400iu/1ml+vit a 1167iu/1ml+vit b complex+vit c+zinc+6 essential vitamins and minerals",
+    "iron+vitamin b6+vitamin b12+folic acid+zinc+copper",
+    "iron+zinc+copper+folic acid+vitamin b complex",
+    "iron+zinc+copper+molybdenum+vitamin b1+vitamin b2+vitamin b6+vitamin b12+folic acid+biotin+vitamin c",
+    "iron+zinc+copper+molybdenum+vitamins(b1+b2+b3+b5+b6+b7+b8+b9+b12)+beta-carotene+vitamin c+vitamin e",
+    "iron+zinc+copper+vitamin(b6+b12)+folic acid",
+    "iron+zinc+lysine+minerals+vitamin b complex",
+    "iron+zinc+molybdneum+copper+vitamins(a-b1--b12-c-e)",
+    "iron+zinc+vitamin c+vitamin b+liposomal iron witn folic acid+vitamin c b3 6 12",
+    "iron+zinc+vitamin d3+copper+vitamin a+b-complex+vitamin b1+vitamin b2+vitamin b3+vitamin b5+vitamin b6+vitamin b7+vitamin b9+vitamin b12+vitamin e+magnesium+manganese+chromium+selenium+vitamin c.",
+    "ivay + n acetyl cystain + zinc",
+    "l-arginine+acetyl l-carnitine+upedicarinone (coenzyme q10)+lycopene+zinc",
+    "l-arginine+korean ginseng+damiana+maca+zinc",
+    "l-arginine+zinc+omega",
+    "l-carnitine l-tartrate+zinc",
+    "l-carnitine+l-arginine+vitamin b6+vitamin b12+vitamin d3+vitamin e+vitamin c+selenium+zinc+folic acid+co q10 enzyme",
+    "l-glutamine+l-taurine+thiamine+pyridoxine+zinc",
+    "lactoferrin + colostrum + vit.c + vit.e + zinc + selenium + milk protein",
+    "lactoferrin 100mg+iron+folic acid+vitamin d+zinc+b complex+vitamin c",
+    "lactoferrin+colostrum+vitamin e+vitamin c+zinc",
+    "lactoferrin+vitamin c+vitamin d3+zinc+echinacea purpurea",
+    "lactoferrin+zinc+vit c",
+    "lactoferrin+zinc+vitamin c+vitamin d+vitamin b complex+folic acid+iron",
+    "lutein+zeaxanthin+omega 3+beta-carotene+selenium+copper+vitamin c+vitamin e+zinc+riboflavin",
+    "lutein+zeaxanthin+vitamin c+vitamin e+zinc+copper",
+    "maca root exract+dong quai extract+damiana extract+muira puama extract+l-arginine+zinc",
+    "magnesium oxide+calcium carbonate+zinc sulphate",
+    "marine collagen+biotin+zinc+iron+grape seed extract+v b6+v c+l-methionine+v e+pantothenic acid+v b3+v b1+coenzyme q10+v b2+manganese+copper+folic acid+v b12 +",
+    "methyl sulphonyl methane+zinc",
+    "milk thistle-astragalus root extract+zinc+selenium+vitamin c+lecithin powder",
+    "multivitamins+iron+manganese+copper+chromium+selenium+zinc+iodine+magnesium+potassium+chlorid+phosphporous+calcium",
+    "niacin+vitamin b6+b12+b2+lycin+zinc+biotin",
+    "omega 3+thioctic acid+proanthocyanidins+bioflavonoids+selenium+zinc+molybdenum+vitamin e+vitamin c+beta-carotene",
+    "omega-3+vit(a+c+d3+e)+folic acid+iodine+zinc+pantothenic acid+niacin",
+    "panthenol+dimethicone+chamomile oil+zinc sulfate+cocoa butter+tea tree oil+thyme oil+almond oil+oliv",
+    "phenylephrine+zinc sulphate",
+    "pumpkin seed oil+saw palmetto oil+zinc",
+    "pumpkin seed oil+saw palmetto oil+zinc+nigella sativa",
+    "saw palmetto oil+tomato extract+d-calcium glucarate+vitamin c+zinc sulfate",
+    "selenium+biotin+vitamin a-c-e+zinc",
+    "selenium+zinc+biotin+folic acid+beta carotene+vitamin c+vitamin e",
+    "silymarin+acetylcistein+vitamin (a+e+c)+zinc",
+    "silymarin+glutathion+zinc+vitamin c",
+    "silymarin+vitamin a+vitamin e+selenium+zinc",
+    "silymarin+vitamin c+vitamin a+vitamin e+zinc+selenium",
+    "sodium+potassium+chloride+collagen+protein+zinc+vitamin c",
+    "sodium+potassium+choloride+zinc",
+    "sulbutiamine+zinc sulphate",
+    "tetrahydrozoline+zinc sulphate",
+    "thioctic acid(alpha lipoic acid)+zinc+chromium+vitamin b12",
+    "tribulus terrestris+ginseng+maca+zinc",
+    "tribulus+ginseng+maca root extraxt+ginkgo+zinc",
+    "trigonella + probiotics + iron + zinc + vitamin c + vitamin d + vitamin e",
+    "verisol type 1 collagen (fish)+vitamin c+sodium hylournate+coenzyme q10+nicotinamid (niacin)+zinc sulphate+d alpha tocpherole acetate (vitamin e)+riboflavin+biotin",
+    "vitamin a+lutein+copper+zinc",
+    "vitamin a+vitamin b+iron+calcium+folate+vitamin d3+vitamin c+iodine+zinc",
+    "vitamin a+vitamin b+vitamin c+vitamin d+vitamin e+biotin+zinc+collagen+hyaluronic acid+lutein+alpha lipoic acid",
+    "vitamin a+vitamin c+selenium+zinc",
+    "vitamin a+vitamin c+vitamin d3+vitamin e+vitamin b3+vitamin b6+vitamin b12+folic acid+zinc+fish oil",
+    "vitamin a+vitamin c+zinc+vitamin d+folic acid+vitamin e",
+    "vitamin a+vitamin e+vitamin c+selenium+zinc+copper",
+    "vitamin b6+selenium+zinc+vitamin d3+saw palmetto extract+lycopene+stinging nettle root extract+ginger root extract+quercetin dihydrate",
+    "vitamin c 500 mg+zinc",
+    "vitamin c+nicotinamide+vitamin b12+beta-carotene+vitamin e+ginko biloba+zinc",
+    "vitamin c+vitamin a+vitamin b (1+2+6+12)+vitamin d3+vitamin e+magnesium+ginseng extract+royal jelly+niacin+zinc+folate+iodine+biotin+pantothenic acid+manganese",
+    "vitamin c+vitamin d+vitamin e+vitamin b+zinc+se+mg",
+    "vitamin c+vitamin d+zinc",
+    "vitamin c+vitamin e+selenium+zinc+glutathione+vitamin b1+vitamin b2+vitamin b6+vitamin b12+silymarin",
+    "vitamin c+vitamin e+selenium+zinc+vitamin b12+silymarin+dandelion+folic acid",
+    "vitamin c+vitamin e+vitamin a+zinc+magnesium+selenium",
+    "vitamin c+vitamin e+zinc+copper+lutein+zeaxanthin",
+    "vitamin c+vitamin e+zinc+copper+lutein+zexanthin",
+    "vitamin c+zinc",
+    "vitamin c+zinc+vitamin d3+magnesium+echineacea+elderberry",
+    "vitamin(a+e+b12+c)+calcium+phosphorus+iodine+magnesium+zinc+folic acid",
+    "vitamins(a+b1+b2+b3+b5+b6+b7+b12+c+d3+e)+folic acid+chromium+copper+iodine+iron+magnesium+manganese+molybdenum+selenium+zinc+calcium",
+    "vitamins(a+c+d+e+k+b1+b2+b6+b12)+biotin+calcium+iodine+magnesium+zinc+selenium+copper+chromium+potassium+molybdenum",
+    "vitamins(a+c+d3+e+b1+b2+b3+b6+b12)+folic acid+calcium+iron+iodine+zinc",
+    "vitamins(a+c+d3+e+b1+b2+b6+b12)+biotin+pantothenic acid+calcium+phosphorus+magnesium+zinc+manganese+paba+coline",
+    "vitamins(a+c+d3+e+k+b6+b12)+thiamine+riboflavin+niacin+folic acid+biotin+pantothenic acid+calcium+iron+phosphorus+iodine+magnesium+zinc+selenium+..",
+    "vitamins(a+d3+e+c+b1+b2+b6+b12)+folic acid+niacin+iodine+selenium+iron+copper+zinc",
+    "vitamins(c+d3+e+b1+b2+b3+b6+b7+b9+b12)+iron+zinc+selenium+copper+magnesium+manganese+chromium+iodine+marine collagen+coenzyme-q10+grape seed ext.",
+    "vitamins(d3+e+c+b1+b2+b3+b6+b12)+folic acid+biotin+pantothenic acid+magnesium+iron+zinc+copper+manganese+selenium+chromium",
+    "vitamins(e+c+b1+b6+b12)+folic acid+nicotinamide+pantothenic acid+copper+zinc",
+    "whey protein+calcium+copper+magnesium+zinc+vitamin b1+vitamin b2+vitamin b5+vitamin b7+vitamin b9+vitamin b12+vitamin a+vitamin c+vitamin e",
+    "zinc",
+    "zinc sulfate+thyme extract+tea tree oil+salicylic acid+panthenol+glycerin+foaming base",
+    "zinc sulphate",
+    "zinc+biotin+vitamin b+folic acid+vitamin c",
+    "zinc+chlorhexidine+myrrh oil+thyme oil+eucalyptus oil+clove oil+peppermint oil+green tea+aloe vera+glycerine",
+    "zinc+copper",
+    "zinc+copper+vitamin a+vitamin e+vitamin c",
+    "zinc+copper+vitamin c+vitamin b6+citrus bioflavonoids",
+    "zinc+echinacea+beta carotene+vitamin c",
+    "zinc+vitamin c+vitamin d3+vitamin e+vitamin a"
+   ],
+   "computable": true,
+   "rule": {
+    "ingredient": "zinc",
+    "basis": "fixed",
+    "fixed": 20,
+    "per_day": 1,
+    "min_age": 6,
+    "route": "oral",
+    "paediatric": true,
+    "note": "الإسهال: ٢٠ مجم/يوم لمدة ١٠–١٤ يوم (١٠ مجم/يوم للأطفال أقل من ٦ شهور).",
+    "source": "WHO eLENA — Zinc supplementation in the management of diarrhoea (WHO recommendation)",
+    "source_url": "https://www.who.int/tools/elena/interventions/zinc-diarrhoea",
+    "source_quote": "Mothers, other caregivers and health workers should provide children with 20 mg per day of zinc supplementation for 10-14 days (10 mg per day for infants under the age of six months).",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "note_route": "الحساب للشكل الفموي بس. لو الصنف كريم أو قطرة عين أو لبوس، الجرعة دي مش بتتطبق."
+   }
+  },
+  "ambroxol": {
+   "name_en": "ambroxol",
+   "name_ar": "أمبروكسول",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "ambroxol"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 0,
+     "max_age": 24,
+     "mg": 7.5,
+     "per_day": 2
+    },
+    {
+     "min_age": 24,
+     "max_age": 72,
+     "mg": 7.5,
+     "per_day": 3
+    },
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 15,
+     "per_day": 3
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 30,
+     "per_day": 3
+    }
+   ],
+   "note": "أقل من سنتين: ٧٫٥ مجم مرتين · ٢–٥ سنين: ٧٫٥ مجم ٣ مرات · ٦–١٢ سنة: ١٥ مجم ٢–٣ مرات · ١٢ سنة وأكثر: ٣٠ مجم ٣ مرات ثم ٣٠ مجم مرتين.",
+   "source": "German Fachinformation — Ambroxol-ratiopharm Hustensaft 15 mg/5 ml",
+   "source_url": "https://www.ratiopharm.de/assets/products/de/label/Ambroxol-ratiopharm%20Hustensaft%20-%208.pdf?pzn=563105",
+   "source_quote": "Kinder bis 2 Jahre nehmen 2-mal taeglich je 2,5 ml (15 mg/Tag). Kinder von 2 bis 5 Jahren 3-mal taeglich je 2,5 ml (22,5 mg/Tag). Kinder von 6 bis 12 Jahren 2-3-mal taeglich je 5 ml (30-45 mg/Tag).",
+   "unit": "mg"
+  },
+  "bromhexine": {
+   "name_en": "bromhexine",
+   "name_ar": "برومهيكسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "bromhexine"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 60,
+     "max_age": 120,
+     "mg": 4,
+     "per_day": 3
+    },
+    {
+     "min_age": 120,
+     "max_age": null,
+     "mg": 8,
+     "per_day": 3
+    }
+   ],
+   "note": "٥–١٠ سنين: ٤–٨ مجم ٣ مرات · أكثر من ١٠ سنين: ٤–١٦ مجم ٣ مرات. ممنوع أقل من سنتين وغير مناسب أقل من ٥ سنين.",
+   "source": "Dutch SmPC (CBG-MEB) — Bisolvon 8 mg tablets (bromhexine)",
+   "source_url": "https://db.cbg-meb.nl/smpc/h09246_smpc.pdf",
+   "source_quote": "Volwassenen en kinderen boven 10 jaar 3 maal daags 4-16 mg. Kinderen van 5-10 jaar 3 maal daags 4-8 mg.",
+   "unit": "mg"
+  },
+  "chlorpheniramine": {
+   "name_en": "chlorpheniramine",
+   "name_ar": "كلورفينيرامين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "chlorpheniramine"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 12,
+     "max_age": 24,
+     "mg": 1,
+     "per_day": 2
+    },
+    {
+     "min_age": 24,
+     "max_age": 72,
+     "mg": 1,
+     "per_day": 4
+    },
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 2,
+     "per_day": 4
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 4,
+     "per_day": 4
+    }
+   ],
+   "note": "١–٢ سنة: ١ مجم مرتين · ٢–٦ سنين: ١ مجم كل ٤–٦ ساعات (٦ مجم/يوم) · ٦–١٢ سنة: ٢ مجم كل ٤–٦ ساعات (١٢ مجم/يوم) · ١٢ سنة وأكثر: ٤ مجم كل ٤–٦ ساعات (٢٤ مجم/يوم).",
+   "source": "openFDA drug label — chlorpheniramine (children directions)",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02fbe8b3-49e2-8712-e063-6294a90add50",
+   "source_quote": "adults & children 12 yrs & over 30 mL every 6 hrs; children 6 to under 12 yrs 15 mL every 6 hrs; children under 4 yrs do not use",
+   "unit": "mg"
+  },
+  "cholecalciferol": {
+   "name_en": "cholecalciferol",
+   "name_ar": "كوليكالسيفيرول (فيتامين د٣)",
+   "synonyms": [
+    "vitamin d3",
+    "colecalciferol"
+   ],
+   "catalogue_ingredient_strings": [
+    "cholecalciferol",
+    "vitamin d3"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 0,
+     "max_age": null,
+     "mg": 800,
+     "per_day": 1
+    }
+   ],
+   "note": "٨٠٠ وحدة مرة يوميًا، وبحد أقصى ٤٠٠٠ وحدة/يوم. الوقاية للأطفال ٤٠٠ وحدة/يوم من عمر يوم.",
+   "source": "UK SmPC (emc) — Fultium-D3 800IU capsules",
+   "source_url": "https://www.medicines.org.uk/emc/product/2813/smpc",
+   "source_quote": "Recommended dose: One capsule per day. The daily dose should not exceed 4,000 IU (5 capsules per day).",
+   "unit": "iu"
+  },
+  "desloratadine": {
+   "name_en": "desloratadine",
+   "name_ar": "ديسلوراتادين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "desloratadine"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 12,
+     "max_age": 72,
+     "mg": 1.25,
+     "per_day": 1
+    },
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 2.5,
+     "per_day": 1
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 5,
+     "per_day": 1
+    }
+   ],
+   "note": "١٢ شهر–٥ سنين: ١٫٢٥ مجم · ٦–١١ سنة: ٢٫٥ مجم · ١٢ سنة وأكثر: ٥ مجم، مرة يوميًا.",
+   "source": "openFDA drug label — Desloratadine Oral Solution",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f",
+   "source_quote": "Children 6 to 11 Years of Age: 1 teaspoonful (2.5 mg in 5 mL) once daily. Children 12 Months to 5 Years of Age: 1/2 teaspoonful (1.25 mg in 2.5 mL) once daily.",
+   "unit": "mg"
+  },
+  "diphenhydramine": {
+   "name_en": "diphenhydramine",
+   "name_ar": "ديفينهيدرامين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "diphenhydramine"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 25,
+     "per_day": 4
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 50,
+     "per_day": 4
+    }
+   ],
+   "note": "٦–١١ سنة: ٢٥ مجم كل ٤–٦ ساعات · ١٢ سنة وأكثر: ٥٠ مجم كل ٤–٦ ساعات، بحد أقصى ٦ جرعات/يوم. ممنوع أقل من ٦ سنين.",
+   "source": "openFDA drug label — DIPHENHYDRAMINE HYDROCHLORIDE",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0203d919-dc1f-cca0-e063-6394a90aa1aa",
+   "source_quote": "adults and children 12 years and over 1 to 2 capsules; children 6 to under 12 years 1 capsule; children under 6 years do not use this product in children under 6 years of age.",
+   "unit": "mg"
+  },
+  "fexofenadine": {
+   "name_en": "fexofenadine",
+   "name_ar": "فيكسوفينادين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "fexofenadine"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 30,
+     "per_day": 2
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 60,
+     "per_day": 2
+    }
+   ],
+   "note": "٦–١١ سنة: ٣٠ مجم كل ١٢ ساعة · ١٢ سنة وأكثر: ٦٠ مجم كل ١٢ ساعة (١٨٠ مجم/يوم كحد أقصى للكبار).",
+   "source": "openFDA drug label — Childrens Allegra Allergy",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=06115cea-5a44-409d-85ed-bb71743491c1",
+   "source_quote": "adults and children 12 years of age and over take 2 tablets every 12 hours; children 6 to under 12 years of age take 1 tablet every 12 hours.",
+   "unit": "mg"
+  },
+  "folic acid": {
+   "name_en": "folic acid",
+   "name_ar": "حمض الفوليك",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "folic acid"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 0,
+     "max_age": 48,
+     "mg": 0.3,
+     "per_day": 1
+    },
+    {
+     "min_age": 48,
+     "max_age": null,
+     "mg": 0.4,
+     "per_day": 1
+    }
+   ],
+   "note": "الأطفال أقل من ٤ سنين: ٠٫٣ مجم/يوم · ٤ سنين وأكثر: ٠٫٤ مجم/يوم · الحمل والرضاعة: ٠٫٨ مجم/يوم.",
+   "source": "openFDA drug label — Folic Acid",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=03b0aee4-804a-de63-e063-6394a90a6635",
+   "source_quote": "a daily maintenance level should be used, i.e., 0.1 mg for infants and up to 0.3 mg for children under 4 years of age, 0.4 mg for adults and children 4 or more years of age, and 0.8 mg for pregnant and lactating women.",
+   "unit": "mg"
+  },
+  "guaifenesin": {
+   "name_en": "guaifenesin",
+   "name_ar": "جوايفينيسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "guaifenesin"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 200,
+     "per_day": 4
+    }
+   ],
+   "note": "٦–١٢ سنة: ١٠ مل شراب ٤ مرات يوميًا (٢٠٠ مجم للجرعة، ٤٠٠ مجم/يوم كحد أقصى). ممنوع أقل من ٦ سنين.",
+   "source": "UK SmPC (emc) — Benylin Children's Chesty Coughs (guaifenesin 100 mg/5 ml)",
+   "source_url": "https://www.medicines.org.uk/emc/product/1479/smpc",
+   "source_quote": "Children aged 6 to 12 years: 10 ml syrup four times daily. Maximum daily dose: 40 ml syrup (400 mg guaifenesin). Contraindicated in children under the age of 6 years.",
+   "unit": "mg"
+  },
+  "loratadine": {
+   "name_en": "loratadine",
+   "name_ar": "لوراتادين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "loratadine"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 24,
+     "max_age": 72,
+     "mg": 5,
+     "per_day": 1
+    },
+    {
+     "min_age": 72,
+     "max_age": null,
+     "mg": 10,
+     "per_day": 1
+    }
+   ],
+   "note": "٢–٥ سنين: ٥ مجم مرة يوميًا · ٦ سنين وأكثر: ١٠ مجم مرة يوميًا.",
+   "source": "openFDA drug label — DYE-FREE CHILDRENS LORATADINE",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01d6de60-58b0-453f-a0be-95146ce29ea3",
+   "source_quote": "adults and children 6 years and over chew 2 tablets daily; children 2 to under 6 years of age chew 1 tablet daily.",
+   "unit": "mg"
+  },
+  "miconazole": {
+   "name_en": "miconazole",
+   "name_ar": "ميكونازول",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "miconazole"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 4,
+     "max_age": 24,
+     "mg": 1.25,
+     "per_day": 4
+    },
+    {
+     "min_age": 24,
+     "max_age": null,
+     "mg": 2.5,
+     "per_day": 4
+    }
+   ],
+   "note": "جل فموي: ٤–٢٤ شهر ١٫٢٥ مل ٤ مرات يوميًا بعد الأكل · سنتين وأكثر ٢٫٥ مل ٤ مرات يوميًا.",
+   "source": "UK SmPC (emc) — Daktarin Oral Gel (miconazole)",
+   "source_url": "https://www.medicines.org.uk/emc/product/14746/smpc",
+   "source_quote": "Infants: 4-24 months: 1.25 ml of gel, applied four times a day after meals. Adults and children 2 years of age and older: 2.5 mL of gel, applied four times a day after meals.",
+   "unit": "ml"
+  },
+  "nystatin": {
+   "name_en": "nystatin",
+   "name_ar": "نيستاتين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "nystatin"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 0,
+     "max_age": null,
+     "mg": 100000,
+     "per_day": 4
+    }
+   ],
+   "note": "الرضع والأطفال: ١ مل (١٠٠٠٠٠ وحدة) ٤ مرات يوميًا في الفم. الوقاية للمواليد: ١ مل مرة يوميًا.",
+   "source": "UK SmPC (emc) — Nystan Oral Suspension (nystatin 100,000 units/ml)",
+   "source_url": "https://www.medicines.org.uk/emc/product/408/smpc",
+   "source_quote": "In intestinal and oral candidosis (thrush) in infants and children, 1 ml should be dropped into the mouth four times a day. For prophylaxis in the newborn the suggested dose is 1 ml once daily.",
+   "unit": "units"
+  },
+  "salbutamol": {
+   "name_en": "salbutamol",
+   "name_ar": "سالبيوتامول (سالبوتامول)",
+   "synonyms": [
+    "albuterol"
+   ],
+   "catalogue_ingredient_strings": [
+    "salbutamol"
+   ],
+   "computable": false,
+   "reason": "dosed by age band",
+   "age_bands": [
+    {
+     "min_age": 72,
+     "max_age": 144,
+     "mg": 2,
+     "per_day": 3
+    },
+    {
+     "min_age": 144,
+     "max_age": null,
+     "mg": 4,
+     "per_day": 3
+    }
+   ],
+   "note": "فمويًا: ٦–١٢ سنة ٢ مجم ٣–٤ مرات/يوم · أكثر من ١٢ سنة ٢–٤ مجم ٣–٤ مرات/يوم. البخاخة: بخة إلى بختين عند الحاجة.",
+   "source": "openFDA drug label — Albuterol (oral tablets)",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=230d66fc-f62c-42a6-adb3-0a0f879c8ad4",
+   "source_quote": "Pediatric Patients 6 to 12 Years of Age: the usual dosage is 2 mg three or four times a day. Adults and Pediatric Patients Over 12 Years of Age: usual starting dosage is 2 or 4 mg three or four times a day.",
+   "unit": "mg"
+  },
+  "spiramycin": {
+   "name_en": "spiramycin",
+   "name_ar": "سبيرامايسين",
+   "synonyms": [],
+   "catalogue_ingredient_strings": [
+    "spiramycin"
+   ],
+   "computable": false,
+   "reason": "dosed in international units; needs unit support",
+   "rule": {
+    "ingredient": "spiramycin",
+    "basis": "per_day",
+    "min": 150000,
+    "max": 300000,
+    "per_day": 2,
+    "min_age": 6,
+    "route": "oral",
+    "form": "oral",
+    "forms_allowed": [
+     "oral"
+    ],
+    "unit": "IU",
+    "computable": false,
+    "needs_unit_support": true,
+    "note": "الأطفال: ١٥٠٠٠٠–٣٠٠٠٠٠ وحدة دولية لكل ١٠ كجم يوميًا على جرعتين. الكبار: ٦–٩ مليون وحدة يوميًا. ممنوع أقل من ٦ سنين في شكل الأقراص.",
+    "source": "French RCP (ANSM) — Rovamycine (spiramycine)",
+    "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0434016.htm",
+    "source_quote": "Enfant : 1,5 à 3 millions d'U.I. par 10 kg de poids et par jour, en 2 à 3 prises. Adulte : 6 à 9 millions d'U.I./24 heures.",
+    "retrieved": "2026-12-30",
+    "confidence": "high",
+    "reason": "Dosed in international units, not milligrams. Needs the unit field honoured before it can be computed."
+   }
+  }
+ }
+}

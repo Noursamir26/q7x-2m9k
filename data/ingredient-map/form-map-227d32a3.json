@@ -1,0 +1,33 @@
+{
+ "generated": "2026-12-30",
+ "why": "A systemic dose rule must not be offered for a cream, eye drop or inhaler that shares the ingredient. 144 catalogue items hit this today (qa-form-mismatches.json).",
+ "how_to_apply": "Classify the item by its name with the patterns below, then only offer a rule whose forms_allowed contains that form class. Otherwise show: الجرعة دي مش للشكل ده — راجع النشرة.",
+ "classes": [
+  {
+   "form": "ophthalmic",
+   "pattern": "E\\\\s*[/\\\\\\\\]\\\\s*E|EYE\\\\s*DROP|EYE\\\\s*OINT|EYE\\\\s*D|OPHTH|E/E|EYE LOT"
+  },
+  {
+   "form": "rectal",
+   "pattern": "\\\\bSUPP\\\\b|SUPPOSIT|ENEMA",
+   "note": "rectal paracetamol is close to oral mg/kg but the route label must say rectal"
+  },
+  {
+   "form": "topical",
+   "pattern": "CREAM|OINT|EMULGEL|\\\\bGEL\\\\b|LOTION|\\\\bLOT\\\\b|FOAM|LINIMENT|PLASTER|SPRAY|SHAMPOO|SOAP|CLEANSER|MASK\\\\b|PATCH"
+  },
+  {
+   "form": "injectable",
+   "pattern": "VIAL|\\\\bAMP\\\\b|AMPOULE|INFUSION|I\\\\.V|I\\\\.M"
+  },
+  {
+   "form": "inhaled",
+   "pattern": "INHAL|DISKUS|AEROSOL|NEBUL|ROTACAP|TURBUHAL"
+  },
+  {
+   "form": "oral",
+   "pattern": "TAB|CAP|SYP|SUSP|SACH|GRANUL|EFF|CHEW|DROPS|DRP|SOL\\\\b|SOLUTION|POWD|ELIXIR|SYRUP"
+  }
+ ],
+ "caveat": "The catalogue group field is not reliable for this (a Tamiflu capsule sits in a cosmetics group, Zithromax vial in shampoo), so classify on the item name, not on the group."
+}

@@ -1,0 +1,1241 @@
+{
+ "generated": "2026-12-30",
+ "note": "raw catalogue ingredient string -> rule key(s). Apply this map when info.ingredient is a raw catalogue string, so the exact-match lookup still finds the rule.",
+ "map": {
+  "acetylcysteine+vitamin c+quercetin+zinc+vitamin d3": [
+   "zinc"
+  ],
+  "acetylsalicylic acid+caffeine+codeine+paracetamol(acetaminophen)+phenobarbitone": [
+   "paracetamol"
+  ],
+  "acetylsalicylic acid+caffeine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "allopurinol+benzbromarone": [
+   "allopurinol"
+  ],
+  "alogliptin+metformin": [
+   "metformin"
+  ],
+  "alogliptin+pioglitazone": [
+   "pioglitazone"
+  ],
+  "aluminium acetate+lidocaine+prednisolone+ruscus extract+zinc oxide": [
+   "prednisolone"
+  ],
+  "aluminium hydroxide+famotidine+magnesium hydroxide": [
+   "famotidine"
+  ],
+  "aluminium hydroxide+magnesium hydroxide+simethicone": [
+   "simethicone"
+  ],
+  "alverine citrate+simethicone": [
+   "simethicone"
+  ],
+  "ambroxol+doxycycline": [
+   "doxycycline"
+  ],
+  "amiloride+atenolol+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "amiloride+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "amlodipine + perindopril": [
+   "amlodipine"
+  ],
+  "amlodipine 10mg+valsartan 160mg+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "amlodipine+atorvastatin": [
+   "amlodipine",
+   "atorvastatin"
+  ],
+  "amlodipine+benazepril": [
+   "amlodipine"
+  ],
+  "amlodipine+hydrochlorothiazide+valsartan": [
+   "amlodipine",
+   "hydrochlorothiazide"
+  ],
+  "amlodipine+indapamide+perindopril": [
+   "amlodipine"
+  ],
+  "amlodipine+olmesartan": [
+   "amlodipine"
+  ],
+  "amlodipine+olmesartan+hydrochlorothiazide": [
+   "amlodipine",
+   "hydrochlorothiazide"
+  ],
+  "amlodipine+perindopril": [
+   "amlodipine"
+  ],
+  "amlodipine+valsartan": [
+   "amlodipine"
+  ],
+  "amlodipine+valsartan+hydrochlorothiazide": [
+   "amlodipine",
+   "hydrochlorothiazide"
+  ],
+  "amoxicillin+clavulanic acid": [
+   "amoxicillin"
+  ],
+  "amoxicillin+clavulinic acid": [
+   "amoxicillin"
+  ],
+  "amoxicillin+dicloxacillin": [
+   "amoxicillin"
+  ],
+  "amoxicillin+flucloxacillin": [
+   "amoxicillin"
+  ],
+  "ampicillin+cloxacillin": [
+   "ampicillin"
+  ],
+  "ampicillin+dicloxacillin": [
+   "ampicillin"
+  ],
+  "ampicillin+flucloxacillin": [
+   "ampicillin"
+  ],
+  "ampicillin+sulbactam": [
+   "ampicillin"
+  ],
+  "atorvastatin+ezetimibe": [
+   "atorvastatin"
+  ],
+  "azithromycin+dexamethasone": [
+   "azithromycin"
+  ],
+  "benazepril+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "benzoyl peroxide+erythromycin": [
+   "erythromycin"
+  ],
+  "beta glucan+zinc": [
+   "zinc"
+  ],
+  "betamethasone+clioquinol+gentamicin+tolnaftate": [
+   "gentamicin"
+  ],
+  "betamethasone+clotrimazole+gentamicin": [
+   "gentamicin"
+  ],
+  "betamethasone+gentamicin": [
+   "gentamicin"
+  ],
+  "biotin+choline+folic acid+inositol+iron+paba+vitamin(b1+b2+b3+b5+b6+b12+c)": [
+   "iron"
+  ],
+  "biotin+copper+folic acid+selenium+vitamin a+vitamin b1+vitamin b12+vitamin b6+vitamin c+vitamin d+vitamin e+zinc": [
+   "zinc"
+  ],
+  "biotin+mixed bioflvonoids+selenium+molybdenum+vitamin(a+c+e)+zinc": [
+   "zinc"
+  ],
+  "biotin+selenium+iron+copper+zinc+pantothenic acid+vit. b complex": [
+   "iron",
+   "zinc"
+  ],
+  "biotin+vitamin d+vitamin e+zinc+selenium": [
+   "zinc"
+  ],
+  "bismuth subcitrate potassium+metronidazole+tetracycline": [
+   "metronidazole"
+  ],
+  "bisoprolol fumarate+amlodipine": [
+   "amlodipine"
+  ],
+  "bisoprolol fumarate+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "bisoprolol+perindopril": [
+   "bisoprolol"
+  ],
+  "brompheniramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "ca+mg+vit d3+zinc": [
+   "zinc"
+  ],
+  "caffeine+chlorpheniramine+ibuprofen+phenylpropanolamine": [
+   "ibuprofen"
+  ],
+  "caffeine+chlorpheniramine+paracetamol(acetaminophen)+phenylpropanolamine": [
+   "paracetamol"
+  ],
+  "caffeine+chlorpheniramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "caffeine+chlorpheniramine+paracetamol(acetaminophen)+vitamin c": [
+   "paracetamol"
+  ],
+  "caffeine+domperidone+ergotamine tartarate+paracetamol(acetaminophen)": [
+   "domperidone",
+   "paracetamol"
+  ],
+  "caffeine+doxylamine succinate+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "caffeine+drotaverine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "caffeine+ergotamine+metoclopramide+paracetamol(acetaminophen)": [
+   "metoclopramide",
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)+phenylephrine hydrochloride": [
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)+phenylephrine+ascorbic acid": [
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)+phenylephrine+terpine hydrate+vitamin c": [
+   "paracetamol"
+  ],
+  "caffeine+paracetamol(acetaminophen)+propyphenazone": [
+   "paracetamol"
+  ],
+  "calcium carbonate+famotidine+magnesium hydroxide": [
+   "famotidine"
+  ],
+  "calcium carbonate+magnesium carbonate+simethicone": [
+   "simethicone"
+  ],
+  "calcium carbonate+magnesium carbonate+vitamin d3+zinc": [
+   "zinc"
+  ],
+  "calcium carbonate+magnesium+vitamin d3+zinc": [
+   "zinc"
+  ],
+  "calcium carbonate+simethicone": [
+   "simethicone"
+  ],
+  "calcium carbonate+vitamin c+vitamin d3+iron+folic acid+zinc": [
+   "iron",
+   "zinc"
+  ],
+  "calcium pantothenate+folic acid+magnesium +manganese +nicotinamide+vitamin(a+b1+b2+b6+c+d3+e)+zinc": [
+   "zinc"
+  ],
+  "calcium pantothenate+nicotinamide+vitamin b1+vitamin b2+vitamin b6+iron": [
+   "iron"
+  ],
+  "calcium+magnesium+glucosamine+chondroitin+ginger+vitamin (d3+c)+zinc+copper+manganese+selenium": [
+   "zinc"
+  ],
+  "calcium+magnesium+vitamin d3+zinc": [
+   "zinc"
+  ],
+  "calcium+magnesium+vitamin d3+zinc+copper": [
+   "zinc"
+  ],
+  "calcium+magnesium+vitamin d3+zinc+copper+manganese+selenium+boron": [
+   "zinc"
+  ],
+  "calcium+magnesium+vitamin d3+zinc+selenium+manganese+copper+boron": [
+   "zinc"
+  ],
+  "calcium+magnesium+vitamind3+zinc+manganese+copper": [
+   "zinc"
+  ],
+  "calcium+magnesium+vitamins(b6+b12+c+d3+k)+omega 3+zinc": [
+   "zinc"
+  ],
+  "calcium+magnesium+zinc": [
+   "zinc"
+  ],
+  "calcium+magnesium+zinc+boron+vitamin d3+manganese+copper+selenium": [
+   "zinc"
+  ],
+  "calcium+magnesium+zinc+vitamin d3": [
+   "zinc"
+  ],
+  "calcium+magnesum+vitamin d3+zinc": [
+   "zinc"
+  ],
+  "calcium+vit d+magnesium+zinc": [
+   "zinc"
+  ],
+  "calcium+vit d3+mg+zinc+k2": [
+   "zinc"
+  ],
+  "calcium+vitamin d3+magnesium+zinc": [
+   "zinc"
+  ],
+  "calcium+vitamin d3+magnesium+zinc+boron+manganese+copper+selenium": [
+   "zinc"
+  ],
+  "calcium+vitamin k2+vitamin d3+zinc+selenium+boron+copper+manganese+magnesium": [
+   "zinc"
+  ],
+  "camphor+ketoprofen+menthol": [
+   "ketoprofen"
+  ],
+  "candesartan cilexetil+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "captopril+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "carawy+copper+fennel+ferrous+yeast+zinc": [
+   "zinc"
+  ],
+  "carbinoxamine+dextromethorphan+pseudoephedrine": [
+   "dextromethorphan",
+   "pseudoephedrine"
+  ],
+  "carbinoxamine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "carbinoxamine+pseudoephedrine": [
+   "pseudoephedrine"
+  ],
+  "carisoprodol+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "carvedilol+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "cetirizine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "cetirizine",
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "cetirizine+pseudoephedrine": [
+   "cetirizine",
+   "pseudoephedrine"
+  ],
+  "chicory inulin+lactobacillus+zinc": [
+   "zinc"
+  ],
+  "chloramphenicol+prednisolone": [
+   "prednisolone"
+  ],
+  "chlorpheniramine+dextromethorphan": [
+   "dextromethorphan"
+  ],
+  "chlorpheniramine+dextromethorphan+ephedrine+guaifenesin": [
+   "dextromethorphan"
+  ],
+  "chlorpheniramine+dextromethorphan+guaifenesin+phenylephrine": [
+   "dextromethorphan"
+  ],
+  "chlorpheniramine+dextromethorphan+guaifenesin+pseudoephedrine": [
+   "dextromethorphan",
+   "pseudoephedrine"
+  ],
+  "chlorpheniramine+dextromethorphan+paracetamol(acetaminophen)+phenylephrine": [
+   "dextromethorphan",
+   "paracetamol"
+  ],
+  "chlorpheniramine+dextromethorphan+paracetamol(acetaminophen)+pseudoephedrine": [
+   "dextromethorphan",
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "chlorpheniramine+dextromethorphan+phenylephrine": [
+   "dextromethorphan"
+  ],
+  "chlorpheniramine+ibuprofen+pseudoephedrine": [
+   "ibuprofen",
+   "pseudoephedrine"
+  ],
+  "chlorpheniramine+paracetamol(acetaminophen)+phenylephrine": [
+   "paracetamol"
+  ],
+  "chlorpheniramine+paracetamol(acetaminophen)+phenylpropanolamine": [
+   "paracetamol"
+  ],
+  "chlorpheniramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "chlorpheniramine+paracetamol+caffeine+vitamin c": [
+   "paracetamol"
+  ],
+  "chlorpheniramine+propyphenazone+pseudoephedrine": [
+   "pseudoephedrine"
+  ],
+  "chlorpheniramine+pseudoephedrine": [
+   "pseudoephedrine"
+  ],
+  "chlorzoxazone+diclofenac potassium": [
+   "diclofenac potassium"
+  ],
+  "chlorzoxazone+ibuprofen": [
+   "ibuprofen"
+  ],
+  "chlorzoxazone+ketoprofen": [
+   "ketoprofen"
+  ],
+  "chlorzoxazone+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "cholecalciferol(vitamin d3)": [
+   "cholecalciferol"
+  ],
+  "cinnarizine+domperidone": [
+   "domperidone"
+  ],
+  "ciprofloxacin+dexamethasone": [
+   "ciprofloxacin"
+  ],
+  "ciprofloxacin+hydrocortisone": [
+   "ciprofloxacin"
+  ],
+  "ciprofloxacin+metronidazole": [
+   "ciprofloxacin",
+   "metronidazole"
+  ],
+  "ciprofloxacin+tinidazole": [
+   "ciprofloxacin"
+  ],
+  "citicoline+omega 3+ginko biloba+l carnitine+vit.d+selenium+zinc+vit.e": [
+   "zinc"
+  ],
+  "clacium+vitamin c+vitamin d+mg+zinc": [
+   "zinc"
+  ],
+  "clarithromycin+omeprazole+tinidazole": [
+   "clarithromycin",
+   "omeprazole"
+  ],
+  "clopidogrel+acetylsalicylic acid": [
+   "clopidogrel"
+  ],
+  "cod liver oil+vitamin e+selenium+zinc+lecithin": [
+   "zinc"
+  ],
+  "collagen peptides type ii+glucosamine sulfate+chondroitin+vit c+vit e+vit d+vit b12+folic acid+zinc+manganese+selenium+copper+ginger": [
+   "zinc"
+  ],
+  "copper sulphate+folic acid+iron+manganese sulphate+vitamin b12+vitamin c": [
+   "iron"
+  ],
+  "copper+selenium+zinc+vitamin e+vitamin c+l-cysteine+l-methionine+l-arginine": [
+   "zinc"
+  ],
+  "cyanocobalamine+iron+zinc": [
+   "iron",
+   "zinc"
+  ],
+  "d-aspartic acid+coenzyme q10+zinc": [
+   "zinc"
+  ],
+  "dantrolene+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "dapagliflozin+metformin": [
+   "metformin"
+  ],
+  "desloratadine+pseudoephedrine": [
+   "pseudoephedrine"
+  ],
+  "dexamethasone+gentamicin": [
+   "gentamicin"
+  ],
+  "dexamethasone+moxifloxacin": [
+   "moxifloxacin"
+  ],
+  "dextromethorphan hydrobromide+doxylamine succinate+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "dextromethorphan+diphenhydramine+ephedrine+guaifenesin": [
+   "dextromethorphan"
+  ],
+  "dextromethorphan+diphenhydramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "dextromethorphan",
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "dextromethorphan+guaifenesin": [
+   "dextromethorphan"
+  ],
+  "dextromethorphan+guaifenesin+paracetamol(acetaminophen)+pseudoephedrine": [
+   "dextromethorphan",
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "dextromethorphan+pseudoephedrine": [
+   "dextromethorphan",
+   "pseudoephedrine"
+  ],
+  "diastase+papain+simethicone": [
+   "simethicone"
+  ],
+  "diclofenac potassium+methocarbamol": [
+   "diclofenac potassium"
+  ],
+  "dicyclomine+papain+sanzyme 3500+simethicone+sodium dehydrocholate": [
+   "simethicone"
+  ],
+  "diflunisal+naproxen": [
+   "naproxen"
+  ],
+  "dihydroxyaluminum sodium carbonate+simethicone": [
+   "simethicone"
+  ],
+  "diiodohydroxyquinoline+metronidazole": [
+   "metronidazole"
+  ],
+  "dill seed oil+simethicone": [
+   "simethicone"
+  ],
+  "diloxanide furoate+mebeverine+metronidazole": [
+   "metronidazole"
+  ],
+  "diloxanide furoate+metronidazole": [
+   "metronidazole"
+  ],
+  "dimethicon+metoclopramide": [
+   "metoclopramide"
+  ],
+  "dimethicone+metoclopramide+vitamin b6": [
+   "metoclopramide"
+  ],
+  "diphenhydramine+dextromethorphan+ephedrine+guaifenesin": [
+   "dextromethorphan"
+  ],
+  "diphenhydramine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "diphenhydramine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "echinacea dry extract+vitamin c+zinc": [
+   "zinc"
+  ],
+  "echinacea purpurea+vitamin c+zinc": [
+   "zinc"
+  ],
+  "empagliflozin+linagliptin": [
+   "empagliflozin"
+  ],
+  "empagliflozin+linagliptin+metformin": [
+   "empagliflozin",
+   "metformin"
+  ],
+  "empagliflozin+metformin": [
+   "empagliflozin",
+   "metformin"
+  ],
+  "enalapril+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "epicor+vitamin c+vitamin d+zinc": [
+   "zinc"
+  ],
+  "erythromycin+isotretinoin": [
+   "erythromycin"
+  ],
+  "erythromycin+tretinoin": [
+   "erythromycin"
+  ],
+  "erythromycin+trimethoprim": [
+   "erythromycin",
+   "trimethoprim"
+  ],
+  "erythromycin+zinc acetate": [
+   "erythromycin"
+  ],
+  "ezetimibe+rosuvastatin": [
+   "rosuvastatin"
+  ],
+  "ferrous fumarate+zinc+copper+pyridoxine+folic acid+vitamin b12": [
+   "zinc"
+  ],
+  "fexofenadine+pseudoephedrine": [
+   "pseudoephedrine"
+  ],
+  "fish oil dha+beta carotene+lutein+vitamin (b1 - b2 - b3 - b5- b6 - b12)+folic acid+biotin+vitamin c+vitamin d3+vitamin e+calcium+iodine+iron+selenium+zinc": [
+   "iron",
+   "zinc"
+  ],
+  "folic acid+iron+calcium": [
+   "iron"
+  ],
+  "folic acid+iron+manganese+vitamin b12+vitamin c+zinc": [
+   "iron",
+   "zinc"
+  ],
+  "folic acid+iron+vitamin c+vitamin b12+histidin": [
+   "iron"
+  ],
+  "folic acid+iron+zinc+copper+vitamin b12+vitamin b6": [
+   "iron",
+   "zinc"
+  ],
+  "fortifled with iron +folic acid +copper +zinc": [
+   "zinc"
+  ],
+  "fosinopril+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "furosemide+potasium chloride": [
+   "furosemide"
+  ],
+  "furosemide+spironolactone": [
+   "furosemide",
+   "spironolactone"
+  ],
+  "gaba+ashwagnda+camomile extract+st.john wort+mint leaves+brocly extract+vit.d+folic acid+vit.e+vit.d+selenium+zinc+biotin+magnesium": [
+   "zinc"
+  ],
+  "gelsemium extract+grindelia extract+niaouli essence+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "gentamicin+miconazole+mometasone": [
+   "gentamicin"
+  ],
+  "gentamicin+prednisolone": [
+   "gentamicin",
+   "prednisolone"
+  ],
+  "gentamicin+zinc sulphate": [
+   "gentamicin"
+  ],
+  "ginseng + royal jelly + bee pollen + omega-3 + l-arginine + wheat grem oil + vitamin b1 + vitamin b2 + vitamin b6 + vitamin b12 + vitamin c + vitamin d + manganese + zinc + copper": [
+   "zinc"
+  ],
+  "glibenclamide(glyburide)+metformin": [
+   "metformin"
+  ],
+  "glimepiride+metformin": [
+   "glimepiride",
+   "metformin"
+  ],
+  "glimepiride+pioglitazone": [
+   "glimepiride",
+   "pioglitazone"
+  ],
+  "glipizide+metformin": [
+   "metformin"
+  ],
+  "glucosamine sulphate+curcumin+vitamin c+vitamin d3+vitamin e+silica+boron+selenium+molybdneum+zinc++": [
+   "zinc"
+  ],
+  "glutathione+selenium+silymarin+vitamin(a+b1+b2+b6+b12+c+e)+zinc": [
+   "zinc"
+  ],
+  "green tea+grape seeds+zinc": [
+   "zinc"
+  ],
+  "guaifenesin+oxomemazine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "guaifenesin+oxomemazine+paracetamol(acetaminophen)+sodium benzoate": [
+   "paracetamol"
+  ],
+  "guaifenesin+paracetamol(acetaminophen)+phenylepherine": [
+   "paracetamol"
+  ],
+  "guaifenesin+paracetamol(acetaminophen)+vitamin c": [
+   "paracetamol"
+  ],
+  "guaifenesin+pseudoephedrine": [
+   "pseudoephedrine"
+  ],
+  "guaifenesin+pseudoephedrine+triprolidine": [
+   "pseudoephedrine"
+  ],
+  "halibut liver oil+folic acid+vitamin e+iron+melissa+zinc yeast+dried yeast+vitamin c": [
+   "iron"
+  ],
+  "high purified omega 3+coenzyme q10+selenium+zinc": [
+   "zinc"
+  ],
+  "hydrochlorothiazide+irbesartan": [
+   "hydrochlorothiazide"
+  ],
+  "hydrochlorothiazide+lisinopril": [
+   "hydrochlorothiazide"
+  ],
+  "hydrochlorothiazide+losartan": [
+   "hydrochlorothiazide",
+   "losartan"
+  ],
+  "hydrochlorothiazide+moexipril": [
+   "hydrochlorothiazide"
+  ],
+  "hydrochlorothiazide+olmesartan": [
+   "hydrochlorothiazide"
+  ],
+  "hydrochlorothiazide+ramipril": [
+   "hydrochlorothiazide"
+  ],
+  "hydrochlorothiazide+spironolactone": [
+   "hydrochlorothiazide",
+   "spironolactone"
+  ],
+  "hydrochlorothiazide+telmisartan": [
+   "hydrochlorothiazide"
+  ],
+  "hydrochlorothiazide+valsartan": [
+   "hydrochlorothiazide"
+  ],
+  "hyoscine+dicyclomine+paracetamol": [
+   "paracetamol"
+  ],
+  "hyoscine+ketoprofen": [
+   "ketoprofen"
+  ],
+  "hyoscine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "hyoscine-n-butyl bromide": [
+   "hyoscine butylbromide"
+  ],
+  "ibuprofen+methocarbamol": [
+   "ibuprofen"
+  ],
+  "ibuprofen+paracetamol": [
+   "ibuprofen",
+   "paracetamol"
+  ],
+  "ibuprofen+paracetamol(acetaminophen)": [
+   "ibuprofen",
+   "paracetamol"
+  ],
+  "ibuprofen+paracetamol+caffeine": [
+   "ibuprofen",
+   "paracetamol"
+  ],
+  "ibuprofen+pseudoephedrine": [
+   "ibuprofen",
+   "pseudoephedrine"
+  ],
+  "indapamide+amlodipine": [
+   "amlodipine"
+  ],
+  "iron 11mg/1ml+vit d 400iu/1ml+vit a 1167iu/1ml+vit b complex+vit c+zinc+6 essential vitamins and minerals": [
+   "zinc"
+  ],
+  "iron(ferrous fumarate)+vitamins (b12+folic acid+b6)": [
+   "iron"
+  ],
+  "iron+copper+magnesium+calcium+vitamin b12+vitamin e+vitamin b6": [
+   "iron"
+  ],
+  "iron+folic acid+vit c+vit b12": [
+   "iron"
+  ],
+  "iron+folic acid+vitamin b complex": [
+   "iron"
+  ],
+  "iron+folic acid+vitamin c+b6+b12": [
+   "iron"
+  ],
+  "iron+folic+vitamins+copper+manganese+betaine": [
+   "iron"
+  ],
+  "iron+lactoferrin": [
+   "iron"
+  ],
+  "iron+lactoferrin+folic acid+vit b12+vit 6+vit c+copper": [
+   "iron"
+  ],
+  "iron+nicotinamide+panthenol+vitamin b1+vitamin b2+vitamin b6+vitamin b12": [
+   "iron"
+  ],
+  "iron+vit.(c+b6+b12)+folic acid": [
+   "iron"
+  ],
+  "iron+vitamin b6+vitamin b12+folic acid+zinc+copper": [
+   "iron",
+   "zinc"
+  ],
+  "iron+vitamin c": [
+   "iron"
+  ],
+  "iron+vitamin c+vitamin b6+folic acid+vitamin b12": [
+   "iron"
+  ],
+  "iron+vitamin c+vitamin b6+folic acid+vitamin b12+vit d3": [
+   "iron"
+  ],
+  "iron+vitamin c+vitamin b6+folic acid+vitamin b12+vitamin d": [
+   "iron"
+  ],
+  "iron+zinc vitamin d3+copper+vitamin a+b-complex+vitamin b1+vitamin b2+vitamin b3+vitamin b5+vitamin b6+vitamin b7+vitamin b9+vitamin b12+vitamin e+magnesium+manganese+chromium+selenium+vitamin c.": [
+   "iron"
+  ],
+  "iron+zinc+copper+folic acid+vitamin b complex": [
+   "iron",
+   "zinc"
+  ],
+  "iron+zinc+copper+molybdenum+vitamin b1+vitamin b2+vitamin b6+vitamin b12+folic acid+biotin+vitamin c": [
+   "iron",
+   "zinc"
+  ],
+  "iron+zinc+copper+molybdenum+vitamins(b1+b2+b3+b5+b6+b7+b8+b9+b12)+beta-carotene+vitamin c+vitamin e": [
+   "iron",
+   "zinc"
+  ],
+  "iron+zinc+copper+vitamin(b6+b12)+folic acid": [
+   "iron",
+   "zinc"
+  ],
+  "iron+zinc+lysine+minerals+vitamin b complex": [
+   "iron",
+   "zinc"
+  ],
+  "iron+zinc+molybdneum+copper+vitamins(a-b1--b12-c-e)": [
+   "iron",
+   "zinc"
+  ],
+  "iron+zinc+vitamin c+vitamin b+liposomal iron witn folic acid+vitamin c b3 6 12": [
+   "iron",
+   "zinc"
+  ],
+  "iron+zinc+vitamin d3+copper+vitamin a+b-complex+vitamin b1+vitamin b2+vitamin b3+vitamin b5+vitamin b6+vitamin b7+vitamin b9+vitamin b12+vitamin e+magnesium+manganese+chromium+selenium+vitamin c.": [
+   "iron",
+   "zinc"
+  ],
+  "ivay + n acetyl cystain + zinc": [
+   "zinc"
+  ],
+  "kaolin+pectin+sulfamethoxazole+trimethoprim": [
+   "sulfamethoxazole",
+   "trimethoprim"
+  ],
+  "l-arginine+acetyl l-carnitine+upedicarinone (coenzyme q10)+lycopene+zinc": [
+   "zinc"
+  ],
+  "l-arginine+korean ginseng+damiana+maca+zinc": [
+   "zinc"
+  ],
+  "l-arginine+zinc+omega": [
+   "zinc"
+  ],
+  "l-carnitine l-tartrate+zinc": [
+   "zinc"
+  ],
+  "l-carnitine+l-arginine+vitamin b6+vitamin b12+vitamin d3+vitamin e+vitamin c+selenium+zinc+folic acid+co q10 enzyme": [
+   "zinc"
+  ],
+  "l-glutamine+l-taurine+thiamine+pyridoxine+zinc": [
+   "zinc"
+  ],
+  "l-lysine+b complex+iron+zink+omega 3": [
+   "iron"
+  ],
+  "lactoferrin + colostrum + vit.c + vit.e + zinc + selenium + milk protein": [
+   "zinc"
+  ],
+  "lactoferrin 100mg+iron+folic acid+vitamin d+zinc+b complex+vitamin c": [
+   "iron",
+   "zinc"
+  ],
+  "lactoferrin+colostrum+vitamin e+vitamin c+zinc": [
+   "zinc"
+  ],
+  "lactoferrin+iron+vitamin b complex+folic acid+vitamin c+cocoa powder+chocolate flavor": [
+   "iron"
+  ],
+  "lactoferrin+vitamin c+vitamin d3+zinc+echinacea purpurea": [
+   "zinc"
+  ],
+  "lactoferrin+zinc+vit c": [
+   "zinc"
+  ],
+  "lactoferrin+zinc+vitamin c+vitamin d+vitamin b complex+folic acid+iron": [
+   "iron",
+   "zinc"
+  ],
+  "linagliptin+metformin": [
+   "metformin"
+  ],
+  "loperamide+simethicone": [
+   "simethicone"
+  ],
+  "loratadine+paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "loratadine+pseudoephedrine": [
+   "pseudoephedrine"
+  ],
+  "lutein+zeaxanthin+omega 3+beta-carotene+selenium+copper+vitamin c+vitamin e+zinc+riboflavin": [
+   "zinc"
+  ],
+  "lutein+zeaxanthin+vitamin c+vitamin e+zinc+copper": [
+   "zinc"
+  ],
+  "maca root exract+dong quai extract+damiana extract+muira puama extract+l-arginine+zinc": [
+   "zinc"
+  ],
+  "marine collagen+biotin+zinc+iron+grape seed extract+v b6+v c+l-methionine+v e+pantothenic acid+v b3+v b1+coenzyme q10+v b2+manganese+copper+folic acid+v b12 +": [
+   "iron",
+   "zinc"
+  ],
+  "metformin+empagliflozin+linagliptin": [
+   "empagliflozin",
+   "metformin"
+  ],
+  "metformin+pioglitazone": [
+   "metformin",
+   "pioglitazone"
+  ],
+  "metformin+sitagliptin": [
+   "metformin",
+   "sitagliptin"
+  ],
+  "methionine+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "methocarbamol+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "methyl sulphonyl methane+zinc": [
+   "zinc"
+  ],
+  "metoclopramide+paracetamol(acetaminophen)": [
+   "metoclopramide",
+   "paracetamol"
+  ],
+  "metoclopramide+vitamin b6": [
+   "metoclopramide"
+  ],
+  "metronidazole+nystatin": [
+   "metronidazole"
+  ],
+  "metronidazole+spiramycin": [
+   "metronidazole"
+  ],
+  "milk thistle-astragalus root extract+zinc+selenium+vitamin c+lecithin powder": [
+   "zinc"
+  ],
+  "multivitamins+iron": [
+   "iron"
+  ],
+  "multivitamins+iron+manganese+copper+chromium+selenium+zinc+iodine+magnesium+potassium+chlorid+phosphporous+calcium": [
+   "iron",
+   "zinc"
+  ],
+  "nateglinide+metformin": [
+   "metformin"
+  ],
+  "nebivolol hydrochloride+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "nebivolol+amlodipine": [
+   "amlodipine"
+  ],
+  "neomycin+polymyxin+prednisolone": [
+   "prednisolone"
+  ],
+  "niacin+vitamin b6+b12+b2+lycin+zinc+biotin": [
+   "zinc"
+  ],
+  "nystatin+neomycin+prednisolone+ternidazole": [
+   "prednisolone"
+  ],
+  "olmesartan+amlodipine": [
+   "amlodipine"
+  ],
+  "olmesartan+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "olmesratan+hydrochlorothiazide": [
+   "hydrochlorothiazide"
+  ],
+  "omega 3+thioctic acid+proanthocyanidins+bioflavonoids+selenium+zinc+molybdenum+vitamin e+vitamin c+beta-carotene": [
+   "zinc"
+  ],
+  "omega-3+vit(a+c+d3+e)+folic acid+iodine+zinc+pantothenic acid+niacin": [
+   "zinc"
+  ],
+  "omeprazole+sodium bicarbonate": [
+   "omeprazole"
+  ],
+  "orphenadrin+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "pamabrom+paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "pamabrom+paracetamol(acetaminophen)+pyrilamine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+diphenhydramine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+phenobarbitone": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+phenylepherine": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+phenylephrine+promethazine+salicylamide": [
+   "paracetamol"
+  ],
+  "paracetamol(acetaminophen)+pholcodine+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "paracetamol(acetaminophen)+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "paracetamol(acetaminophen)+pseudoephedrine +dextromethorphan+chlorpheniramine": [
+   "dextromethorphan",
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "paracetamol(acetaminophen)+pseudoephedrine+sodium ascorbate+vitamin c": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "paracetamol(acetaminophen)+pseudoephedrine+triprolidine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "paracetamol(acetaminophen)+vitamin c": [
+   "paracetamol"
+  ],
+  "paracetamol+propylphenazone+caffien": [
+   "paracetamol"
+  ],
+  "paracetamol+pseudoephedrine": [
+   "paracetamol",
+   "pseudoephedrine"
+  ],
+  "peppermint oil+simethicone": [
+   "simethicone"
+  ],
+  "phenazopyridine hydrochloride+sulphamethoxazole+trimethoprim": [
+   "trimethoprim"
+  ],
+  "phenazopyridine+trimethoprim": [
+   "trimethoprim"
+  ],
+  "prednisolone+phenylepherine": [
+   "prednisolone"
+  ],
+  "prednisolone+sulfacetamide": [
+   "prednisolone"
+  ],
+  "prednisolone+tetracycline": [
+   "prednisolone"
+  ],
+  "protein+calcium+iron+vitamin c+vitamin d3": [
+   "iron"
+  ],
+  "pseudoephedrine+ibuprofen": [
+   "ibuprofen",
+   "pseudoephedrine"
+  ],
+  "pseudoephedrine+triprolidine": [
+   "pseudoephedrine"
+  ],
+  "pumpkin seed oil+saw palmetto oil+zinc": [
+   "zinc"
+  ],
+  "pumpkin seed oil+saw palmetto oil+zinc+nigella sativa": [
+   "zinc"
+  ],
+  "rosuvastatin+ezetimibe": [
+   "rosuvastatin"
+  ],
+  "salbutamol": [
+   "salbutamol"
+  ],
+  "selenium+biotin+vitamin a-c-e+zinc": [
+   "zinc"
+  ],
+  "selenium+zinc+biotin+folic acid+beta carotene+vitamin c+vitamin e": [
+   "zinc"
+  ],
+  "silymarin+acetylcistein+vitamin (a+e+c)+zinc": [
+   "zinc"
+  ],
+  "silymarin+glutathion+zinc+vitamin c": [
+   "zinc"
+  ],
+  "silymarin+vitamin a+vitamin e+selenium+zinc": [
+   "zinc"
+  ],
+  "silymarin+vitamin c+vitamin a+vitamin e+zinc+selenium": [
+   "zinc"
+  ],
+  "simethicone+sodium chloride+sodium lauryl sulphate+sodium phosphate": [
+   "simethicone"
+  ],
+  "sodium+potassium+chloride+collagen+protein+zinc+vitamin c": [
+   "zinc"
+  ],
+  "sodium+potassium+choloride+zinc": [
+   "zinc"
+  ],
+  "sulphamethoxazole+trimethoprim": [
+   "trimethoprim"
+  ],
+  "telmisartan+amlodipine": [
+   "amlodipine"
+  ],
+  "telmisartan+amlodipine+hydrochlorothiazide": [
+   "amlodipine",
+   "hydrochlorothiazide"
+  ],
+  "thioctic acid(alpha lipoic acid)+zinc+chromium+vitamin b12": [
+   "zinc"
+  ],
+  "tribulus terrestris+ginseng+maca+zinc": [
+   "zinc"
+  ],
+  "tribulus+ginseng+maca root extraxt+ginkgo+zinc": [
+   "zinc"
+  ],
+  "trigonella + probiotics + iron + zinc + vitamin c + vitamin d + vitamin e": [
+   "iron",
+   "zinc"
+  ],
+  "vildagliptin+metformin": [
+   "metformin"
+  ],
+  "vitamin a+lutein+copper+zinc": [
+   "zinc"
+  ],
+  "vitamin a+vitamin b+iron+calcium+folate+vitamin d3+vitamin c+iodine+zinc": [
+   "iron",
+   "zinc"
+  ],
+  "vitamin a+vitamin b+vitamin c+vitamin d+vitamin e+biotin+zinc+collagen+hyaluronic acid+lutein+alpha lipoic acid": [
+   "zinc"
+  ],
+  "vitamin a+vitamin c+selenium+zinc": [
+   "zinc"
+  ],
+  "vitamin a+vitamin c+vitamin d3+vitamin e+vitamin b3+vitamin b6+vitamin b12+folic acid+zinc+fish oil": [
+   "zinc"
+  ],
+  "vitamin a+vitamin c+zinc+vitamin d+folic acid+vitamin e": [
+   "zinc"
+  ],
+  "vitamin a+vitamin e+vitamin c+selenium+zinc+copper": [
+   "zinc"
+  ],
+  "vitamin b6+selenium+zinc+vitamin d3+saw palmetto extract+lycopene+stinging nettle root extract+ginger root extract+quercetin dihydrate": [
+   "zinc"
+  ],
+  "vitamin c 500 mg+zinc": [
+   "zinc"
+  ],
+  "vitamin c+nicotinamide+vitamin b12+beta-carotene+vitamin e+ginko biloba+zinc": [
+   "zinc"
+  ],
+  "vitamin c+vitamin a+vitamin b (1+2+6+12)+vitamin d3+vitamin e+magnesium+ginseng extract+royal jelly+niacin+zinc+folate+iodine+biotin+pantothenic acid+manganese": [
+   "zinc"
+  ],
+  "vitamin c+vitamin d+vitamin e+vitamin b+zinc+se+mg": [
+   "zinc"
+  ],
+  "vitamin c+vitamin d+zinc": [
+   "zinc"
+  ],
+  "vitamin c+vitamin e+selenium+zinc+glutathione+vitamin b1+vitamin b2+vitamin b6+vitamin b12+silymarin": [
+   "zinc"
+  ],
+  "vitamin c+vitamin e+selenium+zinc+vitamin b12+silymarin+dandelion+folic acid": [
+   "zinc"
+  ],
+  "vitamin c+vitamin e+vitamin a+zinc+magnesium+selenium": [
+   "zinc"
+  ],
+  "vitamin c+vitamin e+zinc+copper+lutein+zeaxanthin": [
+   "zinc"
+  ],
+  "vitamin c+vitamin e+zinc+copper+lutein+zexanthin": [
+   "zinc"
+  ],
+  "vitamin c+zinc": [
+   "zinc"
+  ],
+  "vitamin c+zinc+vitamin d3+magnesium+echineacea+elderberry": [
+   "zinc"
+  ],
+  "vitamin d3": [
+   "cholecalciferol"
+  ],
+  "vitamin(a+e+b12+c)+calcium+phosphorus+iodine+magnesium+zinc+folic acid": [
+   "zinc"
+  ],
+  "vitamins(a+b1+b2+b3+b5+b6+b7+b12+c+d3+e)+folic acid+chromium+copper+iodine+iron+magnesium+manganese+molybdenum+selenium+zinc+calcium": [
+   "iron",
+   "zinc"
+  ],
+  "vitamins(a+c+d+e+k+b1+b2+b6+b12)+biotin+calcium+iodine+magnesium+zinc+selenium+copper+chromium+potassium+molybdenum": [
+   "zinc"
+  ],
+  "vitamins(a+c+d3+e+b1+b2+b3+b6+b12)+folic acid+calcium+iron+iodine+zinc": [
+   "iron",
+   "zinc"
+  ],
+  "vitamins(a+c+d3+e+b1+b2+b6+b12)+biotin+pantothenic acid+calcium+phosphorus+magnesium+zinc+manganese+paba+coline": [
+   "zinc"
+  ],
+  "vitamins(a+c+d3+e+k+b6+b12)+thiamine+riboflavin+niacin+folic acid+biotin+pantothenic acid+calcium+iron+phosphorus+iodine+magnesium+zinc+selenium+..": [
+   "iron",
+   "zinc"
+  ],
+  "vitamins(a+d3+b1+b2+b5+b6+b9+b12+c+e)+iron+zinv+copper+selenium": [
+   "iron"
+  ],
+  "vitamins(a+d3+e+c+b1+b2+b6+b12)+folic acid+niacin+iodine+selenium+iron+copper+zinc": [
+   "iron",
+   "zinc"
+  ],
+  "vitamins(c+d3+e+b1+b2+b3+b6+b7+b9+b12)+iron+zinc+selenium+copper+magnesium+manganese+chromium+iodine+marine collagen+coenzyme-q10+grape seed ext.": [
+   "iron",
+   "zinc"
+  ],
+  "vitamins(d3+e+c+b1+b2+b3+b6+b12)+folic acid+biotin+pantothenic acid+magnesium+iron+zinc+copper+manganese+selenium+chromium": [
+   "iron",
+   "zinc"
+  ],
+  "vitamins(e+c+b1+b6+b12)+folic acid+nicotinamide+pantothenic acid+copper+zinc": [
+   "zinc"
+  ],
+  "vitamins+iron": [
+   "iron"
+  ],
+  "whey protein+calcium+copper+magnesium+zinc+vitamin b1+vitamin b2+vitamin b5+vitamin b7+vitamin b9+vitamin b12+vitamin a+vitamin c+vitamin e": [
+   "zinc"
+  ],
+  "zinc+biotin+vitamin b+folic acid+vitamin c": [
+   "zinc"
+  ],
+  "zinc+chlorhexidine+myrrh oil+thyme oil+eucalyptus oil+clove oil+peppermint oil+green tea+aloe vera+glycerine": [
+   "zinc"
+  ],
+  "zinc+copper": [
+   "zinc"
+  ],
+  "zinc+copper+vitamin a+vitamin e+vitamin c": [
+   "zinc"
+  ],
+  "zinc+copper+vitamin c+vitamin b6+citrus bioflavonoids": [
+   "zinc"
+  ],
+  "zinc+echinacea+beta carotene+vitamin c": [
+   "zinc"
+  ],
+  "zinc+vitamin c+vitamin d3+vitamin e+vitamin a": [
+   "zinc"
+  ]
+ }
+}
