@@ -6546,7 +6546,74 @@ function altsScreen() {
   }
   altRun(q);
 }
-async function openAltSheet(id) {
+/* ---- dose panel (ELNASR drug layer) ---- */
+function dzStrength(nm){
+  const t = String(nm||'').toUpperCase().replace(/\s+/g,'');
+  let m = t.match(/(\d+(?:\.\d+)?)(MG|GM|G)\/(\d+(?:\.\d+)?)ML/);
+  if (m) { const mg = m[2]==='MG' ? +m[1] : +m[1]*1000; return {mg: mg, per: +m[3], unit:'ml'}; }
+  m = t.match(/(\d+(?:\.\d+)?)(MG|GM|G)\b/);
+  if (m) { const mg = m[2]==='MG' ? +m[1] : +m[1]*1000; return {mg: mg, per: 1, unit:'unit'}; }
+  m = t.match(/(\d+(?:\.\d+)?)IU/);
+  if (m) return {mg:+m[1], per:1, unit:'iu'};
+  return null;
+}
+function dzForm(nm){
+  const t = String(nm||'').toUpperCase();
+  if (/E\s*\/\s*E|EYE|OPHTH|OCC|E\.D/.test(t)) return 'ophthalmic';
+  if (/\d+\s*SUPPS?\b|\bSUPPS?\b|SUPPOSIT|OVULE|PESSAR|ENEMA|RECTAL|VAGINAL/.test(t)) return 'rectal';
+  if (/\d+\s*VL\b|\bVL\b|\d+\s*AMPS?\b|\bAMPS?\b|\d+\s*VIAL|\bVIAL|INJ|I\.V|I\.M/.test(t)) return 'injectable';
+  if (/INHAL|NEBUL|SPRAY|AEROSOL/.test(t)) return 'inhaled';
+  if (/CREAM|OINT|GEL|LOTION|SHAMPOO|SOAP|TOPICAL|EMUL|PASTE/.test(t)) return 'topical';
+  return 'oral';
+}
+function dzCompute(rule, w, a, strength, nm){
+  if (!rule) return {err:'مفيش قاعدة جرعة مسجلة للمادة دي'};
+  const f = dzForm(nm);
+  if (rule.forms_allowed && rule.forms_allowed.length && rule.forms_allowed.indexOf(f) < 0)
+    return {err:'الصنف ده شكله ' + f + ' والقاعدة للطريق ' + (rule.route||'oral') + ' — مش هينفع يتحسب هنا'};
+  if (!rule.forms_allowed && (!rule.route || rule.route === 'oral') && f !== 'oral')
+    return {err:'الصنف ده شكله ' + f + ' والقاعدة للطريق oral — مش هينفع يتحسب هنا'};
+  if (rule.min_age != null && a == null) return {err:'القاعدة محتاجة السن — اكتب السن بالشهور'};
+  if (rule.min_age != null && a != null && a < rule.min_age) return {err:'الجرعة دي من ' + rule.min_age + ' شهر فأكثر'};
+  if (rule.max_age != null && a != null && a > rule.max_age) return {err:'الجرعة دي لحد ' + rule.max_age + ' شهر'};
+  let mg = null, perDay = false, times = 1, unitText = 'مجم';
+  if (rule.basis === 'bands' && rule.bands) {
+    if (a == null) return {err:'الجرعة دي بالفئة العمرية — اكتب السن بالشهور'};
+    const b = rule.bands.find(x => a >= (+x.min_age) && (x.max_age == null || a < (+x.max_age)));
+    if (!b) return {err:'السن ده مش داخل أي فئة مسجلة'};
+    mg = +b.mg; times = +b.per_day || 1;
+    unitText = rule.unit === 'ml' ? 'مل' : rule.unit === 'iu' ? 'وحدة دولية' : rule.unit === 'units' ? 'وحدة' : 'مجم';
+  } else if (rule.basis === 'dose_form' && rule.dose_form) {
+    return {txt:'<b>' + (+rule.dose_form.count||1) + ' ' + (rule.dose_form.form||'قرص') + '</b> — ' + (+rule.dose_form.per_day||1) + ' مرة يوميًا', note: rule.note};
+  } else if (rule.basis === 'fixed') {
+    mg = +rule.fixed || null;
+  } else if (rule.basis === 'per_day') {
+    if (!w) return {err:'القاعدة محتاجة الوزن — اكتب الوزن'};
+    mg = w * (+rule.max || +rule.min); perDay = true;
+    if (rule.max_dose && mg > rule.max_dose) mg = +rule.max_dose;
+  } else {
+    if (!w) return {err:'القاعدة محتاجة الوزن — اكتب الوزن'};
+    mg = w * (+rule.max || +rule.min);
+    if (rule.max_dose && mg > rule.max_dose) mg = +rule.max_dose;
+  }
+  if (!mg) return {err:'القاعدة ناقصة بيانات'};
+  let perDose = perDay && rule.per_day ? mg / (+rule.per_day || 1) : mg;
+  times = times || (rule.per_day ? +rule.per_day : 1);
+  let amount = null, unitLabel = '';
+  if (strength && unitText === 'مجم') {
+    if (strength.unit === 'ml') { amount = perDose / strength.mg * strength.per; unitLabel = 'مل'; }
+    else { amount = perDose / strength.mg; unitLabel = 'قرص/كبسولة'; }
+  }
+  if (amount != null) {
+    if (unitLabel === 'مل' && amount > 30) return {err:'الناتج ' + Math.round(amount) + ' مل وده مستحيل — راجع التركيز على العلبة'};
+    if (unitLabel !== 'مل' && amount > 4) return {err:'الناتج ' + Math.round(amount) + ' قرص/كبسولة وده مستحيل — التركيز مكتوب في الاسم غلط (ممكن 1 مجم يعني 1 جم)'};
+  }
+  let t = '<b>' + (Math.round(perDose*100)/100) + ' ' + unitText + '</b>';
+  if (amount != null) t += ' ≈ <b>' + (Math.round(amount*100)/100) + ' ' + unitLabel + '</b>';
+  t += ' — ' + times + ' مرة يوميًا';
+  if (perDay) t += ' (إجمالي اليوم ' + (Math.round(mg*100)/100) + ' مجم)';
+  return {txt:t, note: rule.note, source: rule.source};
+}async function openAltSheet(id) {
   if (document.getElementById('altWrap')) return;
   const w = document.createElement('div');
   w.id = 'altWrap';
@@ -6578,12 +6645,25 @@ async function openAltSheet(id) {
   const noteTxt = (!drug && j && j.note && String(j.note).trim()) ? String(j.note).trim() : '';
   const ind = (drug && drug.indications && String(drug.indications).trim()) ? String(drug.indications).trim() : noteTxt;
   const refName = drug ? (drug.name_ar || drug.name_en || '') : '';
+  const clin = (j && j.clinical) ? j.clinical : null;
+  const contra = (clin && clin.contraindications_ar && String(clin.contraindications_ar).trim()) ? String(clin.contraindications_ar).trim() : '';
+  const inter = (clin && clin.interactions_ar && String(clin.interactions_ar).trim()) ? String(clin.interactions_ar).trim() : '';
   const showAlts = !!drug || !noteTxt;
   const altsHtml = drugAlts.length
     ? `<div class="rows">` + drugAlts.map(d => altDrugRowHtml(d).replace('<div class="row"', `<div class="row"${d.stock_item_id ? ` data-alt-go="${esc(String(d.stock_item_id))}"` : ''}`)).join('') + `</div>`
     : (itemAlts.length
       ? `<div class="rows">` + itemAlts.map(x => altRowHtml(x).replace('<div class="row"', `<div class="row" data-alt-go="${esc(String(x.id))}"`)).join('') + `</div>`
       : `<div class="lbl2">${(j && j.ingredient_missing) ? 'مفيش بدائل — المادة الفعالة مش مسجلة للصنف ده' : 'مفيش بدائل متوفرة للصنف ده'}</div>`);
+  const dzRule = (j && j.dosing && j.dosing.pediatric_rule) ? j.dosing.pediatric_rule : null;
+  const dzHtml = dzRule ? `<div class="lbl2" style="margin-top:14px">حساب الجرعة</div>
+      <div style="background:#F2F7F4;border-radius:14px;padding:11px 12px">
+        <div style="display:flex;gap:8px">
+          <div class="fld" style="flex:1"><span>الوزن (كجم)</span><input id="dz_w" inputmode="decimal"></div>
+          <div class="fld" style="flex:1"><span>السن (شهور)</span><input id="dz_a" inputmode="numeric"></div>
+        </div>
+        <div class="btn" id="dz_go" style="margin-top:9px">احسب</div>
+        <div id="dz_out" style="margin-top:8px;font-size:12px;font-weight:700;line-height:1.7;color:#0F3D33"></div>
+      </div>` : '';
   box.innerHTML = shell(`
       <div style="margin-top:14px;display:flex;align-items:flex-start;gap:10px">
         <div class="ic" style="background:${it.avail ? '#E7F0EB' : '#FBEAEA'};width:40px;height:40px">${sv('box')}</div>
@@ -6595,6 +6675,14 @@ async function openAltSheet(id) {
         <div style="margin-top:5px;font-size:12px;font-weight:700;line-height:1.65;color:#0F3D33">${esc(ind)}</div>
         ${refName ? `<div style="margin-top:7px;font-size:10px;font-weight:700;color:#8A7A4A">المرجع: ${esc(refName)}</div>` : ''}
       </div>` : ''}
+      ${contra ? `<div style="margin-top:10px;background:#FBEAEA;border-radius:14px;padding:11px 12px">
+        <div class="lbl2" style="color:#8A2B2B">مين مينفعش يخده</div>
+        <div style="margin-top:5px;font-size:12px;font-weight:700;line-height:1.65;color:#5A1E1E">${esc(contra)}</div>
+      </div>` : ''}
+      ${inter ? `<div style="margin-top:10px;background:#EEF3FB;border-radius:14px;padding:11px 12px">
+        <div class="lbl2" style="color:#2A4A7A">التدخلات</div>
+        <div style="margin-top:5px;font-size:12px;font-weight:700;line-height:1.65;color:#16305A">${esc(inter)}</div>
+      </div>` : ''}
       ${card(`<div class="rows">
         <div class="row"><div class="rt"><b>المادة الفعالة</b></div><div class="rv" style="max-width:62%;text-align:left;line-height:1.6">${esc(it.ing || 'مش مسجلة')}</div></div>
         <div class="row"><div class="rt"><b>التوفر</b></div><div class="rv">${it.avail ? 'متوفر' + ((it.qty !== null && it.qty > 0) ? ' · ' + fmt(it.qty) : '') : 'مش متوفر'}</div></div>
@@ -6602,8 +6690,19 @@ async function openAltSheet(id) {
       </div>`)}
       ${showAlts ? `<div class="lbl2" style="margin-top:14px">البدائل</div>
       ${altsHtml}` : ''}
+      ${dzHtml}
       <div class="btn cream" data-alt-x="1">إغلاق</div>`, it.code ? 'كود ' + it.code : '');
   bindX();
+  const dzGo = box.querySelector('#dz_go');
+  if (dzGo) dzGo.onclick = () => {
+    const w = +((box.querySelector('#dz_w')||{}).value) || null;
+    const av = (box.querySelector('#dz_a')||{}).value;
+    const a = (av === '' || av == null) ? null : +av;
+    const out = box.querySelector('#dz_out');
+    const r = dzCompute(dzRule, w, a, dzStrength(it.name), it.name);
+    if (r.err) { out.innerHTML = '<span style="color:#A62B2B">' + esc(r.err) + '</span>'; return; }
+    out.innerHTML = r.txt + (r.note ? '<div style="margin-top:5px;font-size:11px;color:#4A5B54">' + esc(r.note) + '</div>' : '');
+  };
   box.querySelectorAll('[data-alt-go]').forEach(el => {
     el.onclick = () => {
       const nid = el.getAttribute('data-alt-go');
