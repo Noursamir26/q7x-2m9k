@@ -6605,16 +6605,17 @@ function dzNorm(rule){
   }
   return rule;
 }
-function dzCompute(rule0, w, a, strength, nm){
+function dzCompute(rule0, w, a, strength, nm, routeHint){
   const rule = dzNorm(rule0);
   if (!rule) return {err:'مفيش قاعدة جرعة مسجلة للمادة دي'};
   const form = dzForm(nm);
-  const fam = dzFamily(rule.route);
+  const effRoute = rule.route || routeHint || '';
+  const fam = dzFamily(effRoute);
   if (rule.forms_allowed && rule.forms_allowed.length && rule.forms_allowed.indexOf(form) < 0)
-    return {err:'الصنف ده شكله ' + form + ' والقاعدة للطريق ' + (rule.route||'oral') + ' — مش هينفع يتحسب هنا'};
+    return {err:'الصنف ده شكله ' + form + ' والقاعدة للطريق ' + (effRoute||'oral') + ' — مش هينفع يتحسب هنا'};
   if (!rule.forms_allowed) {
     if (fam !== 'mixed' && fam !== form)
-      return {err:'الصنف ده شكله ' + form + ' والقاعدة للطريق ' + (rule.route||'oral') + ' — مش هينفع يتحسب هنا'};
+      return {err:'الصنف ده شكله ' + form + ' والقاعدة للطريق ' + (effRoute||'oral') + ' — مش هينفع يتحسب هنا'};
     if (fam === 'mixed' && form !== 'oral' && form !== 'injectable')
       return {err:'الطريق في القاعدة مش محدد والصنف شكله ' + form + ' — راجع النشرة قبل الحساب'};
   }
@@ -6775,7 +6776,7 @@ async function openAltSheet(id) {
     const av = (box.querySelector('#dz_a')||{}).value;
     const a = (av === '' || av == null) ? null : +av;
     const out = box.querySelector('#dz_out');
-    const r = dzCompute(dzRule, w, a, dzStrength(it.name), it.name);
+    const r = dzCompute(dzRule, w, a, dzStrength(it.name), it.name, (j && j.dosing && j.dosing.dose_route) || null);
     if (r.err) { out.innerHTML = '<span style="color:#A62B2B">' + esc(r.err) + '</span>'; return; }
     out.innerHTML = r.txt + (r.note ? '<div style="margin-top:5px;font-size:11px;color:#4A5B54">' + esc(r.note) + '</div>' : '');
   };
