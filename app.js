@@ -6509,7 +6509,7 @@ async function altRun(q) {
   }
   out.innerHTML = `<div class="loading" style="margin-top:12px">بيدوّر…</div>`;
   let j = null, err = '';
-  try { j = await altRpc('rpc_search_items', { p_query: term, p_limit: 20 }); }
+  try { j = await altRpc('rpc_search_items_v2', { p_query: term, p_limit: 40, p_offset: 0 }); }
   catch (e) { if (e && e.name === 'AbortError') return; err = e.code || e.message; }
   if (tok !== altTok) return;
   const box = document.getElementById('altOut');
