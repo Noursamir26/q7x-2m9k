@@ -6652,13 +6652,20 @@ function dzCompute(rule0, w, a, strength, nm){
     times = +rule.per_day || 1;
   }
   if (!mg) return {err:'القاعدة ناقصة بيانات — راجع النشرة'};
-  const perDose = (perDay && rule.per_day) ? mg / (+rule.per_day) : mg;
+  let perDose = (perDay && rule.per_day) ? mg / (+rule.per_day) : mg;
   let amount = null, unitLabel = '';
   const u = dzUnit(nm);
   const liquid = /SYP|SYR|SUSP|DROPS|SOLN|ELIX|SACHET/.test(String(nm||'').toUpperCase());
   if (strength && unitText === 'مجم') {
     if (strength.unit === 'ml' && (liquid || u === null)) { amount = perDose / strength.mg * strength.per; unitLabel = 'مل'; }
     else if (u && strength.unit !== 'ml') { amount = perDose / strength.mg; unitLabel = u; }
+  }
+  let wholeNote = '';
+  if (amount != null && unitLabel === 'لبوسة') {
+    const rw = Math.round(amount);
+    if (rw < 1) return {err:'الجرعة أقل من لبوسة كاملة — اللبوسة متتقسمش، راجع الطبيب'};
+    if (Math.abs(amount - rw) > 0.001) wholeNote = 'اللبوسة متتقسمش — الجرعة اتقربت لأقرب لبوسة كاملة';
+    amount = rw; if (strength && strength.unit !== 'ml') perDose = rw * strength.mg;
   }
   if (amount != null) {
     if (unitLabel === 'مل' && amount > 30) return {err:'الناتج ' + Math.round(amount) + ' مل وده مستحيل — راجع التركيز على العلبة'};
@@ -6668,7 +6675,7 @@ function dzCompute(rule0, w, a, strength, nm){
   if (amount != null) t += ' ≈ <b>' + (Math.round(amount*100)/100) + ' ' + unitLabel + '</b>';
   t += ' — ' + (times||1) + ' مرة يوميًا';
   if (perDay) t += ' (إجمالي اليوم ' + (Math.round(mg*100)/100) + ' مجم)';
-  return {txt:t, note: rule.note, source: rule.source};
+  return {txt:t, note: (wholeNote ? wholeNote + ' · ' : '') + (rule.note || ''), source: rule.source};
 }
 async function openAltSheet(id) {
   if (document.getElementById('altWrap')) return;
