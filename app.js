@@ -6578,9 +6578,6 @@ async function openAltSheet(id) {
   const noteTxt = (!drug && j && j.note && String(j.note).trim()) ? String(j.note).trim() : '';
   const ind = (drug && drug.indications && String(drug.indications).trim()) ? String(drug.indications).trim() : noteTxt;
   const refName = drug ? (drug.name_ar || drug.name_en || '') : '';
-  const clin = (j && j.clinical) ? j.clinical : null;
-  const contra = (clin && clin.contraindications_ar && String(clin.contraindications_ar).trim()) ? String(clin.contraindications_ar).trim() : '';
-  const inter = (clin && clin.interactions_ar && String(clin.interactions_ar).trim()) ? String(clin.interactions_ar).trim() : '';
   const showAlts = !!drug || !noteTxt;
   const altsHtml = drugAlts.length
     ? `<div class="rows">` + drugAlts.map(d => altDrugRowHtml(d).replace('<div class="row"', `<div class="row"${d.stock_item_id ? ` data-alt-go="${esc(String(d.stock_item_id))}"` : ''}`)).join('') + `</div>`
@@ -6597,14 +6594,6 @@ async function openAltSheet(id) {
         <div class="lbl2" style="color:#7A6420">بيشتغل على إيه</div>
         <div style="margin-top:5px;font-size:12px;font-weight:700;line-height:1.65;color:#0F3D33">${esc(ind)}</div>
         ${refName ? `<div style="margin-top:7px;font-size:10px;font-weight:700;color:#8A7A4A">المرجع: ${esc(refName)}</div>` : ''}
-      </div>` : ''}
-      ${contra ? `<div style="margin-top:10px;background:#FBEAEA;border-radius:14px;padding:11px 12px">
-        <div class="lbl2" style="color:#8A2B2B">مين مينفعش يخده</div>
-        <div style="margin-top:5px;font-size:12px;font-weight:700;line-height:1.65;color:#5A1E1E">${esc(contra)}</div>
-      </div>` : ''}
-      ${inter ? `<div style="margin-top:10px;background:#EEF3FB;border-radius:14px;padding:11px 12px">
-        <div class="lbl2" style="color:#2A4A7A">التدخلات</div>
-        <div style="margin-top:5px;font-size:12px;font-weight:700;line-height:1.65;color:#16305A">${esc(inter)}</div>
       </div>` : ''}
       ${card(`<div class="rows">
         <div class="row"><div class="rt"><b>المادة الفعالة</b></div><div class="rv" style="max-width:62%;text-align:left;line-height:1.6">${esc(it.ing || 'مش مسجلة')}</div></div>
