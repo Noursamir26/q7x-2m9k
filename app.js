@@ -1843,25 +1843,46 @@ async function customersScreen() {
 }
 
 /* ---------- الأصناف ---------- */
+/* v0.75: صفحة الأصناف بقت بترقيم (٣٠ في الصفحة) وبورّي الرصيد من item_stock */
 async function itemsScreen() {
   const q = (S.ui && S.ui.itemQ) || '';
+  if ((S.ui.itemOffQ || '') !== q) { S.ui.itemOff = 0; S.ui.itemOffQ = q; }
+  const off = Math.max(0, Math.floor(num(S.ui && S.ui.itemOff) || 0));
   root().innerHTML = `<div class="sc">${shd('الأصناف', 'الأرصدة والأسعار')}<div class="loading">بيحمّل…</div></div>${nav(4)}`;
   bindUI();
-  const p = { limit: 30, order: 'updated_at.desc', select: 'name_ar,name_en,item_code,category,public_price,min_stock,is_active,updated_at' };
-  if (q) p.name_ar = 'ilike.*' + q + '*';
   let rows = [], err = '', total = null, mx = null;
   try {
-    const r = await Promise.all([itemRows('items', p), countOf('items', {}), many('items', { limit: 1, order: 'public_price.desc', select: 'public_price' })]);
-    rows = r[0]; total = r[1]; mx = r[2][0] ? num(r[2][0].public_price) : null;
+    const r = await Promise.all([
+      rpcJ('rpc_items_page', { p_query: q, p_limit: 30, p_offset: off }),
+      many('items', { limit: 1, order: 'public_price.desc', select: 'public_price' })
+    ]);
+    const j = r[0] || {};
+    rows = (j.items || []).filter(Boolean);
+    total = num(j.count);
+    mx = r[1][0] ? num(r[1][0].public_price) : null;
   } catch (e) { err = e.message || 'تعذر تحميل الأصناف'; }
+  const rangeTxt = (total !== null && total > 30) ? ` · من ${fmt(off + 1)} لـ ${fmt(Math.min(off + 30, total))}` : '';
+  const zeroN = rows.filter(x => (num(x.qty) || 0) <= 0).length;
   root().innerHTML = `<div class="sc">${shd('الأصناف', 'الأرصدة والأسعار', total === null ? '' : fmt(total) + ' صنف')}
     ${srchInput('دوّر على صنف…', 'itemQ', q)}
-    ${stats([['الأصناف', total === null ? '—' : fmt(total), 'في الكتالوج'], ['أعلى سعر', mx === null ? '—' : money2(mx), 'ج.م']])}
+    ${stats([['الأصناف', total === null ? '—' : fmt(total), 'في الكتالوج'], ['أعلى سعر', mx === null ? '—' : money2(mx), 'ج.م'], ['رصيدها صفر', rows.length ? fmt(zeroN) : '—', 'في الصفحة دي']])}
     ${err ? `<div class="err">${esc(err)}</div>` : ''}
-    <div class="note">ترتيب بأحدث تعديل. أصناف كتير اسمها ناقص في الداتا (فاصلة/نقطة) — بتظهر بكود الصنف.</div>
-    ${rows.length ? card(`<div class="rows">` + rows.map(x => row('box', '#E7F0EB', cleanName(x.name_ar, x.name_en) || ('كود ' + (x.item_code || '—')), [x.category || '', x.item_code || ''].filter(Boolean).join(' · '), `<div class="rv val">${x.public_price !== null ? money2(x.public_price) : '—'}</div>`)).join('') + `</div>`) : card(`<div class="lbl2">مفيش نتايج</div>`)}
+    <div class="note">ترتيب بأحدث تعديل · الرصيد من مخزون الفرع${rangeTxt}. أصناف كتير اسمها ناقص في الداتا (فاصلة/نقطة) — بتظهر بكود الصنف.</div>
+    ${rows.length ? card(`<div class="rows">` + rows.map(x => {
+      const qy = num(x.qty);
+      const rgt = `<div style="text-align:left"><div class="rv val">${x.price !== null && x.price !== undefined ? money2(x.price) : '—'}</div><div style="font-size:9.5px;font-weight:800;color:${(qy || 0) > 0 ? '#1E5E4A' : '#8B2B2B'}">رصيد ${qy === null ? '—' : qty(qy)}</div></div>`;
+      return row('box', (qy || 0) > 0 ? '#E7F0EB' : '#FBEAEA', cleanName(x.name, x.name_en) || ('كود ' + (x.code || '—')), [x.category || '', x.code || ''].filter(Boolean).join(' · '), rgt);
+    }).join('') + `</div>`) : card(`<div class="lbl2">مفيش نتايج</div>`)}
+    ${(total !== null && total > 30) ? `<div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+      <div class="btn ghost" id="itemPrev" style="flex:1;justify-content:center;${off <= 0 ? 'opacity:.45;pointer-events:none' : ''}">السابق</div>
+      <div class="lbl2" style="text-align:center;min-width:90px">صفحة ${fmt(Math.floor(off / 30) + 1)} من ${fmt(Math.ceil(total / 30))}</div>
+      <div class="btn ghost" id="itemNext" style="flex:1;justify-content:center;${off + 30 >= total ? 'opacity:.45;pointer-events:none' : ''}">التالي</div>
+    </div>` : ''}
   </div>${nav(4)}`;
   bindUI();
+  const pv = document.getElementById('itemPrev'), nx = document.getElementById('itemNext');
+  if (pv) pv.onclick = () => { if (off > 0) { S.ui.itemOff = Math.max(0, off - 30); itemsScreen(); } };
+  if (nx) nx.onclick = () => { if (total === null || off + 30 < total) { S.ui.itemOff = off + 30; itemsScreen(); } };
 }
 
 /* ---------- الموظفين ---------- */
@@ -6498,18 +6519,20 @@ const altRowHtml = (a) => `<div class="row" style="align-items:flex-start">
     </div>
     <div style="display:flex;color:#9AA8A1">${chevL}</div>
   </div>`;
-async function altRun(q) {
+async function altRun(q, off0) {
   const out = document.getElementById('altOut');
   if (!out) return;
   const tok = ++altTok;
   const term = String(q || '').trim();
+  const off = Math.max(0, Math.floor(num(off0) || 0));
   if (term.length < 2) {
+    S.ui.altOff = 0;
     out.innerHTML = card(`<div class="lbl2">دوّر بالاسم أو بكود الصنف</div><div class="note" style="margin-top:6px">اكتب حرفين على الأقل. النتايج من نفس داتابيز الصيدلية، وكل نتيجة بتوريك المتوفر والمادة الفعالة.</div>`);
     return;
   }
   out.innerHTML = `<div class="loading" style="margin-top:12px">بيدوّر…</div>`;
   let j = null, err = '';
-  try { j = await altRpc('rpc_search_items_v2', { p_query: term, p_limit: 40, p_offset: 0 }); }
+  try { j = await altRpc('rpc_search_items_v2', { p_query: term, p_limit: 40, p_offset: off }); }
   catch (e) { if (e && e.name === 'AbortError') return; err = e.code || e.message; }
   if (tok !== altTok) return;
   const box = document.getElementById('altOut');
@@ -6518,13 +6541,25 @@ async function altRun(q) {
   const raw = (j && Array.isArray(j.items)) ? j.items : [];
   const list = raw.map(altNorm).filter(Boolean).filter(isItemRow);
   const cnt = (list.length !== raw.length) ? list.length : num(j && j.count);
-  box.innerHTML = (cnt !== null ? `<div class="lbl2" style="margin-top:12px">${fmt(cnt)} نتيجة</div>` : '');
+  S.ui.altOff = off;
+  box.innerHTML = (cnt !== null ? `<div class="lbl2" style="margin-top:12px">${fmt(cnt)} نتيجة${cnt > 40 ? ` · من ${fmt(off + 1)} لـ ${fmt(Math.min(off + 40, cnt))}` : ''}</div>` : '');
   box.innerHTML += list.length
     ? card(`<div class="rows">` + list.map(a => altRowHtml(a).replace('<div class="row"', `<div class="row" data-alt="${esc(String(a.id))}"`)).join('') + `</div>`)
     : card(`<div class="lbl2">مفيش نتايج للبحث ده</div><div class="note" style="margin-top:6px">جرّب اسم تاني أو كود الصنف.</div>`);
+  if (cnt !== null && cnt > 40) {
+    const pages = Math.ceil(cnt / 40), page = Math.floor(off / 40) + 1;
+    box.innerHTML += `<div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+      <div class="btn ghost" id="altPrev" style="flex:1;justify-content:center;${off <= 0 ? 'opacity:.45;pointer-events:none' : ''}">السابق</div>
+      <div class="lbl2" style="text-align:center;min-width:90px">صفحة ${fmt(page)} من ${fmt(pages)}</div>
+      <div class="btn ghost" id="altNext" style="flex:1;justify-content:center;${off + 40 >= cnt ? 'opacity:.45;pointer-events:none' : ''}">التالي</div>
+    </div>`;
+  }
   box.querySelectorAll('[data-alt]').forEach(el => {
     el.onclick = () => { const id = el.getAttribute('data-alt'); if (id) openAltSheet(id); };
   });
+  const pv = document.getElementById('altPrev'), nx = document.getElementById('altNext');
+  if (pv) pv.onclick = () => { if (off > 0) altRun(term, Math.max(0, off - 40)); };
+  if (nx) nx.onclick = () => { if (cnt === null || off + 40 < cnt) altRun(term, off + 40); };
 }
 function altsScreen() {
   const q = (S.ui && S.ui.altQ) || '';
@@ -6538,13 +6573,14 @@ function altsScreen() {
     inp.oninput = () => {
       const v = inp.value.trim();
       S.ui.altQ = v;
+      S.ui.altOff = 0;
       clearTimeout(altTimer);
       altTimer = setTimeout(() => altRun(v), 250);
     };
     inp.onkeydown = (e) => { if (e.key === 'Enter') { clearTimeout(altTimer); altRun(inp.value.trim()); } };
     if (q && S.focus === 'altQ') { inp.focus(); S.focus = null; }
   }
-  altRun(q);
+  altRun(q, (S.ui && S.ui.altOff) || 0);
 }
 /* ---- dose panel (ELNASR drug layer) ---- */
 function dzStrength(nm){
