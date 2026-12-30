@@ -6711,7 +6711,19 @@ async function openAltSheet(id) {
     : (itemAlts.length
       ? `<div class="rows">` + itemAlts.map(x => altRowHtml(x).replace('<div class="row"', `<div class="row" data-alt-go="${esc(String(x.id))}"`)).join('') + `</div>`
       : `<div class="lbl2">${(j && j.ingredient_missing) ? 'مفيش بدائل — المادة الفعالة مش مسجلة للصنف ده' : 'مفيش بدائل متوفرة للصنف ده'}</div>`);
-  const dzRule = (j && j.dosing && j.dosing.pediatric_rule) ? j.dosing.pediatric_rule : null;
+  let dzRule = (j && j.dosing && j.dosing.pediatric_rule) ? j.dosing.pediatric_rule : null;
+  try {
+    const dzIng = (j && j.item && j.item.ing_norm) || (j && j.dosing && j.dosing.ingredient_norm) || null;
+    if (dzIng) {
+      const rr = await altRpc('dose_rules_by_ing', { p_ing: dzIng });
+      const list = Array.isArray(rr) ? rr : [];
+      if (list.length) {
+        const wantForm = dzForm(it.name);
+        const pick = list.find(function(x){ return x && x.pediatric_rule && dzFamily(x.route) === wantForm; });
+        if (pick) dzRule = pick.pediatric_rule;
+      }
+    }
+  } catch (e) {}
   const dzHtml = dzRule ? `<div class="lbl2" style="margin-top:14px">حساب الجرعة</div>
       <div style="background:#F2F7F4;border-radius:14px;padding:11px 12px">
         <div style="display:flex;gap:8px">
