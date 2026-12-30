@@ -6581,7 +6581,7 @@ function dzNorm(rule){
   if (!rule) return null;
   if (!rule.basis && rule.kind === 'mg_per_kg') {
     const bands = (rule.age_bands||[]).map(function(b){ return {min_age:(b.min_months!=null?b.min_months:b.min_age), max_age:(b.max_months!=null?b.max_months:b.max_age), mg:(b.mg_max!=null?b.mg_max:b.mg_min), per_day:(b.per_day||rule.per_day||rule.max_doses_per_day||4)}; });
-    return {basis: bands.length ? 'bands' : 'per_dose', bands: bands, min: rule.mg_per_kg_min, max: rule.mg_per_kg_max,
+    return {basis: 'per_dose', bands: bands, min: rule.mg_per_kg_min, max: rule.mg_per_kg_max,
       per_day: rule.max_doses_per_day || rule.per_day, max_dose: rule.max_mg_per_dose, min_age: rule.min_age_months,
       max_age: rule.max_age_months, note: rule.note, route: rule.route, unit: rule.unit, forms_allowed: rule.forms_allowed,
       source: rule.source, dose_form: rule.dose_form};
@@ -6614,8 +6614,11 @@ function dzCompute(rule0, w, a, strength, nm){
   if (rule.min_age != null && a != null && a < rule.min_age) return {err:'الجرعة دي من ' + rule.min_age + ' شهر فأكثر'};
   if (rule.max_age != null && a != null && a > rule.max_age) return {err:'الجرعة دي لحد ' + rule.max_age + ' شهر والسن أكبر'};
   let mg = null, perDay = false, times = null, unitText = 'مجم';
-  if (rule.basis === 'bands' && rule.bands && rule.bands.length) {
-    if (a == null) return {err:'الجرعة دي بالفئة العمرية — اكتب السن بالشهور'};
+  const useBand = (rule.basis === 'bands' && rule.bands && rule.bands.length && (!w || !rule.max))
+    || (rule.bands && rule.bands.length && !w && a != null && rule.max == null);
+  const bandPath = (rule.basis === 'bands' && rule.bands && rule.bands.length) || (rule.bands && rule.bands.length && !w);
+  if (bandPath) {
+    if (a == null) return {err:'القاعدة دي بالفئة العمرية أو محتاجة الوزن — اكتب السن أو الوزن'};
     let b = rule.bands.find(function(x){ return a >= (+x.min_age) && (x.max_age == null || a < (+x.max_age)); });
     if (!b) {
       const sorted = rule.bands.slice().sort(function(p,q){ return (+p.min_age) - (+q.min_age); });
