@@ -6778,7 +6778,11 @@ async function openAltSheet(id) {
     const out = box.querySelector('#dz_out');
     const r = dzCompute(dzRule, w, a, dzStrength(it.name), it.name, (j && j.dosing && j.dosing.dose_route) || null);
     if (r.err) { out.innerHTML = '<span style="color:#A62B2B">' + esc(r.err) + '</span>'; return; }
-    out.innerHTML = r.txt + (r.note ? '<div style="margin-top:5px;font-size:11px;color:#4A5B54">' + esc(r.note) + '</div>' : '');
+    const srcTxt = r.source || (j && j.dosing && j.dosing.source) || '';
+    out.innerHTML = r.txt + (r.note ? '<div style="margin-top:5px;font-size:11px;color:#4A5B54">' + esc(r.note) + '</div>' : '')
+      + '<div style="margin-top:6px;font-size:10.5px;line-height:1.6;color:#6C7A74">'
+      + (srcTxt ? 'المصدر: ' + esc(srcTxt) + ' — ' : '')
+      + 'الحساب من مراجع منشورة (openFDA / BNF / SmPC / EMA)، ونشرة الصنف هي المرجع لو اختلفت.</div>';
   };
   box.querySelectorAll('[data-alt-go]').forEach(el => {
     el.onclick = () => {
