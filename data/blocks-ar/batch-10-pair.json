@@ -1,0 +1,30 @@
+{
+ "batch": "batch-10",
+ "topic": "amoxicillin+clavulanic acid as a pair (Egyptian Augmentin regimen)",
+ "generated": "2026-12-30",
+ "rules": [
+  {
+   "ingredient": "amoxicillin+clavulanic acid",
+   "basis": "per_day",
+   "min": 20,
+   "max": 40,
+   "per_day": 3,
+   "max_dose": 2000,
+   "min_age": 3,
+   "route": "oral",
+   "form": "oral",
+   "forms_allowed": [
+    "oral"
+   ],
+   "paediatric": true,
+   "confidence": "high",
+   "note": "أوجمنتين: أقل من ٤٠ كجم — ٢٠–٤٠ مجم/كجم/يوم من الأموكسيسيلين (مع ٥–١٠ مجم كلافولانيك) على ٣ جرعات في العدوى البسيطة والمتوسطة، و٤٠–٦٠ مجم/كجم/يوم (مع ١٠–١٥ كلافولانيك) في العدوى الأشد. ٤٠ كجم وأكثر: تركيبات الكبار (١ جم مرتين يوميًا). الأموكسيسيلين لوحده ليه قاعدة منفصلة.",
+   "source": "Egyptian Augmentin 156 mg/5 mL product information (Arabic), reproducing the SmPC regimen",
+   "source_url": "https://eldawaelmasry.com/product/%d8%a7%d9%88%d8%ac%d9%85%d9%86%d8%aa%d9%8a%d9%86-156%d9%85%d8%ac%d9%85-80-%d9%85%d9%84-%d8%b4%d8%b1%d8%a7%d8%a8",
+   "source_quote": "أقل من 40 كيلو، الجرعة الأقل: من 20 مجم أموكسيسيلين و5 مجم حمض كلافولانيك إلى 40 مجم و10 مجم لكل كيلو يوميًا، مقسمة على 3 جرعات.",
+   "source_quote_alt": "GSK Augmentin PI: Lower dose 20/5 to 40/10 mg/kg/day in three divided doses for mild to moderate infections. Higher dose 40/10 to 60/15 mg/kg/day in three divided doses for more serious infections. AUGMENTIN 1g tablet twice daily.",
+   "retrieved": "2026-12-30",
+   "note_route": "الحساب ده للشكل الفموي بس (أقراص/معلق/أكياس)."
+  }
+ ]
+}

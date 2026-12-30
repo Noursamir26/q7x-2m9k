@@ -1,0 +1,50 @@
+{
+ "batch": "batch-11",
+ "topic": "EU-only sweep: roxithromycin, cefoxitin",
+ "generated": "2026-12-30",
+ "rules": [
+  {
+   "ingredient": "roxithromycin",
+   "basis": "per_day",
+   "min": 5,
+   "max": 8,
+   "per_day": 2,
+   "min_age": 1,
+   "route": "oral",
+   "form": "oral",
+   "forms_allowed": [
+    "oral"
+   ],
+   "paediatric": true,
+   "note": "الأطفال: ٥–٨ مجم/كجم/يوم على جرعتين (المتوسط في الدراسات ٦ مجم/كجم/يوم). الكبار: ٣٠٠ مجم/يوم. مدة العلاج لا تتجاوز ١٠ أيام.",
+   "source": "French RCP (ANSM) — Rulid (roxithromycine)",
+   "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0414528.htm",
+   "source_quote": "La posologie est de 5 à 8 mg/kg/jour en 2 prises par voie orale (la dose moyenne utilisée dans les essais cliniques pédiatriques a été de 6 mg/kg/jour).",
+   "note_route": "الحساب للشكل الفموي بس.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  },
+  {
+   "ingredient": "cefoxitin",
+   "basis": "per_day",
+   "min": 80,
+   "max": 160,
+   "per_day": 4,
+   "max_dose": 12000,
+   "min_age": 3,
+   "route": "im/iv",
+   "form": "parenteral",
+   "forms_allowed": [
+    "injectable"
+   ],
+   "paediatric": true,
+   "note": "الأطفال من ٣ شهور: ٨٠–١٦٠ مجم/كجم/يوم مقسّمة على ٤–٦ جرعات (٣٠–٤٠ مجم/كجم للجرعة).",
+   "source": "openFDA drug label — Cefoxitin",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2a9d1e7b-96ee-4e6c-a1e8-47b76b924422",
+   "source_quote": "The recommended dosage in pediatric patients 3 months of age and older is 80 to 160 mg/kg of body weight per day divided into four to six equal doses. Pediatric Patients (3 Months and Older): 30 to 40 mg/kg doses may be given.",
+   "note_route": "الجرعة دي للوريد/العضل بس، مش للأقراص أو الشراب.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "batch": "batch-12",
+ "topic": "rectal doses where an Egyptian suppository product exists",
+ "generated": "2026-12-30",
+ "note": "Rectal rules are separate rows keyed by ingredient + route so the panel can pick the one that matches the item form.",
+ "rules": [
+  {
+   "ingredient": "paracetamol",
+   "basis": "per_dose",
+   "min": 15,
+   "max": 15,
+   "per_day": 4,
+   "max_dose": 1000,
+   "min_age": 3,
+   "route": "rectal",
+   "form": "rectal",
+   "forms_allowed": [
+    "rectal"
+   ],
+   "paediatric": true,
+   "note": "لبوسة كاملة: ١٥ مجم/كجم للجرعة، بحد أقصى ٤ مرات في ٢٤ ساعة وبفاصل ٤ ساعات على الأقل، ومن ٣ شهور. اللبوسة متتقسمش.",
+   "source": "UK SmPC (emc) — Paracetamol suppositories (paediatric)",
+   "source_url": "https://www.medicines.org.uk/emc/product/15384/smpc",
+   "source_quote": "Dosage should be based on the child's weight, with a recommended dosage of 15mg/kg per administration ... This dose may be repeated up to a maximum of 4 times in 24 hours. The dose should not be repeated more frequently than every 4 hours. Only whole suppositories should be administered - do not break the suppository.",
+   "note_route": "الحساب ده للبوس بس. الشكل الفموي ليه قاعدة منفصلة بنفس الجرعة تقريبًا.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  },
+  {
+   "ingredient": "diclofenac sodium",
+   "basis": "fixed",
+   "fixed": 75,
+   "per_day": 2,
+   "max_dose": 150,
+   "min_age": 216,
+   "route": "rectal",
+   "form": "rectal",
+   "forms_allowed": [
+    "rectal"
+   ],
+   "note": "الكبار: ٧٥–١٥٠ مجم/يوم مقسّمة، بحد أقصى ١٥٠ مجم/يوم. الأطفال: مفيش مصدر للجرعة الشرجية بيهم، فاستخدم الشكل الفموي (١–٣ مجم/كجم/يوم).",
+   "source": "UK SmPC (emc) — Voltarol suppositories",
+   "source_url": "https://www.medicines.org.uk/emc/product/1044/smpc",
+   "source_quote": "Adults: 75-150mg daily, in divided doses. The recommended maximum daily dose of Voltarol is 150mg. Not to be taken by mouth, as per rectal administration only.",
+   "note_route": "الحساب ده للبوس (الكبار) بس.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  },
+  {
+   "ingredient": "meloxicam",
+   "basis": "fixed",
+   "fixed": 15,
+   "per_day": 1,
+   "max_dose": 15,
+   "min_age": 216,
+   "route": "rectal",
+   "form": "rectal",
+   "forms_allowed": [
+    "rectal"
+   ],
+   "note": "الكبار: لبوسة ١٥ مجم مرة يوميًا، وتنزل إلى ٧٫٥ مجم حسب الاستجابة. متتعداش ١٥ مجم/يوم.",
+   "source": "Irish SmPC (HPRA) — meloxicam suppositories",
+   "source_url": "https://assets.hpra.ie/products/Human/21377/LicenseSPC_PA0775-001-003_15032011154407.pdf",
+   "source_quote": "Rectal use ... Rheumatoid arthritis, ankylosing spondylitis: 15 mg/day (one 15 mg suppository/day). According to the therapeutic response, the dose may be reduced to 7.5 mg/day. DO NOT EXCEED THE DOSE OF 15 MG/DAY.",
+   "note_route": "الحساب ده للبوس (الكبار) بس.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  },
+  {
+   "ingredient": "naproxen",
+   "basis": "fixed",
+   "fixed": 500,
+   "per_day": 1,
+   "max_dose": 1000,
+   "min_age": 216,
+   "route": "rectal",
+   "form": "rectal",
+   "forms_allowed": [
+    "rectal"
+   ],
+   "note": "الكبار: لبوسة ٥٠٠ مجم مرة يوميًا (صيانة)، وفي بداية العلاج ١٠٠٠ مجم/يوم مع الشكل الفموي.",
+   "source": "French RCP (ANSM) — Naprosyne 500 mg suppositoire",
+   "source_url": "https://agence-prd.ansm.sante.fr/php/ecodex/rcp/R0228706.htm",
+   "source_quote": "Traitement d'attaque: 1000 mg par jour, soit 1 suppositoire le soir en complément des formes orales. Traitement d'entretien: 1 suppositoire par jour, soit 500 mg par jour.",
+   "note_route": "الحساب ده للبوس (الكبار) بس.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  },
+  {
+   "ingredient": "ibuprofen",
+   "basis": "per_day",
+   "min": 20,
+   "max": 30,
+   "per_day": 3,
+   "max_dose": 400,
+   "min_age": 24,
+   "route": "rectal",
+   "form": "rectal",
+   "forms_allowed": [
+    "rectal"
+   ],
+   "paediatric": true,
+   "note": "اللبوس: ٢٠–٣٠ مجم/كجم/يوم على ٣–٤ جرعات، من سنتين. سيب ٦–٨ ساعات بين الجرعات.",
+   "source": "Italian RCP (AIFA) — ibuprofen suppositories",
+   "source_url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/3510/farmaci/41610/stampati?ts=RCP",
+   "source_quote": "Uso rettale. La dose massima giornaliera di ibuprofene è pari a 20-30 mg/kg di peso corporeo, suddivisa in 3 o 4 somministrazioni. Bambini di peso corporeo tra 12,5 e 17 kg (tra i 2 e i 4 anni): 1 supposta ... Non devono essere somministrate più di 3 supposte nell'arco delle 24 ore.",
+   "note_route": "الحساب ده للبوس بس.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "batch": "batch-04",
+ "topic": "diclofenac potassium, acyclovir, gentamicin",
+ "generated": "2026-12-30",
+ "rules": [
+  {
+   "ingredient": "diclofenac potassium",
+   "basis": "fixed",
+   "fixed": 25,
+   "per_day": 4,
+   "min_age": 144,
+   "route": "oral",
+   "note": "ألم حاد: ٢٥ مجم ٤ مرات يوميًا للأطفال من ١٢ سنة والكبار.",
+   "source": "openFDA drug label — diclofenac potassium",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2184805c-b9b3-4be8-8726-4ce1b1197477",
+   "source_quote": "For treatment of mild to moderate acute pain in adult and pediatric patients 12 years of age and older, the dosage is 25 mg four times a day.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  },
+  {
+   "ingredient": "acyclovir",
+   "basis": "per_dose",
+   "min": 10,
+   "max": 10,
+   "per_day": 3,
+   "max_dose": 800,
+   "min_age": 0,
+   "route": "iv",
+   "paediatric": true,
+   "note": "وريد للأطفال أقل من ١٢ سنة: ١٠ مجم/كجم كل ٨ ساعات (حد أقصى ٢٠ مجم/كجم كل ٨ ساعات). فمويًا للكبار: ٤٠٠ مجم ٣ مرات يوميًا.",
+   "source": "openFDA drug label — Acyclovir Sodium",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23a7cf9e-f21b-06c2-e063-6394a90aa623",
+   "source_quote": "Pediatrics (Under 12 years of age) 10 mg/kg infused at a constant rate over 1 hour, every 8 hours for 7 days. A maximum dose equivalent to 20 mg/kg every 8 hours should not be exceeded for any patient.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  },
+  {
+   "ingredient": "gentamicin",
+   "basis": "per_day",
+   "min": 3,
+   "max": 5,
+   "per_day": 3,
+   "route": "im/iv",
+   "note": "الكبار: ٣ مجم/كجم/يوم على ٣ جرعات كل ٨ ساعات (حتى ٥ مجم/كجم/يوم في العدوى الشديدة). جرعة الأطفال والمواليد مختلفة — راجع الوزن والسن.",
+   "source": "openFDA drug label — Gentamicin Sulfate",
+   "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3532bb39-a1a6-9d67-e063-6294a90abc0c",
+   "source_quote": "The recommended dosage of gentamicin sulfate for patients with serious infections and normal renal function is 3 mg/kg/day, administered in three equal doses every eight hours. For patients with life-threatening infections, dosages up to 5 mg/kg/day.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  }
+ ]
+}
