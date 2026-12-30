@@ -1,0 +1,35 @@
+{
+ "batch": "batch-08",
+ "topic": "dexamethasone oral, ezetimibe",
+ "generated": "2026-12-30",
+ "rules": [
+  {
+   "ingredient": "dexamethasone",
+   "basis": "fixed",
+   "fixed": 6,
+   "per_day": 1,
+   "min_age": 144,
+   "route": "oral",
+   "note": "من ١٢ سنة و٤٠ كجم وأكثر: ٦ مجم مرة يوميًا حتى ١٠ أيام. الكبار: ٠٫٥–٩ مجم/يوم حسب المرض، والجرعة المزمنة لا تتجاوز ١٫٥ مجم/يوم. الأطفال أصغر من كده الجرعة يحددها الطبيب لكل طفل.",
+   "source": "UK SmPC (emc) — Dexsol 2mg/5ml Oral Solution (dexamethasone)",
+   "source_url": "https://www.medicines.org.uk/emc/product/1344/smpc",
+   "source_quote": "Paediatric patients (adolescents aged 12 years and older with body weight at least 40kg) are recommended to take 6mg orally, once a day for up to 10 days. The initial dosage varies from 0.5 - 9mg a day. Chronic dosage should preferably not exceed 1.5mg dexamethasone daily. Dexamethasone should only be administered to children with caution ... The daily dose should be determined by the physician for each child individually.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  },
+  {
+   "ingredient": "ezetimibe",
+   "basis": "fixed",
+   "fixed": 10,
+   "per_day": 1,
+   "min_age": 216,
+   "route": "oral",
+   "note": "الكبار: ١٠ مجم مرة يوميًا، في أي وقت، مع أو بدون أكل. لا توجد توصية جرعة معتمدة للأطفال.",
+   "source": "UK SmPC (emc) — Ezetimibe 10 mg tablets",
+   "source_url": "https://www.medicines.org.uk/emc/product/9278/smpc",
+   "source_quote": "The recommended dose is one Ezetimibe 10 mg tablet daily. Children and adolescents >= 6: the safety and efficacy of ezetimibe in children aged 6 to 17 years has not been established ... no recommendation on a posology can be made.",
+   "retrieved": "2026-12-30",
+   "confidence": "high"
+  }
+ ]
+}
