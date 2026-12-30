@@ -6559,46 +6559,89 @@ function dzStrength(nm){
 }
 function dzForm(nm){
   const t = String(nm||'').toUpperCase();
-  if (/E\s*\/\s*E|EYE|OPHTH|OCC|E\.D/.test(t)) return 'ophthalmic';
+  if (/E\s*[.\/]\s*E\b|EYE|OPHTH|OCC|E\.D/.test(t)) return 'ophthalmic';
   if (/\d+\s*SUPPS?\b|\bSUPPS?\b|SUPPOSIT|OVULE|PESSAR|ENEMA|RECTAL|VAGINAL/.test(t)) return 'rectal';
-  if (/\d+\s*VL\b|\bVL\b|\d+\s*AMPS?\b|\bAMPS?\b|\d+\s*VIAL|\bVIAL|INJ|I\.V|I\.M/.test(t)) return 'injectable';
+  if (/\d+\s*VL\b|\bVL\b|\d+\s*AMPS?\b|\bAMPS?\b|\d+\s*VIAL|\bVIAL|\bINJ\b|I\.V|I\.M/.test(t)) return 'injectable';
   if (/INHAL|NEBUL|SPRAY|AEROSOL/.test(t)) return 'inhaled';
   if (/CREAM|OINT|GEL|LOTION|SHAMPOO|SOAP|TOPICAL|EMUL|PASTE/.test(t)) return 'topical';
   return 'oral';
 }
-function dzCompute(rule, w, a, strength, nm){
+function dzFamily(route){
+  const r = String(route||'').toLowerCase();
+  if (!r) return 'mixed';
+  if (/oral|po\b/.test(r)) return 'oral';
+  if (/eye|ophth/.test(r)) return 'ophthalmic';
+  if (/rect|vag/.test(r)) return 'rectal';
+  if (/inj|iv\b|im\b|intra|parenter/.test(r)) return 'injectable';
+  if (/inhal|neb/.test(r)) return 'inhaled';
+  if (/top|derm|skin|cutaneous/.test(r)) return 'topical';
+  return 'mixed';
+}
+function dzNorm(rule){
+  if (!rule) return null;
+  if (!rule.basis && rule.kind === 'mg_per_kg') {
+    const bands = (rule.age_bands||[]).map(function(b){ return {min_age:(b.min_months!=null?b.min_months:b.min_age), max_age:(b.max_months!=null?b.max_months:b.max_age), mg:(b.mg_max!=null?b.mg_max:b.mg_min), per_day:(b.per_day||rule.per_day||rule.max_doses_per_day||4)}; });
+    return {basis: bands.length ? 'bands' : 'per_dose', bands: bands, min: rule.mg_per_kg_min, max: rule.mg_per_kg_max,
+      per_day: rule.max_doses_per_day || rule.per_day, max_dose: rule.max_mg_per_dose, min_age: rule.min_age_months,
+      max_age: rule.max_age_months, note: rule.note, route: rule.route, unit: rule.unit, forms_allowed: rule.forms_allowed,
+      source: rule.source, dose_form: rule.dose_form};
+  }
+  if (!rule.basis && rule.kind === 'age_band') {
+    const bands = (rule.age_bands||[]).map(function(b){ return {min_age:(b.min_months!=null?b.min_months:b.min_age), max_age:(b.max_months!=null?b.max_months:b.max_age), mg:(b.mg_max!=null?b.mg_max:b.mg_min), per_day:(b.per_day||1)}; });
+    return {basis:'bands', bands:bands, min_age: rule.min_age_months, max_age: rule.max_age_months, note: rule.note,
+      route: rule.route, unit: rule.unit, forms_allowed: rule.forms_allowed, source: rule.source, frequency_text: rule.frequency_text};
+  }
+  if (rule.age_bands && rule.basis !== 'bands') {
+    const bands = (rule.age_bands||[]).map(function(b){ return {min_age:(b.min_months!=null?b.min_months:b.min_age), max_age:(b.max_months!=null?b.max_months:b.max_age), mg:(b.mg_max!=null?b.mg_max:b.mg_min), per_day:(b.per_day||rule.per_day||4)}; });
+    if (bands.length) { const o = Object.assign({}, rule); o.basis = 'bands'; o.bands = bands; return o; }
+  }
+  return rule;
+}
+function dzCompute(rule0, w, a, strength, nm){
+  const rule = dzNorm(rule0);
   if (!rule) return {err:'مفيش قاعدة جرعة مسجلة للمادة دي'};
-  const f = dzForm(nm);
-  if (rule.forms_allowed && rule.forms_allowed.length && rule.forms_allowed.indexOf(f) < 0)
-    return {err:'الصنف ده شكله ' + f + ' والقاعدة للطريق ' + (rule.route||'oral') + ' — مش هينفع يتحسب هنا'};
-  if (!rule.forms_allowed && (!rule.route || rule.route === 'oral') && f !== 'oral')
-    return {err:'الصنف ده شكله ' + f + ' والقاعدة للطريق oral — مش هينفع يتحسب هنا'};
+  const form = dzForm(nm);
+  const fam = dzFamily(rule.route);
+  if (rule.forms_allowed && rule.forms_allowed.length && rule.forms_allowed.indexOf(form) < 0)
+    return {err:'الصنف ده شكله ' + form + ' والقاعدة للطريق ' + (rule.route||'oral') + ' — مش هينفع يتحسب هنا'};
+  if (!rule.forms_allowed) {
+    if (fam !== 'mixed' && fam !== form)
+      return {err:'الصنف ده شكله ' + form + ' والقاعدة للطريق ' + (rule.route||'oral') + ' — مش هينفع يتحسب هنا'};
+    if (fam === 'mixed' && form !== 'oral' && form !== 'injectable')
+      return {err:'الطريق في القاعدة مش محدد والصنف شكله ' + form + ' — راجع النشرة قبل الحساب'};
+  }
   if (rule.min_age != null && a == null) return {err:'القاعدة محتاجة السن — اكتب السن بالشهور'};
   if (rule.min_age != null && a != null && a < rule.min_age) return {err:'الجرعة دي من ' + rule.min_age + ' شهر فأكثر'};
-  if (rule.max_age != null && a != null && a > rule.max_age) return {err:'الجرعة دي لحد ' + rule.max_age + ' شهر'};
+  if (rule.max_age != null && a != null && a > rule.max_age) return {err:'الجرعة دي لحد ' + rule.max_age + ' شهر والسن أكبر'};
   let mg = null, perDay = false, times = null, unitText = 'مجم';
-  if (rule.basis === 'bands' && rule.bands) {
+  if (rule.basis === 'bands' && rule.bands && rule.bands.length) {
     if (a == null) return {err:'الجرعة دي بالفئة العمرية — اكتب السن بالشهور'};
-    const b = rule.bands.find(x => a >= (+x.min_age) && (x.max_age == null || a < (+x.max_age)));
-    if (!b) return {err:'السن ده مش داخل أي فئة مسجلة'};
+    let b = rule.bands.find(function(x){ return a >= (+x.min_age) && (x.max_age == null || a < (+x.max_age)); });
+    if (!b) {
+      const sorted = rule.bands.slice().sort(function(p,q){ return (+p.min_age) - (+q.min_age); });
+      const top = sorted[sorted.length-1];
+      if (top && a >= (+top.min_age)) b = top; else return {err:'السن ده أصغر من أقل فئة مسجلة — راجع الطبيب'};
+    }
     mg = +b.mg; times = +b.per_day || 1;
     unitText = rule.unit === 'ml' ? 'مل' : rule.unit === 'iu' ? 'وحدة دولية' : rule.unit === 'units' ? 'وحدة' : 'مجم';
   } else if (rule.basis === 'dose_form' && rule.dose_form) {
     return {txt:'<b>' + (+rule.dose_form.count||1) + ' ' + (rule.dose_form.form||'قرص') + '</b> — ' + (+rule.dose_form.per_day||1) + ' مرة يوميًا', note: rule.note};
   } else if (rule.basis === 'fixed') {
     mg = +rule.fixed || null;
+    times = +rule.per_day || 1;
   } else if (rule.basis === 'per_day') {
     if (!w) return {err:'القاعدة محتاجة الوزن — اكتب الوزن'};
     mg = w * (+rule.max || +rule.min); perDay = true;
     if (rule.max_dose && mg > rule.max_dose) mg = +rule.max_dose;
-  } else {
+    times = +rule.per_day || 1;
+  } else if (rule.basis === 'per_dose' || rule.max != null || rule.min != null) {
     if (!w) return {err:'القاعدة محتاجة الوزن — اكتب الوزن'};
     mg = w * (+rule.max || +rule.min);
     if (rule.max_dose && mg > rule.max_dose) mg = +rule.max_dose;
+    times = +rule.per_day || 1;
   }
-  if (!mg) return {err:'القاعدة ناقصة بيانات'};
-  let perDose = perDay && rule.per_day ? mg / (+rule.per_day || 1) : mg;
-  times = times || (rule.per_day ? +rule.per_day : 1);
+  if (!mg) return {err:'القاعدة ناقصة بيانات — راجع النشرة'};
+  const perDose = (perDay && rule.per_day) ? mg / (+rule.per_day) : mg;
   let amount = null, unitLabel = '';
   const liquid = /SYP|SYR|SUSP|DROPS|SOLN|ELIX|SACHET/.test(String(nm||'').toUpperCase());
   if (strength && unitText === 'مجم' && !(liquid && strength.unit !== 'ml')) {
@@ -6611,10 +6654,11 @@ function dzCompute(rule, w, a, strength, nm){
   }
   let t = '<b>' + (Math.round(perDose*100)/100) + ' ' + unitText + '</b>';
   if (amount != null) t += ' ≈ <b>' + (Math.round(amount*100)/100) + ' ' + unitLabel + '</b>';
-  t += ' — ' + times + ' مرة يوميًا';
+  t += ' — ' + (times||1) + ' مرة يوميًا';
   if (perDay) t += ' (إجمالي اليوم ' + (Math.round(mg*100)/100) + ' مجم)';
   return {txt:t, note: rule.note, source: rule.source};
-}async function openAltSheet(id) {
+}
+async function openAltSheet(id) {
   if (document.getElementById('altWrap')) return;
   const w = document.createElement('div');
   w.id = 'altWrap';
