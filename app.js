@@ -6566,6 +6566,14 @@ function dzForm(nm){
   if (/CREAM|OINT|GEL|LOTION|SHAMPOO|SOAP|TOPICAL|EMUL|PASTE/.test(t)) return 'topical';
   return 'oral';
 }
+function dzUnit(nm){
+  const t = String(nm||'').toUpperCase();
+  if (/\bTAB\b|TABLET|\d+\s*TAB\b/.test(t)) return 'قرص';
+  if (/\bCAP\b|CAPSULE|\d+\s*CAP\b/.test(t)) return 'كبسولة';
+  if (/SUPP\b|SUPPOSIT|OVULE|PESSAR|RECTAL/.test(t)) return 'لبوسة';
+  if (/\bVL\b|VIAL|\d+\s*AMP|\bAMP\b|INJ\b|I\.V|I\.M|I\.M\.|SANDOZ\s*I/.test(t)) return 'فيال';
+  return null;
+}
 function dzFamily(route){
   const r = String(route||'').toLowerCase();
   if (!r) return 'mixed';
@@ -6646,14 +6654,15 @@ function dzCompute(rule0, w, a, strength, nm){
   if (!mg) return {err:'القاعدة ناقصة بيانات — راجع النشرة'};
   const perDose = (perDay && rule.per_day) ? mg / (+rule.per_day) : mg;
   let amount = null, unitLabel = '';
+  const u = dzUnit(nm);
   const liquid = /SYP|SYR|SUSP|DROPS|SOLN|ELIX|SACHET/.test(String(nm||'').toUpperCase());
-  if (strength && unitText === 'مجم' && !(liquid && strength.unit !== 'ml')) {
-    if (strength.unit === 'ml') { amount = perDose / strength.mg * strength.per; unitLabel = 'مل'; }
-    else { amount = perDose / strength.mg; unitLabel = 'قرص/كبسولة'; }
+  if (strength && unitText === 'مجم') {
+    if (strength.unit === 'ml' && (liquid || u === null)) { amount = perDose / strength.mg * strength.per; unitLabel = 'مل'; }
+    else if (u && strength.unit !== 'ml') { amount = perDose / strength.mg; unitLabel = u; }
   }
   if (amount != null) {
     if (unitLabel === 'مل' && amount > 30) return {err:'الناتج ' + Math.round(amount) + ' مل وده مستحيل — راجع التركيز على العلبة'};
-    if (unitLabel !== 'مل' && amount > 4) return {err:'الناتج ' + Math.round(amount) + ' قرص/كبسولة وده مستحيل — التركيز مكتوب في الاسم غلط (ممكن 1 مجم يعني 1 جم)'};
+    if (unitLabel !== 'مل' && amount > 4) return {err:'الناتج ' + Math.round(amount) + ' ' + unitLabel + ' وده مستحيل — التركيز مكتوب في الاسم غلط (ممكن 1 مجم يعني 1 جم)'};
   }
   let t = '<b>' + (Math.round(perDose*100)/100) + ' ' + unitText + '</b>';
   if (amount != null) t += ' ≈ <b>' + (Math.round(amount*100)/100) + ' ' + unitLabel + '</b>';
