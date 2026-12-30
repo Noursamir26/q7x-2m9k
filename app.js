@@ -6548,12 +6548,12 @@ function altsScreen() {
 }
 /* ---- dose panel (ELNASR drug layer) ---- */
 function dzStrength(nm){
-  const t = String(nm||'').toUpperCase().replace(/\s+/g,'');
-  let m = t.match(/(\d+(?:\.\d+)?)(MG|GM|G)\/(\d+(?:\.\d+)?)ML/);
+  const t = String(nm||'').toUpperCase();
+  let m = t.match(/(\d+(?:\.\d+)?)\s*(MG|GM|G)\s*\/\s*(\d+(?:\.\d+)?)\s*ML/);
   if (m) { const mg = m[2]==='MG' ? +m[1] : +m[1]*1000; return {mg: mg, per: +m[3], unit:'ml'}; }
-  m = t.match(/(\d+(?:\.\d+)?)(MG|GM|G)\b/);
+  m = t.match(/(\d+(?:\.\d+)?)\s*(MG|GM|G)\b/);
   if (m) { const mg = m[2]==='MG' ? +m[1] : +m[1]*1000; return {mg: mg, per: 1, unit:'unit'}; }
-  m = t.match(/(\d+(?:\.\d+)?)IU/);
+  m = t.match(/(\d+(?:\.\d+)?)\s*IU\b/);
   if (m) return {mg:+m[1], per:1, unit:'iu'};
   return null;
 }
@@ -6576,7 +6576,7 @@ function dzCompute(rule, w, a, strength, nm){
   if (rule.min_age != null && a == null) return {err:'القاعدة محتاجة السن — اكتب السن بالشهور'};
   if (rule.min_age != null && a != null && a < rule.min_age) return {err:'الجرعة دي من ' + rule.min_age + ' شهر فأكثر'};
   if (rule.max_age != null && a != null && a > rule.max_age) return {err:'الجرعة دي لحد ' + rule.max_age + ' شهر'};
-  let mg = null, perDay = false, times = 1, unitText = 'مجم';
+  let mg = null, perDay = false, times = null, unitText = 'مجم';
   if (rule.basis === 'bands' && rule.bands) {
     if (a == null) return {err:'الجرعة دي بالفئة العمرية — اكتب السن بالشهور'};
     const b = rule.bands.find(x => a >= (+x.min_age) && (x.max_age == null || a < (+x.max_age)));
@@ -6600,7 +6600,8 @@ function dzCompute(rule, w, a, strength, nm){
   let perDose = perDay && rule.per_day ? mg / (+rule.per_day || 1) : mg;
   times = times || (rule.per_day ? +rule.per_day : 1);
   let amount = null, unitLabel = '';
-  if (strength && unitText === 'مجم') {
+  const liquid = /SYP|SYR|SUSP|DROPS|SOLN|ELIX|SACHET/.test(String(nm||'').toUpperCase());
+  if (strength && unitText === 'مجم' && !(liquid && strength.unit !== 'ml')) {
     if (strength.unit === 'ml') { amount = perDose / strength.mg * strength.per; unitLabel = 'مل'; }
     else { amount = perDose / strength.mg; unitLabel = 'قرص/كبسولة'; }
   }
