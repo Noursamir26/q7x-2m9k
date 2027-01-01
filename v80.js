@@ -109,7 +109,7 @@
       }
       var hint = phoneBox.nextElementSibling;
       if (hint && /مش بيتغيّر من هنا/.test(hint.textContent || '')) {
-        hint.textContent = 'تقدر تعدّل الرقم — لو العميل عنده خطط علاج، الرقم بيتغيّر من شيت العلاج الشهري.';
+        hint.textContent = 'تقدر تعدّل الرقم — خطط العلاج بتفضل مربوطة بنفس العميل، والتغيير بيطلع للشيت.';
       }
     }
 
