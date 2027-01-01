@@ -1,4 +1,4 @@
-/* v80 — حذف العميل على خطوتين + شكل الصنف في الخطة (اسم / وحدة) */
+/* v80 — حذف العميل على خطوتين · شكل الصنف في الخطة · تعديل بيانات العميل · Enter ينقّل */
 (function () {
   if (window.__v80) return; window.__v80 = 1;
   var LINES = {}, loadedAt = 0, loading = null;
@@ -6,6 +6,7 @@
   function num(v) { var n = parseFloat(v); return isFinite(n) ? n : null; }
   function fmt2(v) { try { return Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 }); } catch (e) { return String(v); } }
   function lineOf(id) { return LINES[String(id || '')] || null; }
+  function err(m) { if (typeof window.sheetErr === 'function') window.sheetErr('mpeErr', m); else window.alert(m); }
 
   function refresh(force) {
     var now = Date.now();
@@ -16,9 +17,7 @@
         LINES = {};
         (rows || []).forEach(function (r) { if (r && r.legacy_id) LINES[String(r.legacy_id)] = r; });
         loadedAt = Date.now();
-      })
-      .catch(function () {})
-      .then(function () { loading = null; });
+      }).catch(function () {}).then(function () { loading = null; });
     return loading;
   }
 
@@ -33,7 +32,23 @@
     return fmt2(Math.round(v * 100) / 100) + ' جزء علبة';
   }
 
-  /* ---- عرض الاسم/الوحدة في قايمة العلاج الشهري ---- */
+  /* Enter ينقّل للحقل اللي بعده — مش بيحفظ ومش بيعمل submit */
+  function enterNav(scope) {
+    if (!scope) return;
+    var fields = [].slice.call(scope.querySelectorAll('input,select,textarea')).filter(function (f) {
+      return !f.disabled && !f.readOnly && f.type !== 'hidden';
+    });
+    fields.forEach(function (f, i) {
+      f.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' && ev.keyCode !== 13) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var nx = fields[i + 1];
+        if (nx) { nx.focus(); try { if (nx.select) nx.select(); } catch (e) {} }
+      });
+    });
+  }
+
+  /* ---- قايمة العلاج الشهري: الاسم والوحدة ---- */
   var _bindMonthly = window.bindMonthly;
   if (typeof _bindMonthly === 'function') {
     window.bindMonthly = function () {
@@ -63,28 +78,85 @@
     };
   }
 
-  /* ---- شيت العميل: زرار حذف العميل (خطوتين) ---- */
+  /* ---- شيت العميل: تعديل الاسم والتليفون + حذف ---- */
   var _mtPatientEdit = window.mtPatientEdit;
   if (typeof _mtPatientEdit === 'function') {
     window.mtPatientEdit = function (pat) {
       var r = _mtPatientEdit.apply(this, arguments);
-      try { addDelete(pat); } catch (e) {}
+      try { enhancePatient(pat); } catch (e) {}
       return r;
     };
   }
 
-  function addDelete(pat) {
+  function enhancePatient(pat) {
     var wrap = document.getElementById('mpeWrap'); if (!wrap) return;
-    if (document.getElementById('mpeDel')) return;
-    if (typeof window.canEdit === 'function' && !window.canEdit('monthly')) return;
-    var sheet = wrap.querySelector('.sheet'); if (!sheet) return;
-    var btn = document.createElement('div');
-    btn.className = 'btn danger'; btn.id = 'mpeDel';
-    btn.style.marginTop = '9px'; btn.textContent = 'حذف العميل';
-    var closeBtn = sheet.querySelector('.btn.cream[data-mtx]');
-    if (closeBtn) sheet.insertBefore(btn, closeBtn); else sheet.appendChild(btn);
+    if (wrap.getAttribute('data-v80')) return; wrap.setAttribute('data-v80', '1');
     var ph = String((pat && pat.phone) || '');
-    btn.onclick = function () { askDelete(ph, btn); };
+    var can = (typeof window.canEdit !== 'function') || window.canEdit('monthly');
+
+    /* التليفون: من نص ثابت لحقل قابل للتعديل */
+    var flds = wrap.querySelectorAll('.fld');
+    var phoneBox = null;
+    for (var i = 0; i < flds.length; i++) { if (/التليفون/.test(flds[i].textContent)) { phoneBox = flds[i]; break; } }
+    if (phoneBox) {
+      var v = phoneBox.querySelector('.v');
+      if (v) {
+        var inp = document.createElement('input');
+        inp.id = 'mpePhone'; inp.type = 'tel'; inp.dir = 'ltr'; inp.maxLength = 20;
+        inp.value = ph; inp.style.textAlign = 'left';
+        if (!can) inp.disabled = true;
+        v.parentNode.replaceChild(inp, v);
+      }
+      var hint = phoneBox.nextElementSibling;
+      if (hint && /مش بيتغيّر من هنا/.test(hint.textContent || '')) {
+        hint.textContent = 'تقدر تعدّل الرقم — لو العميل عنده خطط علاج، الرقم بيتغيّر من شيت العلاج الشهري.';
+      }
+    }
+
+    if (!can) return;
+    var goB = document.getElementById('mpeGo');
+    if (goB) {
+      goB.innerHTML = goB.innerHTML.replace('حفظ الاسم', 'حفظ التعديل');
+      goB.onclick = function () {
+        if (typeof window.sheetErr === 'function') window.sheetErr('mpeErr', '');
+        var nmEl = document.getElementById('mpeName'), phEl = document.getElementById('mpePhone');
+        var nm = String((nmEl || {}).value || '').trim();
+        var np = String((phEl || {}).value || '').replace(/[^0-9]/g, '');
+        if (!nm) return err('اكتب اسم العميل');
+        if (np && np.length < 8) return err('رقم التليفون مش صحيح');
+        if (nm === String((pat && pat.name) || '').trim() && (!np || np === ph.replace(/[^0-9]/g, ''))) {
+          var x0 = document.getElementById('mpeWrap'); if (x0) x0.remove();
+          return window.toast('مفيش تغيير');
+        }
+        goB.classList.add('busy'); goB.textContent = 'بيتحفظ…';
+        window.rpcJ('mt_patient_update', { p_phone: ph, p_new_phone: (np || null), p_name: nm })
+          .then(function (res) {
+            if (res && res.ok === false) throw { code: res.code, message: res.message };
+            var old = ph; var nowPh = (res && res.phone) || np || ph;
+            try { window.MTO.set('p:' + old, { name: nm }); if (nowPh !== old) window.MTO.set('p:' + nowPh, { name: nm }); } catch (e) {}
+            var x = document.getElementById('mpeWrap'); if (x) x.remove();
+            window.toast('اتحفظ');
+            if (window.S && window.S.screen === 'monthly') window.go('monthly');
+          })
+          .catch(function (e) {
+            goB.classList.remove('busy'); goB.textContent = 'حفظ التعديل';
+            var m = (e && (e.message || (e.data && e.data.message) || e.code)) || 'مقدرناش نحفظ';
+            err(m);
+          });
+      };
+    }
+
+    /* حذف العميل */
+    var sheet = wrap.querySelector('.sheet');
+    if (sheet && !document.getElementById('mpeDel')) {
+      var btn = document.createElement('div');
+      btn.className = 'btn danger'; btn.id = 'mpeDel';
+      btn.style.marginTop = '9px'; btn.textContent = 'حذف العميل';
+      var closeBtn = sheet.querySelector('.btn.cream[data-mtx]');
+      if (closeBtn) sheet.insertBefore(btn, closeBtn); else sheet.appendChild(btn);
+      btn.onclick = function () { askDelete(ph, btn); };
+    }
+    enterNav(wrap);
   }
 
   function askDelete(ph, btn) {
@@ -96,22 +168,17 @@
         done();
         var p = (e && e.data) ? e.data : null;
         if (p && p.id) return step2(p, ph);
-        var msg = (e && (e.message || e.code)) || 'مقدرناش نتحقق من العميل';
-        if (typeof window.sheetErr === 'function') window.sheetErr('mpeErr', msg); else window.alert(msg);
+        err((e && (e.data && e.data.message || e.message || e.code)) || 'مقدرناش نتحقق من العميل');
       });
   }
 
   function step2(p, ph) {
-    var err = function (m) { if (typeof window.sheetErr === 'function') window.sheetErr('mpeErr', m); else window.alert(m); };
     if (!p) return err('مقدرناش نتحقق من العميل');
     if (p.code === 'not_found') return err(p.message || 'العميل مش موجود');
     if (p.code === 'customer_has_sales') return err(p.message || 'عليه فواتير بيع');
     if (p.code === 'customer_has_balance') return err(p.message || 'عليه رصيد — لازم يتصفّر الأول');
-    var nm = p.name || '';
-    var ask = p.needs_confirm
-      ? ('العميل عنده ' + fmt2(p.plans) + ' خطة — تأرشفهم وتحذف؟')
-      : 'هيتحذف نهائيًا. متأكد؟';
-    var sub = (nm ? nm + ' · ' : '') + (p.phone || ph);
+    var ask = p.needs_confirm ? ('العميل عنده ' + fmt2(p.plans) + ' خطة — تأرشفهم وتحذف؟') : 'هيتحذف نهائيًا. متأكد؟';
+    var sub = ((p.name || '') ? p.name + ' · ' : '') + (p.phone || ph);
     window.confirmAsk('حذف العميل', sub + ' — ' + ask, 'أيوه، احذف', true, function () {
       window.rpcJ('mt_customer_delete_confirmed', { p_id: p.id }).then(function (r) {
         var x = document.getElementById('mpeWrap'); if (x) x.remove();
@@ -119,6 +186,16 @@
         if (window.S && window.S.screen === 'monthly') window.go('monthly');
       }).catch(function (e) { err((e && (e.data && e.data.message || e.message || e.code)) || 'مقدرناش نحذف'); });
     });
+  }
+
+  /* ---- عميل جديد: Enter ينقّل ---- */
+  var _mtPatientSheet = window.mtPatientSheet;
+  if (typeof _mtPatientSheet === 'function') {
+    window.mtPatientSheet = function () {
+      var r = _mtPatientSheet.apply(this, arguments);
+      try { enterNav(document.getElementById('mtpWrap')); } catch (e) {}
+      return r;
+    };
   }
 
   /* ---- شيت الصنف: شكل الصنف في الخطة ---- */
